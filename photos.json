@@ -1,0 +1,107 @@
+{
+  "photographer": "Mohan Irayya",
+  "location": "Bengaluru, Karnataka, India",
+  "heroImage": "assets/images/IMG_5375.JPG.jpg",
+  "aboutPortrait": "assets/images/IMG_7360_2.PNG",
+  "photos": [
+    {
+      "id": 101,
+      "title": "Indian Roller Taking Flight",
+      "category": "Birds",
+      "date": "Details coming soon",
+      "place": "Karnataka, India",
+      "exif": "EXIF details coming soon",
+      "img": "assets/images/IMG_6407.JPG.jpg",
+      "fallback": "assets/images/IMG_6407.JPG",
+      "description": "Title, location, and field story details will be added soon by Mohan Irayya."
+    },
+    {
+      "id": 102,
+      "title": "Red-vented Bulbul Calling",
+      "category": "Birds",
+      "date": "Details coming soon",
+      "place": "Karnataka, India",
+      "exif": "EXIF details coming soon",
+      "img": "assets/images/IMG_5372.JPG.jpg",
+      "fallback": "assets/images/IMG_5372.JPG",
+      "description": "Title, location, and field story details will be added soon by Mohan Irayya."
+    },
+    {
+      "id": 103,
+      "title": "Indian Peafowl Trio in Scrubland",
+      "category": "Birds",
+      "date": "Details coming soon",
+      "place": "Karnataka, India",
+      "exif": "EXIF details coming soon",
+      "img": "assets/images/IMG_5374.JPG.jpg",
+      "fallback": "assets/images/IMG_5374.JPG",
+      "description": "Title, location, and field story details will be added soon by Mohan Irayya."
+    },
+    {
+      "id": 104,
+      "title": "Indian Peafowl in Sunlit Canopy",
+      "category": "Birds",
+      "date": "Details coming soon",
+      "place": "Karnataka, India",
+      "exif": "EXIF details coming soon",
+      "img": "assets/images/IMG_5375.JPG_2.jpg",
+      "fallback": "assets/images/IMG_5375.JPG",
+      "description": "Title, location, and field story details will be added soon by Mohan Irayya."
+    },
+    {
+      "id": 105,
+      "title": "Bee-eater Silhouette Mid-Catch",
+      "category": "Birds",
+      "date": "Details coming soon",
+      "place": "Karnataka, India",
+      "exif": "EXIF details coming soon",
+      "img": "assets/images/IMG_5376.JPG.jpg",
+      "fallback": "assets/images/IMG_5376.JPG",
+      "description": "Title, location, and field story details will be added soon by Mohan Irayya."
+    },
+    {
+      "id": 106,
+      "title": "Green Vine Snake Portrait",
+      "category": "Reptiles",
+      "date": "Details coming soon",
+      "place": "Karnataka, India",
+      "exif": "EXIF details coming soon",
+      "img": "assets/images/IMG_5473.JPG.jpg",
+      "fallback": "assets/images/IMG_5473.JPG",
+      "description": "Title, location, and field story details will be added soon by Mohan Irayya."
+    },
+    {
+      "id": 107,
+      "title": "Striped Spiny Caterpillars",
+      "category": "Macro",
+      "date": "Details coming soon",
+      "place": "Karnataka, India",
+      "exif": "EXIF details coming soon",
+      "img": "assets/images/IMG_5682.JPG.jpg",
+      "fallback": "assets/images/IMG_5682.JPG",
+      "description": "Title, location, and field story details will be added soon by Mohan Irayya."
+    },
+    {
+      "id": 108,
+      "title": "Forest Calotes Shedding Skin",
+      "category": "Reptiles",
+      "date": "Details coming soon",
+      "place": "Karnataka, India",
+      "exif": "EXIF details coming soon",
+      "img": "assets/images/IMG_5824.JPG.jpg",
+      "fallback": "assets/images/IMG_5824.JPG",
+      "description": "Title, location, and field story details will be added soon by Mohan Irayya."
+    },
+    {
+      "id": 109,
+      "title": "Wolf Snake Flicking Tongue",
+      "category": "Reptiles",
+      "date": "Details coming soon",
+      "place": "Karnataka, India",
+      "exif": "EXIF details coming soon",
+      "img": "assets/images/IMG_6338.JPG.jpg",
+      "fallback": "assets/images/IMG_6338.JPG",
+      "description": "Title, location, and field story details will be added soon by Mohan Irayya."
+    }
+  ]
+}

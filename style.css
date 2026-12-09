@@ -1,0 +1,64 @@
+/* Mohan Irayya Photography - Main Stylesheet */
+body {
+    background-color: #ffffff;
+    color: #1f1a18;
+    overflow-x: hidden;
+}
+
+.fade-in {
+    animation: fadeIn 0.35s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Strict Photo Anti-Save & Anti-Download Protection */
+img {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+}
+
+/* Subtle Botanical & Wildlife Line Art Animations */
+@keyframes gentleSway {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2.5deg); }
+}
+
+@keyframes gentleFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+}
+
+.monkey-sway {
+    transform-origin: top center;
+    animation: gentleSway 6s ease-in-out infinite;
+}
+
+.bird-float {
+    animation: gentleFloat 5s ease-in-out infinite;
+}
