@@ -884,8 +884,7 @@
             </div>
         </div>
     </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/supabase-config.js"></script>
+
     <!-- ========================================================= -->
     <!-- OWNER UPLOAD STUDIO MODAL (PUBLISH NEW CONTENT)           -->
     <!-- ========================================================= -->
@@ -947,6 +946,8 @@
     <!-- ========================================================= -->
     <!-- JAVASCRIPT APPLICATION LOGIC                              -->
     <!-- ========================================================= -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
     <script>
         const CONTENT_STORAGE_KEY = 'mohan_irayya_portfolio_data_v2';
 
@@ -1584,9 +1585,18 @@
             const item = wildlifeWorks[currentWorkIndex];
             const mainImg = document.getElementById('work-main-img');
             if (!mainImg) return;
+            delete mainImg.dataset.fallbackTried;
             mainImg.src = item.img;
             mainImg.onerror = function() {
-                if (this.src !== item.fallback) this.src = item.fallback;
+                // Try the fallback image only once. this.src is an absolute URL,
+                // so comparing it with a relative path can cause an endless retry.
+                if (item.fallback && !this.dataset.fallbackTried) {
+                    this.dataset.fallbackTried = '1';
+                    this.src = item.fallback;
+                } else {
+                    this.onerror = null;
+                    this.removeAttribute('src');
+                }
             };
 
             document.getElementById('work-category-badge').textContent = item.category;
@@ -1683,8 +1693,14 @@
             grid.querySelectorAll('.work-grid-img').forEach(img => {
                 img.addEventListener('error', function() {
                     const fb = this.getAttribute('data-fallback');
-                    if (fb && this.src !== fb) this.src = fb;
-                });
+                    if (fb && !this.dataset.fallbackTried) {
+                        this.dataset.fallbackTried = '1';
+                        this.src = fb;
+                    } else {
+                        this.onerror = null;
+                        this.removeAttribute('src');
+                    }
+                }, { once: true });
             });
 
             grid.querySelectorAll('.work-edit-trigger').forEach(btn => {
@@ -2227,8 +2243,14 @@
             grid.querySelectorAll('.gal-grid-img').forEach(img => {
                 img.addEventListener('error', function() {
                     const fb = this.getAttribute('data-fallback');
-                    if (fb && this.src !== fb) this.src = fb;
-                });
+                    if (fb && !this.dataset.fallbackTried) {
+                        this.dataset.fallbackTried = '1';
+                        this.src = fb;
+                    } else {
+                        this.onerror = null;
+                        this.removeAttribute('src');
+                    }
+                }, { once: true });
             });
 
             grid.querySelectorAll('.gal-like-trigger').forEach(btn => {
@@ -2326,9 +2348,16 @@
             currentLightboxItem = item;
             const imgEl = document.getElementById('lb-img');
             if (imgEl) {
+                delete imgEl.dataset.fallbackTried;
                 imgEl.src = item.img;
                 imgEl.onerror = function() {
-                    if (item.fallback && this.src !== item.fallback) this.src = item.fallback;
+                    if (item.fallback && !this.dataset.fallbackTried) {
+                        this.dataset.fallbackTried = '1';
+                        this.src = item.fallback;
+                    } else {
+                        this.onerror = null;
+                        this.removeAttribute('src');
+                    }
                 };
             }
             document.getElementById('lb-cat').textContent = item.category;
@@ -2388,8 +2417,14 @@
                     wsGrid.querySelectorAll('.ws-img').forEach(img => {
                         img.addEventListener('error', function() {
                             const fb = this.getAttribute('data-fallback');
-                            if (fb && this.src !== fb) this.src = fb;
-                        });
+                            if (fb && !this.dataset.fallbackTried) {
+                                this.dataset.fallbackTried = '1';
+                                this.src = fb;
+                            } else {
+                                this.onerror = null;
+                                this.removeAttribute('src');
+                            }
+                        }, { once: true });
                     });
                     wsGrid.querySelectorAll('.ws-edit-btn').forEach(btn => {
                         btn.addEventListener('click', () => openUniversalEditModal('workshop', Number(btn.getAttribute('data-ws-edit'))));
@@ -2518,8 +2553,14 @@
             container.querySelectorAll('.nw-img').forEach(img => {
                 img.addEventListener('error', function() {
                     const fb = this.getAttribute('data-fallback');
-                    if (fb && this.src !== fb) this.src = fb;
-                });
+                    if (fb && !this.dataset.fallbackTried) {
+                        this.dataset.fallbackTried = '1';
+                        this.src = fb;
+                    } else {
+                        this.onerror = null;
+                        this.removeAttribute('src');
+                    }
+                }, { once: true });
             });
             container.querySelectorAll('.nw-edit-btn').forEach(btn => {
                 btn.addEventListener('click', () => openUniversalEditModal('nextwalk', Number(btn.getAttribute('data-nw-edit'))));
@@ -2850,8 +2891,13 @@
                         if (fb1 && !this.dataset.triedFb1) {
                             this.dataset.triedFb1 = '1';
                             this.src = fb1;
-                        } else if (fb2 && this.src !== fb2) {
+                        } else if (fb2 && !this.dataset.triedFb2) {
+                            this.dataset.triedFb2 = '1';
                             this.src = fb2;
+                        } else {
+                            // Both fallback attempts failed; stop requesting this image.
+                            this.onerror = null;
+                            this.removeAttribute('src');
                         }
                     };
                 }
@@ -2866,8 +2912,13 @@
                             if (fb1 && !this.dataset.triedFb1) {
                                 this.dataset.triedFb1 = '1';
                                 this.src = fb1;
-                            } else if (fb2 && this.src !== fb2) {
+                            } else if (fb2 && !this.dataset.triedFb2) {
+                                this.dataset.triedFb2 = '1';
                                 this.src = fb2;
+                            } else {
+                                // Both fallback attempts failed; stop requesting this image.
+                                this.onerror = null;
+                                this.removeAttribute('src');
                             }
                         };
                     }
