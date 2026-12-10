@@ -104,857 +104,600 @@
 <body class="font-sans antialiased min-h-screen flex flex-col justify-between bg-white text-espresso-950 relative">
 
     <!-- ========================================================= -->
-    <!-- TOP FULL-BLEED EDITORIAL HERO & MINIMAL NAVIGATION        -->
+    <!-- HERO & HEADER SHELL (FULL-BLEED ON HOME, COMPACT ON SUB)  -->
     <!-- ========================================================= -->
-    <div id="hero-header-shell" class="relative w-full">
-        <!-- Full-Width Hero Backdrop (Full on Home; compact clean header on subpages) -->
-        <div id="home-hero-backdrop" class="relative w-full overflow-hidden min-h-[480px] sm:min-h-[580px] flex flex-col justify-between bg-stone-900">
-            <img id="home-hero-bg-img" src="IMG_5375.JPG.jpg" data-fallback="IMG_5375.JPG" data-secondary-fallback="https://images.unsplash.com/photo-1536514498073-50e69d39c6cf?auto=format&fit=crop&w=1920&q=90" alt="Indian Peafowl in Sunlit Forest Canopy by Mohan Irayya" class="absolute inset-0 w-full h-full object-cover object-center">
-            <div id="home-hero-overlay-top" class="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-white/90 via-white/50 to-transparent"></div>
-            <div id="home-hero-overlay-bottom" class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/25 to-transparent"></div>
+    <div id="home-hero-backdrop" class="relative w-full min-h-[480px] sm:min-h-[580px] bg-stone-900 flex flex-col justify-between overflow-hidden transition-all duration-300">
+        <!-- Hero Wildlife Background Image -->
+        <img id="home-hero-bg-img" src="IMG_5375.JPG.jpg" data-fallback="IMG_5375.JPG" data-secondary-fallback="https://images.unsplash.com/photo-1536514498073-50e69d39c6cf?auto=format&fit=crop&w=1800&q=85" alt="Mohan Irayya Wildlife Photography Hero" class="absolute inset-0 w-full h-full object-cover object-center">
+        <div id="home-hero-overlay-top" class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/35 to-transparent pointer-events-none"></div>
+        <div id="home-hero-overlay-bottom" class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"></div>
 
-            <!-- Clean Minimal Header Bar (Matching Reference Layout) -->
-            <header id="main-top-header" class="relative z-20 w-full border-b border-black/5">
-                <div class="max-w-[1160px] mx-auto px-4 sm:px-8 py-4 flex items-center justify-between gap-4">
-                    <!-- Left Brand Wordmark -->
-                    <button type="button" data-nav="home" class="nav-trigger flex flex-col items-start text-left leading-none group">
-                        <span class="font-display text-xl sm:text-2xl tracking-[0.12em] text-espresso-950 uppercase">MOHAN IRAYYA</span>
-                        <span class="font-sans text-[8px] sm:text-[9px] font-bold tracking-[0.36em] text-espresso-800 uppercase mt-0.5">PHOTOGRAPHER</span>
-                    </button>
-
-                    <!-- Center Navigation Links (Same Sections as Previous) -->
-                    <nav class="hidden lg:flex items-center gap-5 text-xs font-medium text-espresso-900">
-                        <button type="button" id="nav-home" data-nav="home" class="nav-trigger nav-link font-bold text-espresso-950 transition-colors">Home</button>
-                        <button type="button" id="nav-work" data-nav="work" class="nav-trigger nav-link text-espresso-900 hover:text-moss-700 transition-colors">Our Work</button>
-                        <button type="button" id="nav-gallery" data-nav="gallery" class="nav-trigger nav-link text-espresso-900 hover:text-moss-700 transition-colors">Gallery</button>
-                        <button type="button" id="nav-workshops" data-nav="workshops" class="nav-trigger nav-link text-espresso-900 hover:text-moss-700 transition-colors">Workshops &amp; Stories</button>
-                        <button type="button" id="nav-achievements" data-nav="achievements" class="nav-trigger nav-link text-espresso-900 hover:text-moss-700 transition-colors">Achievements</button>
-                        <button type="button" id="nav-nextwalk" data-nav="nextwalk" class="nav-trigger nav-link text-espresso-900 hover:text-moss-700 transition-colors">Next Walk</button>
-                        <button type="button" id="nav-gear" data-nav="gear" class="nav-trigger nav-link text-espresso-900 hover:text-moss-700 transition-colors">Gear</button>
-                        <button type="button" id="nav-about" data-nav="about" class="nav-trigger nav-link text-espresso-900 hover:text-moss-700 transition-colors">About Us</button>
-                        <button type="button" id="nav-contact" data-nav="contact" class="nav-trigger nav-link text-espresso-900 hover:text-moss-700 transition-colors">Contacts</button>
-                    </nav>
-
-                    <!-- Right Forest-Green Contact Pill + Owner Controls -->
-                    <div class="flex items-center gap-2">
-                        <button type="button" data-nav="contact" class="nav-trigger hidden sm:inline-flex bg-[#2f5d46] hover:bg-[#244937] text-white font-semibold text-xs px-5 py-2 rounded-full shadow-sm transition-colors">
-                            Contact Mohan
-                        </button>
-                        <button type="button" id="header-upload-btn" data-open-studio="work" class="open-studio-trigger hidden bg-moss-700 hover:bg-moss-800 text-white font-bold text-xs px-3.5 py-2 rounded-full shadow-sm flex items-center gap-1.5 transition-colors">
-                            <i class="fa-solid fa-cloud-arrow-up"></i>
-                            <span>Upload</span>
-                        </button>
-                        <button type="button" id="owner-lock-status-btn" class="hidden bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] px-2.5 py-2 rounded-full shadow-sm flex items-center gap-1 transition-colors" title="Owner Mode Active - Click to Lock">
-                            <i class="fa-solid fa-unlock"></i>
-                            <span class="hidden sm:inline">Owner</span>
-                        </button>
-                        <button type="button" id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden w-9 h-9 rounded-full bg-white/90 hover:bg-white text-espresso-950 shadow flex items-center justify-center">
-                            <i class="fa-solid fa-bars"></i>
-                        </button>
-                    </div>
+        <!-- TOP NAVIGATION BAR -->
+        <header class="relative z-20 max-w-7xl w-full mx-auto px-4 sm:px-8 pt-5 pb-4 flex items-center justify-between gap-4">
+            <button type="button" data-nav="home" class="nav-trigger flex items-center gap-3 text-left group">
+                <div class="w-10 h-10 rounded-full bg-amberwarm-500 text-espresso-950 flex items-center justify-center font-display text-xl tracking-wider shadow-md group-hover:scale-105 transition-transform">
+                    MI
                 </div>
-
-                <!-- Mobile Dropdown Menu -->
-                <div id="mobile-menu" class="hidden lg:hidden mx-4 mb-3 p-3 rounded-2xl bg-white text-espresso-950 shadow-2xl border border-stone-200 grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-xs font-bold">
-                    <button type="button" data-nav="home" class="nav-trigger text-left px-3 py-2 rounded-lg hover:bg-stone-100">Home</button>
-                    <button type="button" data-nav="work" class="nav-trigger text-left px-3 py-2 rounded-lg hover:bg-stone-100">Our Work</button>
-                    <button type="button" data-nav="gallery" class="nav-trigger text-left px-3 py-2 rounded-lg hover:bg-stone-100">Gallery</button>
-                    <button type="button" data-nav="workshops" class="nav-trigger text-left px-3 py-2 rounded-lg hover:bg-stone-100">Workshops &amp; Stories</button>
-                    <button type="button" data-nav="achievements" class="nav-trigger text-left px-3 py-2 rounded-lg hover:bg-stone-100">Achievements</button>
-                    <button type="button" data-nav="nextwalk" class="nav-trigger text-left px-3 py-2 rounded-lg hover:bg-stone-100">Next Walk</button>
-                    <button type="button" data-nav="gear" class="nav-trigger text-left px-3 py-2 rounded-lg hover:bg-stone-100">Gear</button>
-                    <button type="button" data-nav="about" class="nav-trigger text-left px-3 py-2 rounded-lg hover:bg-stone-100">About Us</button>
-                    <button type="button" data-nav="contact" class="nav-trigger text-left px-3 py-2 rounded-lg hover:bg-stone-100">Contacts</button>
+                <div>
+                    <span class="block font-serif font-bold text-base sm:text-lg leading-tight text-white drop-shadow" id="brand-title-main">Mohan Irayya</span>
+                    <span class="block text-[10px] uppercase tracking-[0.22em] text-amberwarm-400 font-bold">Wildlife Photography</span>
                 </div>
-            </header>
+            </button>
 
-            <!-- Centered Editorial Hero Statement (Matching Reference Layout) -->
-            <section id="home-hero-foreground" class="relative z-10 max-w-3xl mx-auto px-6 pb-16 sm:pb-24 pt-12 text-center flex flex-col items-center justify-center flex-1">
-                <h1 class="font-sans text-2xl sm:text-4xl font-bold leading-snug text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
-                    Beyond the Lens, Into the Wild
-                </h1>
-                <p class="text-white text-xs sm:text-sm max-w-xl mt-2.5 leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)]">
-                    Every frame tells a story. Every moment captures a memory. Every photograph reflects a passion for the wild.
-                </p>
-                <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
-                    <button type="button" data-open-studio="hero" class="open-studio-trigger owner-only-control hidden bg-white/90 hover:bg-white text-espresso-950 font-bold text-xs px-4 py-2 rounded-full shadow transition-colors">
-                        <i class="fa-solid fa-image mr-1"></i>Change Hero Photo
-                    </button>
-                </div>
-            </section>
+            <!-- Desktop Navigation -->
+            <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-5 bg-white/95 backdrop-blur-md px-6 py-2.5 rounded-full shadow-lg border border-stone-200/80 text-xs">
+                <button type="button" id="nav-home" data-nav="home" class="nav-link nav-trigger font-bold text-[#2f5d46] underline underline-offset-8 transition-colors">Home</button>
+                <button type="button" id="nav-work" data-nav="work" class="nav-link nav-trigger text-espresso-900 hover:text-[#2f5d46] font-semibold transition-colors">Our Work</button>
+                <button type="button" id="nav-gallery" data-nav="gallery" class="nav-link nav-trigger text-espresso-900 hover:text-[#2f5d46] font-semibold transition-colors">Gallery</button>
+                <button type="button" id="nav-workshops" data-nav="workshops" class="nav-link nav-trigger text-espresso-900 hover:text-[#2f5d46] font-semibold transition-colors">Workshops &amp; Stories</button>
+                <button type="button" id="nav-achievements" data-nav="achievements" class="nav-link nav-trigger text-espresso-900 hover:text-[#2f5d46] font-semibold transition-colors">Achievements</button>
+                <button type="button" id="nav-nextwalk" data-nav="nextwalk" class="nav-link nav-trigger text-espresso-900 hover:text-[#2f5d46] font-semibold transition-colors">Next Walk</button>
+                <button type="button" id="nav-gear" data-nav="gear" class="nav-link nav-trigger text-espresso-900 hover:text-[#2f5d46] font-semibold transition-colors">Gear</button>
+                <button type="button" id="nav-about" data-nav="about" class="nav-link nav-trigger text-espresso-900 hover:text-[#2f5d46] font-semibold transition-colors">About Us</button>
+                <button type="button" id="nav-contacts" data-nav="contacts" class="nav-link nav-trigger text-espresso-900 hover:text-[#2f5d46] font-semibold transition-colors">Contacts</button>
+            </nav>
 
-            <!-- Subtle Bottom-Right Corner Signature -->
-            <div id="home-hero-signature" class="relative z-10 max-w-[1160px] w-full mx-auto px-6 sm:px-8 pb-4 flex justify-end pointer-events-none">
-                <div class="text-right select-none">
-                    <div class="text-[9px] font-bold uppercase tracking-[0.2em] text-white/80">KARNATAKA, INDIA</div>
-                    <div class="font-['Kalam'] italic font-bold text-xl sm:text-2xl text-white drop-shadow">Mohan Irayya</div>
-                </div>
+            <!-- Owner Upload Button (Hidden Until 4-Digit Code Unlocked) & Mobile Menu Button -->
+            <div class="flex items-center gap-2">
+                <button type="button" id="header-upload-btn" data-open-studio="work" class="open-studio-trigger hidden bg-amberwarm-500 hover:bg-amberwarm-400 text-espresso-950 font-bold text-xs px-3.5 py-2 rounded-full shadow-md flex items-center gap-1.5 transition-colors">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Upload</span>
+                </button>
+                <button type="button" id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden w-10 h-10 rounded-full bg-white/95 text-espresso-950 flex items-center justify-center shadow-md">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
             </div>
+        </header>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden relative z-30 mx-4 mb-4 bg-white rounded-2xl shadow-2xl border border-stone-200 p-4 space-y-2 text-xs font-bold">
+            <button type="button" data-nav="home" class="nav-trigger block w-full text-left px-3 py-2 rounded-lg hover:bg-stone-100">Home</button>
+            <button type="button" data-nav="work" class="nav-trigger block w-full text-left px-3 py-2 rounded-lg hover:bg-stone-100">Our Work</button>
+            <button type="button" data-nav="gallery" class="nav-trigger block w-full text-left px-3 py-2 rounded-lg hover:bg-stone-100">Photo Gallery</button>
+            <button type="button" data-nav="workshops" class="nav-trigger block w-full text-left px-3 py-2 rounded-lg hover:bg-stone-100">Workshops &amp; Stories</button>
+            <button type="button" data-nav="achievements" class="nav-trigger block w-full text-left px-3 py-2 rounded-lg hover:bg-stone-100">Achievements</button>
+            <button type="button" data-nav="nextwalk" class="nav-trigger block w-full text-left px-3 py-2 rounded-lg hover:bg-stone-100">Next Walk</button>
+            <button type="button" data-nav="gear" class="nav-trigger block w-full text-left px-3 py-2 rounded-lg hover:bg-stone-100">Gear</button>
+            <button type="button" data-nav="about" class="nav-trigger block w-full text-left px-3 py-2 rounded-lg hover:bg-stone-100">About Us</button>
+            <button type="button" data-nav="contacts" class="nav-trigger block w-full text-left px-3 py-2 rounded-lg hover:bg-stone-100">Contacts</button>
+        </div>
+
+        <!-- Home Hero Center Foreground -->
+        <div id="home-hero-foreground" class="relative z-10 max-w-5xl mx-auto px-4 sm:px-8 py-12 text-center text-white space-y-5">
+            <span class="inline-block bg-black/50 backdrop-blur-sm border border-amberwarm-400/50 text-amberwarm-400 text-[11px] font-bold uppercase tracking-[0.22em] px-4 py-1.5 rounded-full">
+                Karnataka &bull; Western Ghats &bull; Coastal &amp; Scrublands
+            </span>
+            <h1 class="font-display text-4xl sm:text-6xl md:text-7xl tracking-wide leading-none drop-shadow-lg">
+                UNTAMED MOMENTS IN NATURAL LIGHT
+            </h1>
+            <p class="max-w-2xl mx-auto text-xs sm:text-sm text-stone-200 leading-relaxed drop-shadow">
+                Documenting the quiet rhythms of wild birds, reptiles, macro life, and landscapes across Karnataka through patience, fieldcraft, and ethical observation.
+            </p>
+            <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+                <button type="button" data-nav="work" class="nav-trigger bg-amberwarm-500 hover:bg-amberwarm-400 text-espresso-950 font-bold text-xs px-6 py-3 rounded-full shadow-lg transition-transform hover:-translate-y-0.5">
+                    Explore Field Stories &rarr;
+                </button>
+                <button type="button" data-nav="gallery" class="nav-trigger bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/40 text-white font-bold text-xs px-6 py-3 rounded-full transition-colors">
+                    Browse Photo Gallery
+                </button>
+            </div>
+        </div>
+
+        <!-- Hero Bottom Signature Bar -->
+        <div id="home-hero-signature" class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-8 pb-5 flex items-center justify-between text-[11px] text-stone-300">
+            <span>&copy; Mohan Irayya Photography</span>
+            <span class="hidden sm:inline">Bengaluru, Karnataka, India</span>
         </div>
     </div>
 
     <!-- ========================================================= -->
-    <!-- PAGE 1: HOME (1. HERO -> 2. ABOUT -> 3. FEATURED WORK)    -->
+    <!-- MAIN HOME PAGE VIEW (#page-home)                          -->
     <!-- ========================================================= -->
-    <main id="page-home" class="page-view w-full fade-in relative overflow-hidden">
-
-        <!-- SECTION 2: CLEAN WHITE "ABOUT MOHAN IRAYYA" BAND WITH WILDLIFE LINE ART CORNERS -->
-        <section class="relative w-full bg-white py-14 sm:py-20 border-b border-stone-200/80 overflow-hidden">
-            <!-- Top-Left Corner: Flying Birds & Forest Canopy Line Art -->
-            <svg aria-hidden="true" class="pointer-events-none select-none absolute top-3 left-2 sm:left-6 w-36 sm:w-52 h-36 sm:h-52 text-[#2f5d46]/20 bird-float" viewBox="0 0 220 220" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <!-- Botanical Corner Branch -->
-                <path d="M-10,45 C35,42 75,25 115,-5" />
-                <path d="M25,38 C38,52 52,55 62,48 C50,40 36,36 25,38 Z" />
-                <path d="M65,24 C80,34 96,32 104,22 C90,17 76,18 65,24 Z" />
-                <!-- Soaring Bird 1 (Lead) -->
-                <path d="M88,82 C102,64 124,62 142,74 C156,60 176,58 192,68 C174,72 158,80 144,92 C136,98 126,98 118,93 C106,86 96,84 88,82 Z" />
-                <path d="M122,74 L112,52 L134,69" />
-                <!-- Distant Flying Bird 2 -->
-                <path d="M46,112 C56,102 68,103 76,111 C84,102 96,101 106,109" />
-                <!-- Distant Flying Bird 3 -->
-                <path d="M132,126 C140,118 150,119 156,125 C162,118 172,117 180,124" />
-            </svg>
-
-            <!-- Top-Right Border: Playful Monkey Hanging From Vine Line Art -->
-            <svg aria-hidden="true" class="pointer-events-none select-none absolute -top-1 right-2 sm:right-10 w-40 sm:w-56 h-48 sm:h-64 text-[#2f5d46]/25 monkey-sway" viewBox="0 0 220 250" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <!-- Hanging Jungle Vine & Leaves -->
-                <path d="M0,12 C65,28 145,22 220,6" />
-                <path d="M45,20 C35,34 42,46 54,42 C58,31 52,23 45,20 Z" />
-                <path d="M175,14 C186,28 178,40 166,36 C163,25 169,18 175,14 Z" />
-                <!-- Curled Monkey Tail Hooked Around Vine -->
-                <path d="M118,21 C118,8 134,6 136,19 C138,34 114,44 112,64" />
-                <!-- Monkey Torso & Head Hanging Upside-Down / Sideways -->
-                <ellipse cx="112" cy="92" rx="18" ry="25" />
-                <!-- Monkey Head & Ears -->
-                <circle cx="112" cy="128" r="14" />
-                <circle cx="96" cy="126" r="4.5" />
-                <circle cx="128" cy="126" r="4.5" />
-                <!-- Cute Face Line Detail -->
-                <path d="M106,125 C108,123 110,123 111,125" />
-                <path d="M113,125 C115,123 117,123 118,125" />
-                <path d="M107,133 C110,136 114,136 117,133" />
-                <!-- One Arm Reaching Up to Vine -->
-                <path d="M98,80 C84,62 86,36 96,21" />
-                <!-- Other Arm Relaxed -->
-                <path d="M126,84 C142,96 146,112 138,122" />
-                <!-- Legs Tucked -->
-                <path d="M100,72 C88,66 84,76 94,82" />
-                <path d="M124,72 C136,66 140,76 130,82" />
-            </svg>
-
-            <!-- Bottom-Left Corner: Botanical Fern & Peacock Feather Line Art -->
-            <svg aria-hidden="true" class="pointer-events-none select-none absolute bottom-2 left-2 sm:left-8 w-36 sm:w-48 h-36 sm:h-48 text-amberwarm-600/25" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
-                <path d="M15,190 C45,140 85,95 145,55" />
-                <ellipse cx="148" cy="52" rx="18" ry="26" transform="rotate(38 148 52)" />
-                <ellipse cx="148" cy="52" rx="9" ry="14" transform="rotate(38 148 52)" />
-                <circle cx="148" cy="52" r="4" />
-                <path d="M52,142 C36,132 24,134 16,140" />
-                <path d="M74,118 C56,106 42,108 32,115" />
-                <path d="M98,94 C80,82 66,84 56,90" />
-                <path d="M72,126 C88,136 102,134 112,126" />
-                <path d="M96,102 C112,112 126,110 136,102" />
-            </svg>
-
-            <div class="relative z-10 max-w-[920px] mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-12 items-center">
-                <!-- Square Portrait Card -->
-                <div class="md:col-span-5 flex justify-center md:justify-end">
-                    <div class="w-64 h-64 sm:w-72 sm:h-72 rounded-xl overflow-hidden shadow-lg ring-4 ring-[#2f5d46]/10 bg-stone-800 relative group">
-                        <img id="home-about-portrait-img" src="IMG_7360_2.PNG" data-fallback="IMG_7360.PNG" data-secondary-fallback="IMG_7360.png" alt="Mohan Irayya Naik" class="w-full h-full object-cover object-top">
-                        <button type="button" data-quick-about-upload="true" class="quick-about-upload-btn absolute bottom-2.5 right-2.5 bg-black/80 hover:bg-amberwarm-500 hover:text-espresso-950 text-white text-[10px] font-bold px-3 py-1.5 rounded-lg shadow backdrop-blur-sm transition-colors flex items-center gap-1.5">
-                            <i class="fa-solid fa-camera"></i>
-                            <span>Change Photo</span>
+    <main id="page-home" class="page-view fade-in">
+        <!-- 1. ABOUT MOHAN IRAYYA SECTION -->
+        <section class="max-w-6xl mx-auto px-4 sm:px-8 py-14 sm:py-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <div class="lg:col-span-5 relative">
+                    <div class="aspect-[4/5] rounded-3xl overflow-hidden shadow-xl border-4 border-stone-100 bg-stone-900 relative">
+                        <img id="home-about-portrait-img" src="IMG_7360_2.PNG" data-fallback="IMG_7360_2.png" data-secondary-fallback="https://placehold.co/800x1000/1f1a18/f0b338?text=Mohan+Irayya" alt="Mohan Irayya Wildlife Photographer" class="w-full h-full object-cover">
+                        <button type="button" class="owner-only-control quick-about-upload-btn hidden absolute bottom-3 right-3 bg-amberwarm-500 hover:bg-amberwarm-400 text-espresso-950 font-bold text-[11px] px-3 py-1.5 rounded-full shadow-lg">
+                            <i class="fa-solid fa-camera mr-1"></i>Change Photo
                         </button>
                     </div>
                 </div>
-
-                <!-- Clean Left-Aligned Biography -->
-                <div class="md:col-span-7 space-y-3.5 text-left">
-                    <div class="text-[11px] font-bold uppercase tracking-widest text-[#2f5d46]">About Me &bull; Bengaluru, Karnataka, India</div>
-                    <h2 class="font-sans text-xl sm:text-2xl font-bold text-espresso-950">Mohan Irayya</h2>
-                    <blockquote class="border-l-4 border-[#2f5d46] pl-3.5 italic text-espresso-900 font-serif text-sm sm:text-base">
-                        “A dream that started with a newspaper photograph in 2012 is still alive in every frame I capture today.”
-                    </blockquote>
-                    <p class="text-stone-600 text-xs sm:text-sm leading-relaxed">
-                        Hello! I'm <strong>Mohan Irayya</strong>, a Wildlife and Nature Photographer based in Bengaluru, Karnataka, India. My journey began in 2012 when I came across newspaper photographs of Kannada actor <strong>D Boss Darshan Thoogudeepa</strong> during a wildlife safari with his camera—sparking a lifelong dream to become a wildlife photographer.
+                <div class="lg:col-span-7 space-y-4">
+                    <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#2f5d46]">About the Photographer</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-950 leading-tight">
+                        Chasing Dawn Light &amp; Untold Wildlife Stories Since 2012
+                    </h2>
+                    <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                        My journey began in 2012 when a newspaper photograph of a wildlife safari sparked a lifelong passion. Starting with a mobile phone in 2017 and progressing into dedicated telephoto and macro fieldcraft across Karnataka, every frame is built on patience, respect for wildlife behaviour, and zero disturbance.
                     </p>
-                    <p class="text-stone-600 text-xs sm:text-sm leading-relaxed">
-                        Starting with mobile photography in 2017 and growing into cameras, lenses, light, and animal behaviour, today I photograph birds, mammals, reptiles, amphibians, insects, and the quiet details of nature.
-                    </p>
-                    <div class="pt-2 flex flex-wrap items-center gap-3">
-                        <button type="button" data-nav="about" class="nav-trigger bg-[#2f5d46] hover:bg-[#244937] text-white font-semibold text-xs px-4 py-2 rounded-full transition-colors">
-                            Read Full Story &rarr;
+                    <div class="grid grid-cols-3 gap-3 pt-2">
+                        <div class="bg-[#f7f7f6] rounded-2xl p-3.5 border border-stone-200/80 text-center">
+                            <span class="block font-display text-2xl text-espresso-950">2012</span>
+                            <span class="text-[10px] font-bold uppercase text-stone-500">Dream Sparked</span>
+                        </div>
+                        <div class="bg-[#f7f7f6] rounded-2xl p-3.5 border border-stone-200/80 text-center">
+                            <span class="block font-display text-2xl text-[#2f5d46]">Karnataka</span>
+                            <span class="text-[10px] font-bold uppercase text-stone-500">Field Region</span>
+                        </div>
+                        <div class="bg-[#f7f7f6] rounded-2xl p-3.5 border border-stone-200/80 text-center">
+                            <span class="block font-display text-2xl text-amberwarm-600">Ethical</span>
+                            <span class="text-[10px] font-bold uppercase text-stone-500">Zero Disturbance</span>
+                        </div>
+                    </div>
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <button type="button" data-nav="about" class="nav-trigger bg-espresso-950 hover:bg-espresso-800 text-white font-bold text-xs px-5 py-2.5 rounded-full transition-colors">
+                            Read Full Journey &rarr;
                         </button>
-                        <a href="https://wa.me/918050378067?text=Hi%20Mohan%2C%20I%20would%20like%20more%20information%20about%20your%20wildlife%20photography!" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#2f5d46] hover:underline flex items-center gap-1.5">
-                            <i class="fa-brands fa-whatsapp text-sm text-emerald-600"></i>
-                            <span>+91 8050378067</span>
-                        </a>
+                        <button type="button" data-nav="contacts" class="nav-trigger border border-stone-300 hover:border-espresso-950 text-espresso-950 font-bold text-xs px-5 py-2.5 rounded-full transition-colors">
+                            Get in Touch
+                        </button>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- DECORATIVE BORDER DIVIDER: PERCHED HORNBILL & FLYING FLOCK LINE ART -->
-        <div aria-hidden="true" class="w-full bg-[#f7f7f6] pt-6 pb-1 px-6 flex items-center justify-center overflow-hidden">
-            <div class="max-w-[960px] w-full flex items-center gap-4 text-[#2f5d46]/30">
-                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-[#2f5d46]/25 to-[#2f5d46]/35"></div>
-                <svg class="w-44 h-12 flex-shrink-0" viewBox="0 0 220 56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <!-- Branch Line -->
-                    <path d="M10,44 Q110,38 210,44" />
-                    <!-- Perched Bird Silhouette Line Art -->
-                    <path d="M98,41 C96,30 102,20 112,18 C118,17 124,20 126,25 L140,22 L127,29 C125,35 118,40 108,41 Z" />
-                    <path d="M100,39 L84,50 L94,40" />
-                    <!-- Two Companion Birds Flying Above -->
-                    <path d="M44,22 C52,14 62,15 68,21 C74,14 84,13 92,20" />
-                    <path d="M154,18 C160,12 168,13 173,18 C178,12 186,11 192,17" />
-                </svg>
-                <div class="h-px flex-1 bg-gradient-to-l from-transparent via-[#2f5d46]/25 to-[#2f5d46]/35"></div>
-            </div>
-        </div>
-
-        <!-- SECTION 3: SOFT OFF-WHITE "FEATURED WORK" BAND WITH WILDLIFE CORNER LINE ART -->
-        <section class="relative w-full bg-[#f7f7f6] py-12 sm:py-16 overflow-hidden">
-            <!-- Bottom-Right Corner: Kingfisher Perched on Reeds & Dragonfly Line Art -->
-            <svg aria-hidden="true" class="pointer-events-none select-none absolute bottom-1 right-2 sm:right-8 w-40 sm:w-56 h-40 sm:h-56 text-[#2f5d46]/20" viewBox="0 0 220 220" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <!-- Reeds & Water Ripples -->
-                <path d="M150,215 C154,165 162,120 176,75" />
-                <path d="M174,215 C178,175 186,140 198,105" />
-                <path d="M115,205 Q155,198 195,205" />
-                <!-- Kingfisher Perched on Reed -->
-                <path d="M163,116 C152,112 146,102 150,92 C153,84 162,81 170,84 L194,78 L172,91 C174,100 170,110 163,116 Z" />
-                <path d="M153,112 L144,126" />
-                <!-- Hovering Dragonfly Line Art -->
-                <path d="M96,74 L122,92" />
-                <ellipse cx="104" cy="70" rx="12" ry="4" transform="rotate(-25 104 70)" />
-                <ellipse cx="114" cy="78" rx="11" ry="3.5" transform="rotate(-20 114 78)" />
-            </svg>
-
-            <!-- Top-Left Corner: Soaring Flock of Birds Line Art -->
-            <svg aria-hidden="true" class="pointer-events-none select-none absolute top-4 left-3 sm:left-10 w-36 sm:w-48 h-28 text-amberwarm-600/25 bird-float" viewBox="0 0 200 110" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-                <path d="M22,55 C34,40 50,41 60,52 C70,40 86,39 98,50" />
-                <path d="M78,30 C87,19 99,20 107,28 C115,19 127,18 136,27" />
-                <path d="M124,64 C132,55 142,56 148,63 C154,55 164,54 172,62" />
-            </svg>
-
-            <div class="relative z-10 max-w-[1060px] mx-auto px-6 space-y-10">
-                <div class="text-center max-w-lg mx-auto space-y-2.5">
-                    <h2 class="font-sans text-xl sm:text-2xl font-bold text-espresso-950">Featured Work</h2>
-                    <p class="text-stone-500 text-xs sm:text-sm leading-relaxed">
-                        Original wildlife &amp; nature photography stories captured across Karnataka by Mohan Irayya.
-                    </p>
+        <!-- 2. FEATURED WORK + STORIES / FIELD NOTES & CONSERVATION PREVIEW BAND -->
+        <section class="bg-[#f7f7f6] border-y border-stone-200/80 py-14 sm:py-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-8 space-y-12">
+                <!-- Featured Work Header -->
+                <div class="flex flex-wrap items-end justify-between gap-4">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#2f5d46]">Selected Captures</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso-950 mt-1">Featured Wildlife Stories</h2>
+                    </div>
+                    <button type="button" data-nav="work" class="nav-trigger text-xs font-bold text-[#2f5d46] hover:underline">
+                        Open Interactive Story Viewer &rarr;
+                    </button>
                 </div>
 
-                <!-- Dynamic Featured Work Grid (Populated as Mohan Uploads His Work) -->
+                <!-- Dynamic Top 3 Featured Work Cards -->
                 <div id="home-featured-work-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
 
-                <div class="text-center pt-2 flex flex-wrap items-center justify-center gap-3">
-                    <button type="button" data-nav="work" class="nav-trigger bg-white hover:bg-stone-100 text-espresso-950 border border-stone-300 font-semibold text-xs px-5 py-2.5 rounded-full shadow-sm transition-colors">
-                        Open Our Work &rarr;
-                    </button>
-                    <button type="button" data-open-studio="work" class="open-studio-trigger owner-only-control hidden bg-[#2f5d46] hover:bg-[#244937] text-white font-semibold text-xs px-5 py-2.5 rounded-full shadow-sm transition-colors">
-                        + Upload First Work
-                    </button>
-                </div>
-
-                <!-- COMPACT COMBINED BLOCK: STORIES / FIELD NOTES & CONSERVATION (INSIDE WORKSHOPS HUB) -->
-                <div class="pt-8 border-t border-stone-200/80 grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <!-- 1. Stories / Field Notes -->
-                    <div class="bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm flex flex-col justify-between space-y-4">
-                        <div class="space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span class="text-[10px] font-bold uppercase tracking-widest text-[#2f5d46]"><i class="fa-solid fa-feather-pointed mr-1.5"></i>Stories / Field Notes</span>
-                                <span id="home-fieldnotes-count" class="text-[11px] font-bold text-stone-400">Journal</span>
-                            </div>
-                            <h3 class="font-serif text-lg font-bold text-espresso-950">Behind the Lens &amp; Field Logs</h3>
-                            <p id="home-fieldnotes-preview" class="text-xs text-stone-600 leading-relaxed">
-                                Personal reflections from early-morning forest trails, animal behaviour observations, and quiet moments waiting in the wild.
-                            </p>
+                <!-- Compact Two-Card Preview: Stories / Field Notes & Conservation -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                    <div data-nav="workshops" class="nav-trigger bg-white rounded-2xl p-6 border border-stone-200/90 shadow-sm cursor-pointer hover:border-[#2f5d46] transition-all space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-[#2f5d46]"><i class="fa-solid fa-feather-pointed mr-1.5"></i>Stories / Field Notes</span>
+                            <span id="home-fieldnotes-count" class="text-[11px] font-bold bg-stone-100 text-espresso-950 px-2.5 py-0.5 rounded-full">3 Notes</span>
                         </div>
-                        <div class="pt-2 flex items-center justify-between border-t border-stone-100">
-                            <button type="button" data-nav="workshops" class="nav-trigger text-xs font-bold text-[#2f5d46] hover:underline">
-                                Read Field Notes in Workshops &rarr;
-                            </button>
-                            <button type="button" data-open-studio="fieldnote" class="open-studio-trigger owner-only-control hidden text-[11px] font-bold text-amberwarm-600 hover:underline">
-                                + Add Note
-                            </button>
-                        </div>
+                        <h3 class="font-serif text-lg font-bold text-espresso-950">Behind the Lens &amp; Dawn Trail Reflections</h3>
+                        <p id="home-fieldnotes-preview" class="text-xs text-stone-600 line-clamp-2 leading-relaxed">
+                            Personal field notes from early morning walks, monsoon trails, and patient wildlife observation across Karnataka.
+                        </p>
+                        <span class="inline-block text-xs font-bold text-[#2f5d46] pt-1">Read Field Notes &amp; Workshops &rarr;</span>
                     </div>
 
-                    <!-- 2. Conservation -->
-                    <div class="bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm flex flex-col justify-between space-y-4">
-                        <div class="space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-700"><i class="fa-solid fa-leaf mr-1.5"></i>Conservation</span>
-                                <span id="home-conservation-count" class="text-[11px] font-bold text-stone-400">Protect Wildlife</span>
-                            </div>
-                            <h3 class="font-serif text-lg font-bold text-espresso-950">Ethical Fieldcraft &amp; Habitat Protection</h3>
-                            <p id="home-conservation-preview" class="text-xs text-stone-600 leading-relaxed">
-                                Photography with zero disturbance—respecting nesting zones, documenting biodiversity, and inspiring awareness to protect Karnataka's wild habitats.
-                            </p>
+                    <div data-nav="workshops" class="nav-trigger bg-emerald-950 text-white rounded-2xl p-6 shadow-sm cursor-pointer hover:bg-emerald-900 transition-all space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-amberwarm-400"><i class="fa-solid fa-seedling mr-1.5"></i>Conservation</span>
+                            <span id="home-conservation-count" class="text-[11px] font-bold bg-white/10 text-amberwarm-400 px-2.5 py-0.5 rounded-full">3 Initiatives</span>
                         </div>
-                        <div class="pt-2 flex items-center justify-between border-t border-stone-100">
-                            <button type="button" data-nav="workshops" class="nav-trigger text-xs font-bold text-emerald-700 hover:underline">
-                                Explore Conservation &amp; Workshops &rarr;
-                            </button>
-                            <button type="button" data-open-studio="conservation" class="open-studio-trigger owner-only-control hidden text-[11px] font-bold text-amberwarm-600 hover:underline">
-                                + Add Update
-                            </button>
-                        </div>
+                        <h3 class="font-serif text-lg font-bold text-white">Protecting Habitats &amp; Ethical Fieldcraft</h3>
+                        <p id="home-conservation-preview" class="text-xs text-stone-300 line-clamp-2 leading-relaxed">
+                            Advocating zero-disturbance wildlife photography and documenting fragile local bird and reptile corridors.
+                        </p>
+                        <span class="inline-block text-xs font-bold text-amberwarm-400 pt-1">Explore Conservation Mission &rarr;</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- SECTION 4: DEDICATED ACHIEVEMENTS SECTION ON HOME PAGE -->
-        <section class="relative w-full bg-white py-14 sm:py-16 border-t border-stone-200/80 overflow-hidden">
-            <div class="relative z-10 max-w-[1060px] mx-auto px-6 space-y-8">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                    <div class="space-y-1.5">
-                        <span class="text-[11px] font-bold uppercase tracking-widest text-[#2f5d46]"><i class="fa-solid fa-award mr-1.5 text-amberwarm-600"></i>Milestones &amp; Recognition</span>
-                        <h2 class="font-sans text-xl sm:text-2xl font-bold text-espresso-950">Achievements</h2>
-                        <p class="text-stone-500 text-xs sm:text-sm max-w-xl">
-                            Career milestones, recognitions, exhibitions, and personal breakthroughs on my wildlife photography journey.
-                        </p>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <button type="button" data-nav="achievements" class="nav-trigger bg-stone-100 hover:bg-stone-200 text-espresso-950 font-semibold text-xs px-4 py-2 rounded-full transition-colors">
-                            View All &rarr;
-                        </button>
-                        <button type="button" data-open-studio="achievement" class="open-studio-trigger owner-only-control hidden bg-[#2f5d46] hover:bg-[#244937] text-white font-semibold text-xs px-4 py-2 rounded-full transition-colors">
-                            + Add Achievement
-                        </button>
-                    </div>
+        <!-- 3. DEDICATED ACHIEVEMENTS SECTION ON HOME -->
+        <section class="max-w-6xl mx-auto px-4 sm:px-8 py-14 sm:py-16 space-y-8">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-amberwarm-600">Milestones &amp; Recognition</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso-950 mt-1">Achievements &amp; Journey Milestones</h2>
                 </div>
-
-                <!-- Dynamic Achievements Cards Grid -->
-                <div id="home-achievements-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+                <button type="button" data-nav="achievements" class="nav-trigger text-xs font-bold text-[#2f5d46] hover:underline">
+                    View All Achievements &rarr;
+                </button>
             </div>
+            <div id="home-achievements-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
         </section>
     </main>
 
     <!-- ========================================================= -->
-    <!-- SUBPAGES CONTAINER (OUR WORK, GALLERY, WORKSHOPS, ETC.)   -->
+    <!-- SUBPAGES WRAPPER (#subpages-wrapper)                      -->
     <!-- ========================================================= -->
-    <div id="subpages-wrapper" class="hidden relative max-w-[1120px] w-full mx-auto px-4 sm:px-6 py-10 space-y-12 overflow-hidden">
-        <!-- Decorative Top-Right Flying Birds Line Art on Subpages -->
-        <svg aria-hidden="true" class="pointer-events-none select-none absolute top-2 right-2 w-40 h-28 text-[#2f5d46]/15 bird-float" viewBox="0 0 200 120" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-            <path d="M30,60 C44,44 62,45 74,57 C86,44 104,43 118,55" />
-            <path d="M98,32 C108,21 121,22 130,30 C139,21 152,20 162,29" />
-            <path d="M138,72 C146,63 156,64 162,71 C168,63 178,62 186,70" />
-        </svg>
-
-        <!-- PAGE 2: OUR WORK (STRICTLY WORK IMAGES, DETAILS, LIKE, SHARE & COMMENTS) -->
-        <section id="page-work" class="page-view hidden space-y-8 fade-in">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div id="subpages-wrapper" class="hidden flex-1 bg-white">
+        <!-- SUBPAGE 1: OUR WORK (INTERACTIVE STORY VIEWER + GRID) -->
+        <section id="page-work" class="page-view hidden max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-10 fade-in">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-5">
                 <div>
-                    <span class="text-[#2f5d46] text-[11px] font-bold uppercase tracking-widest">Field Stories &amp; Captures</span>
-                    <h1 class="font-sans text-3xl font-bold text-espresso-950 mt-1">Our Work</h1>
+                    <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#2f5d46]">Interactive Story Viewer</span>
+                    <h1 class="font-serif text-2xl sm:text-3xl font-bold text-espresso-950">Our Work &amp; Field Stories</h1>
                 </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" id="prev-work-btn" class="bg-stone-100 hover:bg-stone-200 text-espresso-950 text-xs font-bold px-3.5 py-2 rounded-full transition-colors">
-                        &larr; Previous
-                    </button>
-                    <button type="button" id="next-work-btn" class="bg-stone-100 hover:bg-stone-200 text-espresso-950 text-xs font-bold px-3.5 py-2 rounded-full transition-colors">
-                        Next &rarr;
-                    </button>
-                    <button type="button" data-open-studio="work" class="open-studio-trigger owner-only-control hidden bg-amberwarm-500 hover:bg-amberwarm-400 text-espresso-950 text-xs font-bold px-3.5 py-2 rounded-full transition-colors">
-                        + Upload Photo
-                    </button>
-                </div>
+                <button type="button" data-open-studio="work" class="owner-only-control open-studio-trigger hidden bg-amberwarm-500 hover:bg-amberwarm-400 text-espresso-950 font-bold text-xs px-4 py-2 rounded-full shadow">
+                    <i class="fa-solid fa-plus mr-1"></i>Add Story
+                </button>
             </div>
 
-            <!-- Main Story Viewer Card (Strictly Our Work Details, Image, EXIF, Like, Share & Comments) -->
-            <div id="work-empty-state" class="hidden bg-white text-espresso-950 border border-dashed border-stone-300 rounded-3xl p-10 text-center space-y-4 shadow-sm">
-                <div class="w-12 h-12 rounded-full bg-stone-100 text-[#2f5d46] flex items-center justify-center mx-auto text-lg">
-                    <i class="fa-solid fa-camera"></i>
-                </div>
-                <h2 class="font-serif text-xl font-bold text-espresso-950">No Stories Uploaded Yet</h2>
-                <p class="text-xs sm:text-sm text-stone-500 max-w-md mx-auto">
-                    Your portfolio is clean and ready. Log in as Owner (PIN: <strong>8067</strong>) and click <strong>+ Upload Photo</strong> to publish your wildlife captures one by one.
-                </p>
-                <div class="pt-1">
-                    <button type="button" data-open-studio="work" class="open-studio-trigger bg-[#2f5d46] hover:bg-[#244937] text-white font-bold text-xs px-5 py-2.5 rounded-full shadow transition-colors">
-                        + Upload Your First Story
-                    </button>
-                </div>
+            <!-- Empty State -->
+            <div id="work-empty-state" class="hidden bg-stone-50 border border-dashed border-stone-300 rounded-3xl p-10 text-center space-y-2">
+                <h3 class="font-serif text-lg font-bold text-espresso-950">No Wildlife Stories Yet</h3>
+                <p class="text-xs text-stone-500">Unlock Owner Mode to upload your wildlife photographs and field stories.</p>
             </div>
 
-            <div id="work-viewer-card" class="bg-white text-espresso-950 border border-stone-200 rounded-3xl overflow-hidden shadow-xl grid grid-cols-1 lg:grid-cols-12">
-                <div class="lg:col-span-7 bg-espresso-950 flex items-center justify-center relative min-h-[300px] sm:min-h-[440px]">
-                    <img id="work-main-img" src="" alt="Featured Wildlife Work" class="w-full max-h-[540px] object-contain">
-                    <span id="work-category-badge" class="absolute top-4 left-4 bg-amberwarm-500 text-espresso-950 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-md shadow">
-                        Birds
-                    </span>
-                    <span id="work-counter" class="absolute bottom-4 right-4 bg-black/75 text-white text-[11px] font-bold px-3 py-1 rounded-lg">
-                        Image 1 of 4
-                    </span>
+            <!-- Main Story Viewer Card -->
+            <div id="work-viewer-card" class="bg-[#f7f7f6] rounded-3xl overflow-hidden border border-stone-200 shadow-lg grid grid-cols-1 lg:grid-cols-12">
+                <div class="lg:col-span-7 bg-espresso-950 relative flex items-center justify-center min-h-[280px] sm:min-h-[440px]">
+                    <img id="work-main-img" src="" alt="Wildlife Story" class="w-full max-h-[540px] object-contain">
+                    <span id="work-category-badge" class="absolute top-4 left-4 bg-amberwarm-500 text-espresso-950 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">Birds</span>
+                    <span id="work-counter" class="absolute top-4 right-4 bg-black/70 text-white text-[11px] font-bold px-3 py-1 rounded-full">Image 1 of 9</span>
+                    <button type="button" id="prev-work-btn" aria-label="Previous Image" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/65 hover:bg-amberwarm-500 text-white hover:text-espresso-950 flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button type="button" id="next-work-btn" aria-label="Next Image" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/65 hover:bg-amberwarm-500 text-white hover:text-espresso-950 flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
                 </div>
+
                 <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between space-y-5">
                     <div class="space-y-3">
-                        <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-moss-700">
-                            <span><i class="fa-regular fa-calendar mr-1"></i><span id="work-date">Date</span></span>
-                            <span>&bull;</span>
-                            <span><i class="fa-solid fa-location-dot mr-1 text-amberwarm-600"></i><span id="work-place">Location</span></span>
+                        <div class="flex items-start justify-between gap-2">
+                            <h2 id="work-title" class="font-serif text-2xl font-bold text-espresso-950 leading-snug">Title</h2>
+                            <div class="owner-only-control hidden flex items-center gap-1.5 flex-shrink-0">
+                                <button type="button" id="work-edit-btn" class="bg-amberwarm-500 hover:bg-amberwarm-400 text-espresso-950 text-[11px] font-bold px-2.5 py-1 rounded-lg">Edit</button>
+                                <button type="button" id="work-delete-btn" class="bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">Delete</button>
+                            </div>
                         </div>
-                        <h2 id="work-title" class="font-serif text-2xl sm:text-3xl font-bold text-espresso-950">Story Title</h2>
-                        <div class="inline-block bg-stone-100 text-stone-700 text-[11px] font-semibold px-3 py-1 rounded-md">
-                            <i class="fa-solid fa-camera mr-1.5 text-amberwarm-600"></i><span id="work-exif">EXIF Settings</span>
+                        <div class="flex flex-wrap gap-3 text-[11px] font-semibold text-stone-500">
+                            <span><i class="fa-regular fa-calendar text-[#2f5d46] mr-1"></i><span id="work-date">Date</span></span>
+                            <span><i class="fa-solid fa-location-dot text-amberwarm-600 mr-1"></i><span id="work-place">Place</span></span>
                         </div>
-                        <p id="work-description" class="text-stone-600 text-xs sm:text-sm leading-relaxed">
-                            Field story description...
-                        </p>
-                    </div>
+                        <div class="text-[11px] font-mono bg-white border border-stone-200 rounded-lg px-3 py-1.5 text-stone-600">
+                            <i class="fa-solid fa-camera mr-1.5 text-[#2f5d46]"></i><span id="work-exif">EXIF</span>
+                        </div>
+                        <p id="work-description" class="text-xs sm:text-sm text-stone-700 leading-relaxed">Story description...</p>
 
-                    <div class="pt-4 border-t border-stone-200 space-y-4">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button type="button" id="work-like-btn" class="flex items-center gap-1.5 border border-stone-300 hover:border-rose-500 text-espresso-950 font-bold text-xs px-3.5 py-2 rounded-lg transition-colors">
-                                <i id="work-like-icon" class="fa-regular fa-heart text-rose-500 text-sm"></i>
-                                <span>Like (<span id="work-like-count">0</span>)</span>
+                        <!-- Like & Share Actions -->
+                        <div class="flex items-center gap-2.5 pt-2">
+                            <button type="button" id="work-like-btn" class="flex items-center gap-1.5 border border-stone-300 hover:border-rose-500 text-espresso-950 font-bold text-xs px-4 py-2 rounded-xl transition-colors">
+                                <i id="work-like-icon" class="fa-regular fa-heart text-rose-500"></i>
+                                <span>Like (<span id="work-like-count">1</span>)</span>
                             </button>
-                            <button type="button" id="work-share-btn" class="flex items-center gap-1.5 bg-stone-100 hover:bg-amberwarm-500 text-espresso-950 font-bold text-xs px-3.5 py-2 rounded-lg transition-colors">
-                                <i class="fa-solid fa-share-nodes"></i>
+                            <button type="button" id="work-share-btn" class="flex items-center gap-1.5 bg-espresso-950 hover:bg-espresso-800 text-white font-bold text-xs px-4 py-2 rounded-xl transition-colors">
+                                <i class="fa-solid fa-share-nodes text-amberwarm-400"></i>
                                 <span>Share</span>
                             </button>
-                            <button type="button" id="work-edit-btn" class="owner-only-control hidden flex items-center gap-1.5 bg-amberwarm-500 hover:bg-amberwarm-400 text-espresso-950 font-bold text-xs px-3.5 py-2 rounded-lg transition-colors">
-                                <i class="fa-solid fa-pen-to-square"></i>
-                                <span>Edit</span>
-                            </button>
-                            <button type="button" id="work-delete-btn" class="owner-only-control hidden flex items-center gap-1.5 bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 font-bold text-xs px-3.5 py-2 rounded-lg transition-colors">
-                                <i class="fa-solid fa-trash-can"></i>
-                                <span>Delete</span>
-                            </button>
                         </div>
+                    </div>
 
-                        <div class="space-y-2">
-                            <h3 class="font-serif text-sm font-bold text-espresso-950">Comments (<span id="work-comment-count">0</span>)</h3>
-                            <form id="work-comment-form" class="space-y-2 bg-stone-50 p-3 rounded-xl border border-stone-200">
-                                <input type="text" id="work-comment-author" placeholder="Your Name" required class="w-full bg-white border border-stone-300 rounded-md px-3 py-1.5 text-xs focus:outline-none focus:border-moss-700">
-                                <div class="flex gap-2">
-                                    <input type="text" id="work-comment-text" placeholder="Share your thoughts..." required class="w-full bg-white border border-stone-300 rounded-md px-3 py-1.5 text-xs focus:outline-none focus:border-moss-700">
-                                    <button type="submit" class="bg-moss-700 hover:bg-moss-800 text-white font-bold text-xs px-3.5 py-1.5 rounded-md flex-shrink-0">Post</button>
-                                </div>
-                            </form>
-                            <div id="work-comments-list" class="space-y-2 max-h-40 overflow-y-auto pr-1"></div>
-                        </div>
+                    <!-- Comments Section -->
+                    <div class="pt-4 border-t border-stone-200 space-y-3">
+                        <h3 class="font-serif text-sm font-bold text-espresso-950">Visitor Comments (<span id="work-comment-count">0</span>)</h3>
+                        <form id="work-comment-form" class="space-y-2">
+                            <input type="text" id="work-comment-author" placeholder="Your Name" required class="w-full bg-white border border-stone-300 rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:border-moss-700">
+                            <div class="flex gap-2">
+                                <input type="text" id="work-comment-text" placeholder="Share your thoughts on this capture..." required class="w-full bg-white border border-stone-300 rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:border-moss-700">
+                                <button type="submit" class="bg-moss-700 hover:bg-moss-800 text-white font-bold text-xs px-4 py-1.5 rounded-lg flex-shrink-0">Post</button>
+                            </div>
+                        </form>
+                        <div id="work-comments-list" class="space-y-2 max-h-40 overflow-y-auto pr-1"></div>
                     </div>
                 </div>
             </div>
 
-            <!-- Filter & All Work Thumbnails -->
-            <div class="space-y-4 pt-2">
-                <div class="flex flex-wrap items-center justify-between gap-3">
-                    <h3 class="font-serif text-xl font-bold text-espresso-950">All Field Stories</h3>
-                    <div class="flex flex-wrap gap-1.5">
-                        <button type="button" data-work-filter="All" class="work-filter-btn bg-[#2f5d46] text-white font-bold text-xs px-3 py-1.5 rounded-full">All</button>
-                        <button type="button" data-work-filter="Favorites" class="work-filter-btn bg-stone-100 text-espresso-950 font-semibold text-xs px-3 py-1.5 rounded-full">Favorites</button>
-                        <button type="button" data-work-filter="Birds" class="work-filter-btn bg-stone-100 text-espresso-950 font-semibold text-xs px-3 py-1.5 rounded-full">Birds</button>
-                        <button type="button" data-work-filter="Reptiles" class="work-filter-btn bg-stone-100 text-espresso-950 font-semibold text-xs px-3 py-1.5 rounded-full">Reptiles</button>
-                        <button type="button" data-work-filter="Macro" class="work-filter-btn bg-stone-100 text-espresso-950 font-semibold text-xs px-3 py-1.5 rounded-full">Macro</button>
-                        <button type="button" data-work-filter="Landscapes" class="work-filter-btn bg-stone-100 text-espresso-950 font-semibold text-xs px-3 py-1.5 rounded-full">Landscapes</button>
-                    </div>
+            <!-- Category Filter & Thumbnails -->
+            <div class="space-y-5">
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                    <button type="button" data-work-filter="All" class="work-filter-btn bg-[#2f5d46] text-white font-bold px-4 py-1.5 rounded-full">All</button>
+                    <button type="button" data-work-filter="Birds" class="work-filter-btn bg-stone-100 text-espresso-950 font-semibold px-4 py-1.5 rounded-full">Birds</button>
+                    <button type="button" data-work-filter="Reptiles" class="work-filter-btn bg-stone-100 text-espresso-950 font-semibold px-4 py-1.5 rounded-full">Reptiles</button>
+                    <button type="button" data-work-filter="Macro" class="work-filter-btn bg-stone-100 text-espresso-950 font-semibold px-4 py-1.5 rounded-full">Macro</button>
+                    <button type="button" data-work-filter="Landscapes" class="work-filter-btn bg-stone-100 text-espresso-950 font-semibold px-4 py-1.5 rounded-full">Landscapes</button>
+                    <button type="button" data-work-filter="Favorites" class="work-filter-btn bg-stone-100 text-espresso-950 font-semibold px-4 py-1.5 rounded-full"><i class="fa-solid fa-heart text-rose-500 mr-1"></i>Favorites</button>
                 </div>
-                <div id="work-thumbnails-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+                <div id="work-thumbnails-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
             </div>
         </section>
 
-        <!-- PAGE 5: WORKSHOPS (INCLUDES STORIES / FIELD NOTES & CONSERVATION) -->
-        <section id="page-workshops" class="page-view hidden space-y-10 fade-in">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <!-- SUBPAGE 2: PHOTO GALLERY -->
+        <section id="page-gallery" class="page-view hidden max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-8 fade-in">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-5">
                 <div>
-                    <span class="text-[#2f5d46] text-[11px] font-bold uppercase tracking-widest">Learn In The Field &bull; Stories &bull; Conservation</span>
-                    <h1 class="font-sans text-3xl font-bold text-espresso-950 mt-1">Workshops, Field Notes &amp; Conservation</h1>
+                    <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#2f5d46]">Curated Exhibition</span>
+                    <h1 class="font-serif text-2xl sm:text-3xl font-bold text-espresso-950">Wildlife Photo Gallery</h1>
                 </div>
-                <div class="flex flex-wrap gap-2">
-                    <button type="button" data-open-studio="workshop" class="open-studio-trigger owner-only-control hidden bg-[#2f5d46] hover:bg-[#244937] text-white font-bold text-xs px-3.5 py-2 rounded-full">
-                        + Workshop
-                    </button>
-                    <button type="button" data-open-studio="fieldnote" class="open-studio-trigger owner-only-control hidden bg-amberwarm-500 hover:bg-amberwarm-400 text-espresso-950 font-bold text-xs px-3.5 py-2 rounded-full">
-                        + Field Note
-                    </button>
-                    <button type="button" data-open-studio="conservation" class="open-studio-trigger owner-only-control hidden bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-full">
-                        + Conservation
-                    </button>
+                <button type="button" data-open-studio="gallery" class="owner-only-control open-studio-trigger hidden bg-amberwarm-500 hover:bg-amberwarm-400 text-espresso-950 font-bold text-xs px-4 py-2 rounded-full shadow">
+                    <i class="fa-solid fa-plus mr-1"></i>Add Photo
+                </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+                <button type="button" data-gallery-filter="All" class="gal-filter-btn bg-[#2f5d46] text-white font-bold px-4 py-1.5 rounded-full">All Captures</button>
+                <button type="button" data-gallery-filter="Birds" class="gal-filter-btn bg-stone-100 text-espresso-950 font-semibold px-4 py-1.5 rounded-full">Birds</button>
+                <button type="button" data-gallery-filter="Reptiles" class="gal-filter-btn bg-stone-100 text-espresso-950 font-semibold px-4 py-1.5 rounded-full">Reptiles</button>
+                <button type="button" data-gallery-filter="Macro" class="gal-filter-btn bg-stone-100 text-espresso-950 font-semibold px-4 py-1.5 rounded-full">Macro</button>
+                <button type="button" data-gallery-filter="Landscapes" class="gal-filter-btn bg-stone-100 text-espresso-950 font-semibold px-4 py-1.5 rounded-full">Landscapes</button>
+            </div>
+
+            <div id="gallery-main-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- SUBPAGE 3: WORKSHOPS, STORIES / FIELD NOTES & CONSERVATION -->
+        <section id="page-workshops" class="page-view hidden max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-12 fade-in">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-5">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#2f5d46]">Learning, Field Logs &amp; Ethics</span>
+                    <h1 class="font-serif text-2xl sm:text-3xl font-bold text-espresso-950">Workshops, Stories &amp; Conservation</h1>
+                </div>
+                <div class="owner-only-control hidden flex flex-wrap gap-2">
+                    <button type="button" data-open-studio="workshop" class="open-studio-trigger bg-amberwarm-500 text-espresso-950 font-bold text-xs px-3.5 py-2 rounded-full">+ Workshop</button>
+                    <button type="button" data-open-studio="fieldnote" class="open-studio-trigger bg-[#2f5d46] text-white font-bold text-xs px-3.5 py-2 rounded-full">+ Field Note</button>
+                    <button type="button" data-open-studio="conservation" class="open-studio-trigger bg-emerald-700 text-white font-bold text-xs px-3.5 py-2 rounded-full">+ Conservation</button>
                 </div>
             </div>
 
-            <!-- Workshops Grid -->
-            <div class="space-y-4">
-                <h2 class="font-serif text-xl font-bold text-espresso-950">Field Workshops</h2>
+            <!-- Field Workshops -->
+            <div class="space-y-5">
+                <h2 class="font-serif text-xl font-bold text-espresso-950">Field Mentoring &amp; Wildlife Workshops</h2>
                 <div id="workshops-list-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
             </div>
 
-            <!-- Stories / Field Notes & Conservation Combined Two-Column Hub -->
-            <div class="pt-6 border-t border-stone-200 grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <!-- Stories / Field Notes -->
+            <!-- Stories / Field Notes & Conservation Split -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-2">
                 <div class="space-y-4">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <span class="text-[10px] font-bold uppercase tracking-widest text-[#2f5d46]">Photographer Journal</span>
-                            <h2 class="font-serif text-xl font-bold text-espresso-950">Stories / Field Notes</h2>
-                        </div>
-                        <button type="button" data-open-studio="fieldnote" class="open-studio-trigger owner-only-control hidden text-xs font-bold text-[#2f5d46] hover:underline">+ Add Note</button>
-                    </div>
+                    <h2 class="font-serif text-xl font-bold text-espresso-950"><i class="fa-solid fa-feather-pointed text-[#2f5d46] mr-2"></i>Stories / Field Notes</h2>
                     <div id="fieldnotes-list-container" class="space-y-4"></div>
                 </div>
-
-                <!-- Conservation -->
                 <div class="space-y-4">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-700">Protecting Wildlife</span>
-                            <h2 class="font-serif text-xl font-bold text-espresso-950">Conservation Initiatives</h2>
-                        </div>
-                        <button type="button" data-open-studio="conservation" class="open-studio-trigger owner-only-control hidden text-xs font-bold text-emerald-700 hover:underline">+ Add Initiative</button>
-                    </div>
+                    <h2 class="font-serif text-xl font-bold text-espresso-950"><i class="fa-solid fa-seedling text-emerald-700 mr-2"></i>Conservation &amp; Field Ethics</h2>
                     <div id="conservation-list-container" class="space-y-4"></div>
                 </div>
             </div>
         </section>
 
-        <!-- DEDICATED ACHIEVEMENTS SUBPAGE -->
-        <section id="page-achievements" class="page-view hidden space-y-6 fade-in">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <!-- SUBPAGE 4: ACHIEVEMENTS -->
+        <section id="page-achievements" class="page-view hidden max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-8 fade-in">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-5">
                 <div>
-                    <span class="text-[#2f5d46] text-[11px] font-bold uppercase tracking-widest">Career Milestones &amp; Honors</span>
-                    <h1 class="font-sans text-3xl font-bold text-espresso-950 mt-1">Achievements</h1>
-                    <p class="text-stone-600 text-xs sm:text-sm mt-1">Awards, features, exhibitions, and defining milestones along my photography path.</p>
+                    <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-amberwarm-600">Career &amp; Milestones</span>
+                    <h1 class="font-serif text-2xl sm:text-3xl font-bold text-espresso-950">Achievements &amp; Recognition</h1>
                 </div>
-                <button type="button" data-open-studio="achievement" class="open-studio-trigger owner-only-control hidden bg-[#2f5d46] hover:bg-[#244937] text-white font-bold text-xs px-4 py-2.5 rounded-full self-start">
+                <button type="button" data-open-studio="achievement" class="owner-only-control open-studio-trigger hidden bg-amberwarm-500 text-espresso-950 font-bold text-xs px-4 py-2 rounded-full">
                     + Add Achievement
                 </button>
             </div>
-            <div id="achievements-page-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            <div id="achievements-page-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
         </section>
 
-        <!-- PAGE 3: GALLERY -->
-        <section id="page-gallery" class="page-view hidden space-y-6 fade-in">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <!-- SUBPAGE 5: NEXT WALK -->
+        <section id="page-nextwalk" class="page-view hidden max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-8 fade-in">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-5">
                 <div>
-                    <span class="text-[#2f5d46] text-[11px] font-bold uppercase tracking-widest">Curated Portfolio</span>
-                    <h1 class="font-sans text-3xl font-bold text-espresso-950 mt-1">Photo Gallery</h1>
+                    <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#2f5d46]">Upcoming Expeditions</span>
+                    <h1 class="font-serif text-2xl sm:text-3xl font-bold text-espresso-950">Next Wildlife Walk</h1>
                 </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" data-gallery-filter="All" class="gal-filter-btn bg-[#2f5d46] text-white font-bold text-xs px-3.5 py-2 rounded-full">All</button>
-                    <button type="button" data-gallery-filter="Birds" class="gal-filter-btn bg-stone-100 text-espresso-950 font-semibold text-xs px-3.5 py-2 rounded-full">Birds</button>
-                    <button type="button" data-gallery-filter="Reptiles" class="gal-filter-btn bg-stone-100 text-espresso-950 font-semibold text-xs px-3.5 py-2 rounded-full">Reptiles</button>
-                    <button type="button" data-gallery-filter="Macro" class="gal-filter-btn bg-stone-100 text-espresso-950 font-semibold text-xs px-3.5 py-2 rounded-full">Macro</button>
-                    <button type="button" data-gallery-filter="Landscapes" class="gal-filter-btn bg-stone-100 text-espresso-950 font-semibold text-xs px-3.5 py-2 rounded-full">Landscapes</button>
-                    <button type="button" data-open-studio="gallery" class="open-studio-trigger owner-only-control hidden bg-amberwarm-500 hover:bg-amberwarm-400 text-espresso-950 font-bold text-xs px-3.5 py-2 rounded-full">+ Add Photo</button>
-                </div>
-            </div>
-            <div id="gallery-main-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-        </section>
-
-        <!-- PAGE 6: NEXT WALK -->
-        <section id="page-nextwalk" class="page-view hidden space-y-6 fade-in">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <span class="text-[#2f5d46] text-[11px] font-bold uppercase tracking-widest">Upcoming Field Destinations</span>
-                    <h1 class="font-sans text-3xl font-bold text-espresso-950 mt-1">Next Walk</h1>
-                    <p class="text-stone-600 text-xs sm:text-sm mt-1">Where I am heading next, travel routes, and target wildlife.</p>
-                </div>
-                <button type="button" data-open-studio="nextwalk" class="open-studio-trigger owner-only-control hidden bg-[#2f5d46] hover:bg-[#244937] text-white font-bold text-xs px-4 py-2.5 rounded-full self-start">
-                    + Add Next Walk
+                <button type="button" data-open-studio="nextwalk" class="owner-only-control open-studio-trigger hidden bg-amberwarm-500 text-espresso-950 font-bold text-xs px-4 py-2 rounded-full">
+                    + Schedule Walk
                 </button>
             </div>
             <div id="nextwalk-list-container" class="space-y-6"></div>
         </section>
 
-        <!-- PAGE 7: GEAR -->
-        <section id="page-gear" class="page-view hidden space-y-6 fade-in">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <!-- SUBPAGE 6: GEAR -->
+        <section id="page-gear" class="page-view hidden max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-8 fade-in">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-5">
                 <div>
-                    <span class="text-[#2f5d46] text-[11px] font-bold uppercase tracking-widest">In The Camera Bag</span>
-                    <h1 class="font-sans text-3xl font-bold text-espresso-950 mt-1">Field Gear &amp; Setup</h1>
+                    <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#2f5d46]">In My Camera Bag</span>
+                    <h1 class="font-serif text-2xl sm:text-3xl font-bold text-espresso-950">Field Gear &amp; Setup</h1>
                 </div>
-                <button type="button" data-open-studio="gear" class="open-studio-trigger owner-only-control hidden bg-[#2f5d46] hover:bg-[#244937] text-white font-bold text-xs px-4 py-2.5 rounded-full self-start">
-                    + Add Gear Item
+                <button type="button" data-open-studio="gear" class="owner-only-control open-studio-trigger hidden bg-amberwarm-500 text-espresso-950 font-bold text-xs px-4 py-2 rounded-full">
+                    + Add Gear
                 </button>
             </div>
-            <div id="gear-items-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            <div id="gear-items-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
         </section>
 
-        <!-- ========================================================= -->
-        <!-- PAGE 8: ABOUT US (STRICTLY ABOUT MOHAN IRAYYA ONLY)       -->
-        <!-- ========================================================= -->
-        <section id="page-about" class="page-view hidden fade-in">
-            <div class="bg-white text-espresso-950 border border-stone-200 rounded-3xl overflow-hidden shadow-xl grid grid-cols-1 lg:grid-cols-12">
-                <!-- Left Sticky Portrait Column -->
-                <div class="lg:col-span-5 bg-stone-800 relative min-h-[420px] lg:min-h-full">
-                    <img id="about-portrait-img" src="IMG_7360_2.PNG" data-fallback="IMG_7360.PNG" data-secondary-fallback="IMG_7360.png" alt="Mohan Irayya - Wildlife &amp; Nature Photographer" class="w-full h-full object-cover object-top">
-                    <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/80 via-black/35 to-transparent pointer-events-none"></div>
-                    <div class="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
-                        <div class="bg-[#2f5d46] text-white font-bold text-xs px-3.5 py-1.5 rounded-full shadow">
-                            Bengaluru, Karnataka, India
-                        </div>
-                        <span class="text-white/90 text-[11px] font-semibold">Since 2012 Dream &bull; 2017 Field</span>
+        <!-- SUBPAGE 7: ABOUT US -->
+        <section id="page-about" class="page-view hidden max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-12 fade-in">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <!-- Portrait Column -->
+                <div class="lg:col-span-5 lg:sticky lg:top-8 space-y-5">
+                    <div class="aspect-[4/5] rounded-3xl overflow-hidden shadow-xl border-4 border-stone-100 bg-stone-900 relative">
+                        <img id="about-portrait-img" src="IMG_7360_2.PNG" data-fallback="IMG_7360_2.png" data-secondary-fallback="https://placehold.co/800x1000/1f1a18/f0b338?text=Mohan+Irayya" alt="Mohan Irayya" class="w-full h-full object-cover">
+                        <button type="button" class="owner-only-control quick-about-upload-btn hidden absolute bottom-3 right-3 bg-amberwarm-500 text-espresso-950 font-bold text-[11px] px-3 py-1.5 rounded-full shadow-lg">
+                            <i class="fa-solid fa-camera mr-1"></i>Change Photo
+                        </button>
                     </div>
-                    <button type="button" data-quick-about-upload="true" class="quick-about-upload-btn absolute top-4 right-4 bg-black/80 hover:bg-amberwarm-500 hover:text-espresso-950 text-white font-bold text-xs px-3.5 py-2 rounded-full shadow backdrop-blur-sm transition-colors flex items-center gap-1.5">
-                        <i class="fa-solid fa-camera"></i>
-                        <span>Change Photo</span>
-                    </button>
+                    <div class="bg-[#f7f7f6] rounded-2xl p-5 border border-stone-200/80 space-y-1">
+                        <div class="font-serif font-bold text-lg text-espresso-950">Mohan Irayya</div>
+                        <div class="text-xs font-bold text-[#2f5d46]">Wildlife &amp; Nature Photographer</div>
+                        <div class="text-xs text-stone-500"><i class="fa-solid fa-location-dot text-amberwarm-600 mr-1.5"></i>Bengaluru, Karnataka, India</div>
+                    </div>
                 </div>
 
-                <!-- Right Complete Story Column -->
-                <div class="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-center space-y-6">
-                    <!-- Tagline Banner -->
-                    <div class="bg-[#f7f7f6] border-l-4 border-[#2f5d46] rounded-r-2xl p-4 sm:p-5">
-                        <span class="text-[#2f5d46] text-[10px] font-bold uppercase tracking-widest block mb-1">Tagline</span>
-                        <p class="font-serif italic text-base sm:text-lg text-espresso-950 font-medium leading-relaxed">
-                            “A dream that started with a newspaper photograph in 2012 is still alive in every frame I capture today.”
-                        </p>
-                    </div>
-
-                    <!-- About Me Intro -->
-                    <div class="space-y-2.5">
-                        <span class="text-[#2f5d46] text-xs font-bold uppercase tracking-widest">About Me</span>
-                        <h1 class="font-sans text-3xl sm:text-4xl font-bold text-espresso-950">Mohan Irayya</h1>
-                        <p class="text-stone-700 text-sm leading-relaxed">
-                            Hello! I'm <strong>Mohan Irayya</strong>, a Wildlife and Nature Photographer based in <strong>Bengaluru, Karnataka, India</strong>.
-                        </p>
+                <!-- Full Story Column -->
+                <div class="lg:col-span-7 space-y-7">
+                    <div class="space-y-3 border-b border-stone-200 pb-6">
+                        <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#2f5d46]">About Me</span>
+                        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-950 leading-tight">
+                            Hello! I’m Mohan Irayya, a Wildlife and Nature Photographer based in Bengaluru, Karnataka, India.
+                        </h1>
                     </div>
 
                     <!-- Where My Dream Began -->
-                    <div class="space-y-2.5 pt-2 border-t border-stone-200/80">
-                        <h2 class="font-serif text-xl font-bold text-espresso-950">Where My Dream Began</h2>
-                        <p class="text-stone-700 text-sm leading-relaxed">
+                    <div class="space-y-3">
+                        <h2 class="font-serif text-xl sm:text-2xl font-bold text-espresso-950 flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-full bg-amberwarm-500/20 text-amberwarm-600 flex items-center justify-center text-xs font-bold">2012</span>
+                            <span>Where My Dream Began</span>
+                        </h2>
+                        <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
                             Every journey has a beginning, and mine started in 2012 with an unforgettable moment.
                         </p>
-                        <p class="text-stone-700 text-sm leading-relaxed">
+                        <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
                             One day, while reading a newspaper, I came across photographs of Kannada actor <strong>D Boss Darshan Thoogudeepa</strong> during a wildlife safari, along with pictures of him using a camera. Those photographs caught my attention and sparked something special within me. I was fascinated by the connection between photography and wildlife.
                         </p>
-                        <p class="text-stone-700 text-sm leading-relaxed">
-                            At that moment, I made a decision: <strong>I wanted to become a Wildlife Photographer.</strong>
-                        </p>
-                        <p class="text-stone-700 text-sm leading-relaxed">
-                            That newspaper moment became the beginning of a dream that continues to inspire me even today. I also made myself a promise that one day, I would capture a wildlife photograph with my own camera and personally present a printed copy of that photograph to D Boss Darshan.
+                        <blockquote class="bg-[#f7f7f6] border-l-4 border-amberwarm-500 rounded-r-2xl p-4 text-xs sm:text-sm font-serif italic text-espresso-950">
+                            “At that moment, I made a decision: I wanted to become a Wildlife Photographer.”
+                        </blockquote>
+                        <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                            That newspaper moment became the beginning of a dream that continues to inspire me even today. I also made myself a promise that one day, I would capture a wildlife photograph with my own camera and personally present a printed copy of that photograph to <strong>D Boss Darshan</strong>.
                         </p>
                     </div>
 
                     <!-- My Photography Journey -->
-                    <div class="space-y-2.5 pt-2 border-t border-stone-200/80">
-                        <h2 class="font-serif text-xl font-bold text-espresso-950">My Photography Journey</h2>
-                        <p class="text-stone-700 text-sm leading-relaxed">
+                    <div class="space-y-3 pt-2">
+                        <h2 class="font-serif text-xl sm:text-2xl font-bold text-espresso-950 flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-full bg-[#2f5d46]/15 text-[#2f5d46] flex items-center justify-center text-xs font-bold">2017</span>
+                            <span>My Photography Journey</span>
+                        </h2>
+                        <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
                             What began as a dream in 2012 gradually turned into a passion. In 2017, I took my first steps into wildlife photography and started exploring the natural world through my camera lens.
                         </p>
-                        <p class="text-stone-700 text-sm leading-relaxed">
+                        <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
                             My journey began with mobile photography and basic photo editing. Slowly, I learned about cameras, lenses, photography techniques, and the importance of understanding light, composition, and animal behaviour.
                         </p>
-                        <p class="text-stone-700 text-sm leading-relaxed">
+                        <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
                             Today, I enjoy photographing birds, mammals, reptiles, amphibians, insects, and the little details of nature that often go unnoticed.
                         </p>
                     </div>
 
                     <!-- My Photography Philosophy -->
-                    <div class="space-y-2.5 pt-2 border-t border-stone-200/80">
-                        <h2 class="font-serif text-xl font-bold text-espresso-950">My Photography Philosophy</h2>
-                        <p class="text-stone-700 text-sm leading-relaxed">
+                    <div class="space-y-3 pt-2">
+                        <h2 class="font-serif text-xl sm:text-2xl font-bold text-espresso-950 flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-full bg-espresso-950 text-amberwarm-400 flex items-center justify-center text-xs"><i class="fa-solid fa-feather-pointed"></i></span>
+                            <span>My Photography Philosophy</span>
+                        </h2>
+                        <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
                             For me, wildlife photography is much more than capturing a beautiful image. It is about patience, observation, understanding nature, and appreciating every moment spent in the wild.
                         </p>
-                        <p class="text-stone-700 text-sm leading-relaxed">
+                        <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
                             I strongly believe that becoming a good photographer starts with genuine interest, followed by learning, practice, and patience. Expensive camera equipment alone cannot create a great photograph; passion and dedication make the real difference.
                         </p>
-                        <p class="text-stone-700 text-sm leading-relaxed">
+                        <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
                             Through my photographs, I want to share the beauty of wildlife, inspire others to explore nature, and encourage awareness about wildlife and conservation.
                         </p>
-                        <p class="text-stone-700 text-sm leading-relaxed">
+                        <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
                             My journey is still continuing. I am always learning, exploring new places, discovering new species, and improving my photography.
                         </p>
-                        <p class="text-espresso-950 font-bold text-sm leading-relaxed pt-1">
+                        <p class="text-xs sm:text-sm font-semibold text-espresso-950 leading-relaxed">
                             A dream that started with a newspaper photograph in 2012 is still alive in every frame I capture today.
                         </p>
-                        <p class="text-stone-700 text-sm italic">
+                    </div>
+
+                    <!-- Welcome & Signature Box -->
+                    <div class="bg-espresso-950 text-white rounded-3xl p-6 sm:p-7 space-y-3 shadow-lg">
+                        <p class="font-serif text-lg sm:text-xl text-amberwarm-400">
                             Welcome to my world of wildlife and nature photography!
                         </p>
-                    </div>
-
-                    <!-- Sign-Off & Direct Links -->
-                    <div class="pt-4 border-t border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div>
-                            <div class="font-bold text-base text-espresso-950">Mohan Irayya</div>
-                            <div class="text-xs text-stone-600">Wildlife &amp; Nature Photographer</div>
-                            <div class="text-xs font-semibold text-[#2f5d46]">Bengaluru, Karnataka, India</div>
-                        </div>
-                        <div class="flex flex-wrap gap-2.5">
-                            <button type="button" data-nav="contact" class="nav-trigger bg-[#2f5d46] hover:bg-[#244937] text-white font-bold text-xs px-4 py-2.5 rounded-full transition-colors">Connect With Me</button>
-                            <a href="https://wa.me/918050378067?text=Hi%20Mohan%2C%20I%20would%20like%20more%20information%20about%20your%20wildlife%20photography!" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-4 py-2.5 rounded-full flex items-center gap-1.5 transition-colors">
-                                <i class="fa-brands fa-whatsapp text-sm"></i>
-                                <span>WhatsApp (+91 8050378067)</span>
-                            </a>
+                        <div class="pt-2 border-t border-espresso-800 flex flex-wrap items-center justify-between gap-4">
+                            <div>
+                                <div class="font-serif font-bold text-base text-white">Mohan Irayya</div>
+                                <div class="text-xs text-stone-300">Wildlife &amp; Nature Photographer &bull; Bengaluru, Karnataka, India</div>
+                            </div>
+                            <div class="flex gap-2.5">
+                                <button type="button" data-nav="work" class="nav-trigger bg-amberwarm-500 hover:bg-amberwarm-400 text-espresso-950 font-bold text-xs px-4 py-2 rounded-full">
+                                    View My Work &rarr;
+                                </button>
+                                <button type="button" data-nav="contacts" class="nav-trigger border border-white/30 hover:border-amberwarm-400 text-white font-bold text-xs px-4 py-2 rounded-full">
+                                    Contact Me
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ========================================================= -->
-        <!-- PAGE 9: CONTACTS (STRICTLY CONTACT & SOCIAL CHANNELS)     -->
-        <!-- ========================================================= -->
-        <section id="page-contact" class="page-view hidden fade-in">
-            <div class="bg-white text-espresso-950 border border-stone-200 rounded-3xl overflow-hidden shadow-xl grid grid-cols-1 lg:grid-cols-12">
-                <div class="lg:col-span-5 bg-moss-700 text-white p-7 sm:p-10 flex flex-col justify-between space-y-6">
-                    <div class="space-y-3">
-                        <span class="text-amberwarm-400 text-xs font-bold uppercase tracking-widest">Connect With Me</span>
-                        <h1 class="font-serif text-3xl font-bold">Inquiries, Prints &amp; Field Walks</h1>
-                        <p class="text-stone-100 text-xs sm:text-sm leading-relaxed">
-                            Reach out directly via WhatsApp, Instagram, Gmail, or Facebook for fine-art wildlife prints, workshop bookings, or joining an upcoming field walk in Karnataka.
-                        </p>
+        <!-- SUBPAGE 8: CONTACTS -->
+        <section id="page-contacts" class="page-view hidden max-w-5xl mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-8 fade-in">
+            <div class="border-b border-stone-200 pb-5">
+                <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#2f5d46]">Connect &amp; Collaborate</span>
+                <h1 class="font-serif text-2xl sm:text-3xl font-bold text-espresso-950">Contact Mohan Irayya</h1>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+                <div class="md:col-span-5 space-y-4 bg-[#f7f7f6] p-6 rounded-3xl border border-stone-200">
+                    <h2 class="font-serif text-lg font-bold text-espresso-950">Direct Reach</h2>
+                    <div class="space-y-3 text-xs text-stone-700">
+                        <p><i class="fa-solid fa-location-dot text-[#2f5d46] w-5"></i>Bengaluru, Karnataka, India</p>
+                        <p><i class="fa-solid fa-envelope text-[#2f5d46] w-5"></i>mohaninaik8050@gmail.com</p>
+                        <p><i class="fa-brands fa-whatsapp text-emerald-600 w-5"></i>+91 8050378067</p>
+                        <p><i class="fa-brands fa-instagram text-pink-600 w-5"></i>@mohan_irayya</p>
                     </div>
-                    <div class="space-y-3 text-xs sm:text-sm">
-                        <a href="https://wa.me/918050378067?text=Hi%20Mohan%2C%20I%20visited%20www.mohanirayya.in%20and%20would%20like%20more%20information!" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 hover:text-amberwarm-400 transition-colors">
-                            <i class="fa-brands fa-whatsapp text-amberwarm-400 text-base"></i>
-                            <span>+91 8050378067 (Tap to Chat on WhatsApp)</span>
-                        </a>
-                        <a href="mailto:mohaninaik8050@gmail.com?subject=Inquiry%20-%20Mohan%20Irayya%20Photography" class="flex items-center gap-3 hover:text-amberwarm-400 transition-colors">
-                            <i class="fa-solid fa-envelope text-amberwarm-400"></i>
-                            <span>mohaninaik8050@gmail.com (Gmail Direct)</span>
-                        </a>
-                        <a href="https://instagram.com/mohan_irayya" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 hover:text-amberwarm-400 transition-colors">
-                            <i class="fa-brands fa-instagram text-amberwarm-400"></i>
-                            <span>@mohan_irayya (Instagram)</span>
-                        </a>
-                        <a href="https://www.facebook.com/search/top?q=Mohan%20Irayya%20Photography" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 hover:text-amberwarm-400 transition-colors">
-                            <i class="fa-brands fa-facebook text-amberwarm-400"></i>
-                            <span>Mohan Irayya Photography (Facebook)</span>
-                        </a>
-                        <div class="flex items-center gap-3">
-                            <i class="fa-solid fa-globe text-amberwarm-400"></i>
-                            <span>www.mohanirayya.in</span>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <i class="fa-solid fa-location-dot text-amberwarm-400"></i>
-                            <span>Murudeshwar, Karnataka, India</span>
-                        </div>
-                    </div>
-
-                    <!-- Quick One-Tap Connect Buttons -->
-                    <div class="pt-4 border-t border-white/15 space-y-2.5">
-                        <div class="text-[11px] font-bold uppercase tracking-wider text-amberwarm-400">Connect For More Information</div>
-                        <div class="grid grid-cols-2 gap-2 text-xs font-bold">
-                            <a href="https://wa.me/918050378067?text=Hi%20Mohan%2C%20I%20would%20like%20more%20information%20about%20your%20photography%20and%20upcoming%20walks!" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition-colors shadow">
-                                <i class="fa-brands fa-whatsapp text-sm"></i>
-                                <span>WhatsApp</span>
-                            </a>
-                            <a href="https://instagram.com/mohan_irayya" target="_blank" rel="noopener noreferrer" class="bg-pink-600 hover:bg-pink-500 text-white px-3 py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition-colors shadow">
-                                <i class="fa-brands fa-instagram text-sm"></i>
-                                <span>Instagram</span>
-                            </a>
-                            <a href="mailto:mohaninaik8050@gmail.com?subject=More%20Information%20-%20Mohan%20Irayya%20Photography" class="bg-amberwarm-500 hover:bg-amberwarm-400 text-espresso-950 px-3 py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition-colors shadow">
-                                <i class="fa-solid fa-envelope text-sm"></i>
-                                <span>Gmail</span>
-                            </a>
-                            <a href="https://www.facebook.com/search/top?q=Mohan%20Irayya%20Photography" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white px-3 py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition-colors shadow">
-                                <i class="fa-brands fa-facebook-f text-sm"></i>
-                                <span>Facebook</span>
-                            </a>
-                        </div>
-                    </div>
+                    <a href="https://wa.me/918050378067" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow">
+                        <i class="fa-brands fa-whatsapp text-sm"></i>
+                        <span>Chat on WhatsApp</span>
+                    </a>
                 </div>
-
-                <div class="lg:col-span-7 p-7 sm:p-10">
-                    <h2 class="font-serif text-2xl font-bold mb-1">Connect For More Information</h2>
-                    <p class="text-xs text-stone-500 mb-4">Fill out the details below or message directly on WhatsApp for an instant response.</p>
-                    <form id="contact-page-form" class="space-y-4">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-bold text-stone-600 mb-1">Your Name *</label>
-                                <input type="text" required placeholder="Enter your name" class="w-full border border-stone-300 rounded-lg px-3.5 py-2 text-xs focus:outline-none focus:border-moss-700">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-stone-600 mb-1">Email Address *</label>
-                                <input type="email" required placeholder="you@example.com" class="w-full border border-stone-300 rounded-lg px-3.5 py-2 text-xs focus:outline-none focus:border-moss-700">
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-stone-600 mb-1">Topic / More Information About *</label>
-                            <input type="text" id="contact-subject" required placeholder="Print Order / Workshop / Next Walk / Collaboration" class="w-full border border-stone-300 rounded-lg px-3.5 py-2 text-xs focus:outline-none focus:border-moss-700">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-stone-600 mb-1">Message *</label>
-                            <textarea rows="4" required placeholder="Write your message here..." class="w-full border border-stone-300 rounded-lg px-3.5 py-2 text-xs focus:outline-none focus:border-moss-700"></textarea>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-3">
-                            <button type="submit" class="bg-amberwarm-500 hover:bg-amberwarm-400 text-espresso-950 font-bold text-xs px-6 py-2.5 rounded-lg transition-colors">
-                                Send Message
-                            </button>
-                            <a href="https://wa.me/918050378067?text=Hi%20Mohan%2C%20I%20would%20like%20more%20information%20regarding%20your%20photography!" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-5 py-2.5 rounded-lg flex items-center gap-1.5 transition-colors">
-                                <i class="fa-brands fa-whatsapp text-sm"></i>
-                                <span>Chat on WhatsApp (+91 8050378067)</span>
-                            </a>
-                        </div>
-                    </form>
-                </div>
+                <form id="contact-page-form" class="md:col-span-7 bg-white p-6 rounded-3xl border border-stone-200 shadow-sm space-y-4">
+                    <h2 class="font-serif text-lg font-bold text-espresso-950">Send a Message</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <input type="text" placeholder="Your Name *" required class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-moss-700">
+                        <input type="email" placeholder="Your Email *" required class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-moss-700">
+                    </div>
+                    <input type="text" placeholder="Subject (Print Inquiry / Workshop / Collaboration)" required class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-moss-700">
+                    <textarea rows="4" placeholder="Write your message..." required class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-moss-700"></textarea>
+                    <button type="submit" class="bg-espresso-950 hover:bg-espresso-800 text-white font-bold text-xs px-6 py-3 rounded-xl">Send Message</button>
+                </form>
             </div>
         </section>
-
     </div>
 
     <!-- ========================================================= -->
-    <!-- CLEAN LIGHT EDITORIAL FOOTER                              -->
+    <!-- FOOTER                                                    -->
     <!-- ========================================================= -->
-    <footer class="relative border-t border-stone-200 bg-[#f7f7f6] text-espresso-950 mt-auto overflow-hidden">
-        <!-- Subtle Footer Corner Wildlife Line Art -->
-        <svg aria-hidden="true" class="pointer-events-none select-none absolute bottom-0 right-4 w-44 h-24 text-[#2f5d46]/15" viewBox="0 0 220 100" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
-            <path d="M10,95 C55,60 115,45 190,48" />
-            <path d="M65,62 C74,48 88,48 96,56" />
-            <path d="M115,52 C126,38 142,38 152,48" />
-            <path d="M148,30 C156,22 166,23 172,29 C178,22 188,21 196,28" />
-        </svg>
-        <div class="relative z-10 max-w-[1120px] mx-auto px-4 sm:px-6 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-            <div class="space-y-3">
-                <h3 class="font-sans text-base font-bold text-espresso-950">Connect For More Information</h3>
-                <form id="footer-newsletter-form" class="flex gap-2">
-                    <input type="email" required placeholder="Enter your email" class="bg-white border border-stone-300 text-espresso-950 text-xs px-3.5 py-2 rounded-full w-52 sm:w-64 focus:outline-none focus:border-[#2f5d46]">
-                    <button type="submit" class="bg-[#2f5d46] hover:bg-[#244937] text-white font-bold text-xs px-4 py-2 rounded-full transition-colors">
-                        Subscribe
-                    </button>
-                </form>
-                <div class="flex flex-wrap items-center gap-2 pt-1">
-                    <a href="https://wa.me/918050378067?text=Hi%20Mohan%2C%20I%20visited%20www.mohanirayya.in%20and%20would%20like%20more%20information!" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="px-3 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold flex items-center gap-1.5 text-[11px] transition-colors">
-                        <i class="fa-brands fa-whatsapp text-xs"></i>
-                        <span>WhatsApp</span>
-                    </a>
-                    <a href="https://instagram.com/mohan_irayya" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="px-3 py-1.5 rounded-full bg-white border border-stone-300 hover:bg-stone-100 text-espresso-950 font-bold flex items-center gap-1.5 text-[11px] transition-colors">
-                        <i class="fa-brands fa-instagram text-xs text-pink-600"></i>
-                        <span>Instagram</span>
-                    </a>
-                    <a href="mailto:mohaninaik8050@gmail.com?subject=More%20Information%20-%20Mohan%20Irayya%20Photography" aria-label="Gmail" class="px-3 py-1.5 rounded-full bg-white border border-stone-300 hover:bg-stone-100 text-espresso-950 font-bold flex items-center gap-1.5 text-[11px] transition-colors">
-                        <i class="fa-solid fa-envelope text-xs text-amber-600"></i>
-                        <span>Gmail</span>
-                    </a>
-                    <a href="https://www.facebook.com/search/top?q=Mohan%20Irayya%20Photography" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="px-3 py-1.5 rounded-full bg-white border border-stone-300 hover:bg-stone-100 text-espresso-950 font-bold flex items-center gap-1.5 text-[11px] transition-colors">
-                        <i class="fa-brands fa-facebook-f text-xs text-blue-600"></i>
-                        <span>Facebook</span>
-                    </a>
+    <footer class="bg-espresso-950 text-stone-300 border-t border-espresso-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 py-12 grid grid-cols-1 md:grid-cols-12 gap-8">
+            <div class="md:col-span-5 space-y-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-full bg-amberwarm-500 text-espresso-950 font-display text-base flex items-center justify-center">MI</span>
+                    <span class="font-serif font-bold text-white text-base">Mohan Irayya Photography</span>
+                </div>
+                <p class="text-xs text-stone-400 leading-relaxed max-w-sm">
+                    Ethical wildlife photography, field stories, and conservation awareness from Bengaluru and the Western Ghats of Karnataka.
+                </p>
+                <div class="flex items-center gap-3 pt-1 text-sm">
+                    <a href="https://instagram.com/mohan_irayya" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-8 h-8 rounded-full bg-white/10 hover:bg-amberwarm-500 hover:text-espresso-950 flex items-center justify-center transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://wa.me/918050378067" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-8 h-8 rounded-full bg-white/10 hover:bg-amberwarm-500 hover:text-espresso-950 flex items-center justify-center transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
                 </div>
             </div>
 
-            <div class="md:text-right space-y-2 text-xs text-stone-600">
-                <p class="text-espresso-950 font-bold">Mohan Irayya Photography &bull; www.mohanirayya.in</p>
-                <p>Murudeshwar, Karnataka, India &bull; <a href="https://wa.me/918050378067?text=Hi%20Mohan%2C%20I%20would%20like%20more%20information!" target="_blank" rel="noopener noreferrer" class="hover:underline font-semibold text-[#2f5d46]"><i class="fa-brands fa-whatsapp mr-1 text-emerald-600"></i>+91 8050378067 (Direct WhatsApp)</a></p>
-                <div class="flex flex-wrap md:justify-end gap-3 text-[11px] font-bold text-espresso-900 pt-1">
-                    <button type="button" data-nav="home" class="nav-trigger hover:text-[#2f5d46]">Home</button>
-                    <button type="button" data-nav="work" class="nav-trigger hover:text-[#2f5d46]">Our Work</button>
-                    <button type="button" data-nav="gallery" class="nav-trigger hover:text-[#2f5d46]">Gallery</button>
-                    <button type="button" data-nav="workshops" class="nav-trigger hover:text-[#2f5d46]">Workshops</button>
-                    <button type="button" data-nav="achievements" class="nav-trigger hover:text-[#2f5d46]">Achievements</button>
-                    <button type="button" data-nav="nextwalk" class="nav-trigger hover:text-[#2f5d46]">Next Walk</button>
-                    <button type="button" data-nav="about" class="nav-trigger hover:text-[#2f5d46]">About Us</button>
-                    <button type="button" data-nav="contact" class="nav-trigger hover:text-[#2f5d46]">Contacts</button>
-                    <button type="button" id="footer-insights-btn" class="owner-only-control hidden hover:underline text-[#2f5d46]">Visitor Insights</button>
-                    <button type="button" id="owner-access-btn" class="hover:text-espresso-950 text-stone-500 flex items-center gap-1">
-                        <i class="fa-solid fa-lock text-[10px]"></i>
-                        <span id="owner-access-label">Owner Login</span>
-                    </button>
-                </div>
+            <div class="md:col-span-3 space-y-2 text-xs">
+                <h4 class="font-serif font-bold text-white text-sm">Explore</h4>
+                <ul class="space-y-1.5 text-stone-400">
+                    <li><button type="button" data-nav="work" class="nav-trigger hover:text-amberwarm-400">Our Work</button></li>
+                    <li><button type="button" data-nav="gallery" class="nav-trigger hover:text-amberwarm-400">Photo Gallery</button></li>
+                    <li><button type="button" data-nav="workshops" class="nav-trigger hover:text-amberwarm-400">Workshops &amp; Stories</button></li>
+                    <li><button type="button" data-nav="achievements" class="nav-trigger hover:text-amberwarm-400">Achievements</button></li>
+                    <li><button type="button" data-nav="nextwalk" class="nav-trigger hover:text-amberwarm-400">Next Walk</button></li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-4 space-y-3">
+                <h4 class="font-serif font-bold text-white text-sm">Field Dispatch</h4>
+                <p class="text-xs text-stone-400">Subscribe for new wildlife photo stories and walk dates.</p>
+                <form id="footer-newsletter-form" class="flex gap-2">
+                    <input type="email" placeholder="Enter your email" required class="w-full bg-espresso-900 border border-espresso-700 rounded-xl px-3.5 py-2 text-xs text-white placeholder-stone-500 focus:outline-none focus:border-amberwarm-500">
+                    <button type="submit" class="bg-amberwarm-500 hover:bg-amberwarm-400 text-espresso-950 font-bold text-xs px-4 py-2 rounded-xl flex-shrink-0">Join</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="border-t border-espresso-800/80 py-4 px-4 sm:px-8 max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-[11px] text-stone-400">
+            <span>&copy; 2026 Mohan Irayya Photography. All images copyright protected.</span>
+            <div class="flex items-center gap-4">
+                <button type="button" id="owner-access-btn" class="hover:text-amberwarm-400 flex items-center gap-1.5 transition-colors">
+                    <i class="fa-solid fa-lock text-[10px]"></i>
+                    <span id="owner-access-label">Owner Login</span>
+                </button>
+                <button type="button" id="owner-lock-status-btn" class="hidden text-amberwarm-400 font-bold hover:underline">
+                    Lock Session
+                </button>
             </div>
         </div>
     </footer>
 
     <!-- ========================================================= -->
-    <!-- OWNER AUTHENTICATION MODAL (GMAIL + MOBILE + OTP ONLY)    -->
+    <!-- OWNER AUTHENTICATION MODAL (4-DIGIT CODE ONLY - NO HINTS) -->
     <!-- ========================================================= -->
     <div id="owner-auth-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white text-espresso-950 rounded-2xl max-w-sm w-full overflow-hidden shadow-2xl">
+        <div class="bg-white text-espresso-950 rounded-2xl max-w-xs w-full overflow-hidden shadow-2xl">
             <div class="px-6 py-4 bg-espresso-950 text-white flex items-center justify-between">
                 <div class="flex items-center gap-2">
                     <i class="fa-solid fa-shield-halved text-amberwarm-400"></i>
@@ -965,62 +708,18 @@
                 </button>
             </div>
             <form id="owner-auth-form" class="p-6 space-y-4">
-                <p class="text-xs text-stone-600 leading-relaxed">
-                    Authorized owner access only. Verify your registered Gmail ID and mobile number to generate a one-time login OTP.
-                </p>
-
                 <div>
-                    <label class="block text-[11px] font-bold text-espresso-950 mb-1">Owner Gmail ID *</label>
-                    <input type="email" id="owner-email-input" placeholder="Enter your Gmail ID" required autocomplete="off" class="w-full border border-stone-300 rounded-lg px-3.5 py-2 text-xs focus:outline-none focus:border-moss-700">
+                    <label for="owner-pin-input" class="block text-[11px] font-bold text-espresso-950 mb-1.5 text-center uppercase tracking-wider">Enter 4-Digit Owner Code</label>
+                    <input type="password" id="owner-pin-input" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="••••" required autocomplete="off" class="w-full border border-stone-300 rounded-xl px-4 py-3 text-lg font-bold tracking-[0.5em] text-center focus:outline-none focus:border-moss-700">
                 </div>
 
-                <div>
-                    <label class="block text-[11px] font-bold text-espresso-950 mb-1">Registered Mobile Number *</label>
-                    <div class="flex gap-2">
-                        <input type="tel" id="owner-mobile-input" placeholder="Enter mobile number" required autocomplete="off" class="w-full border border-stone-300 rounded-lg px-3.5 py-2 text-xs focus:outline-none focus:border-moss-700">
-                        <button type="button" id="generate-owner-otp-btn" class="bg-[#2f5d46] hover:bg-[#244937] text-white font-bold text-[11px] px-3.5 py-2 rounded-lg flex-shrink-0 transition-colors">
-                            Generate OTP
-                        </button>
-                    </div>
+                <div id="owner-auth-error" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-lg p-2.5 text-center">
+                    Access Denied. Invalid code.
                 </div>
 
-                <!-- OTP Entry Step (Appears after Authorized Gmail + Mobile Verified) -->
-                <div id="owner-otp-step" class="hidden space-y-3 pt-2 border-t border-stone-200">
-                    <div id="owner-otp-dispatch-banner" class="bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg p-3 text-[11px] leading-relaxed space-y-2.5">
-                <!-- OTP Entry Step (Appears after Authorized Gmail + Mobile Verified - NEVER displays OTP on screen) -->
-                <div id="owner-otp-step" class="hidden space-y-3 pt-2 border-t border-stone-200">
-                    <div id="owner-otp-dispatch-banner" class="bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg p-3 text-[11px] leading-relaxed space-y-2">
-                        <div class="font-bold flex items-center gap-1.5">
-                            <i class="fa-solid fa-paper-plane text-emerald-600"></i>
-                            <span id="owner-otp-status-title">OTP Dispatched to Your Phone / Gmail</span>
-                        </div>
-                        <p id="owner-otp-status-desc" class="text-[11px] text-emerald-800">
-                            For your security, the OTP is never displayed on this screen. Check your message/inbox on <strong>+91 8050378067</strong> or tap below to receive it on your phone:
-                        </p>
-                        <div id="owner-otp-manual-links" class="grid grid-cols-2 gap-2 pt-0.5">
-                            <a id="owner-otp-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] py-2 px-2.5 rounded-lg flex items-center justify-center gap-1.5 transition-colors shadow-sm">
-                                <i class="fa-brands fa-whatsapp text-sm"></i>
-                                <span>Send via WhatsApp</span>
-                            </a>
-                            <a id="owner-otp-sms-link" href="#" class="bg-espresso-950 hover:bg-espresso-800 text-white font-bold text-[11px] py-2 px-2.5 rounded-lg flex items-center justify-center gap-1.5 transition-colors shadow-sm">
-                                <i class="fa-solid fa-comment-sms text-sm text-amberwarm-400"></i>
-                                <span>Send via SMS</span>
-                            </a>
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-bold text-espresso-950 mb-1">Enter 6-Digit OTP *</label>
-                        <input type="text" id="owner-otp-input" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="one-time-code" class="w-full border border-stone-300 rounded-lg px-3.5 py-2 text-sm font-bold tracking-[0.35em] text-center focus:outline-none focus:border-moss-700">
-                    </div>
-                </div>
-
-                <div id="owner-auth-error" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-lg p-2.5">
-                    Access Denied. Unauthorized Gmail ID or Mobile Number.
-                </div>
-
-                <div class="flex justify-end gap-2 pt-2">
+                <div class="flex justify-end gap-2 pt-1">
                     <button type="button" id="cancel-owner-auth-btn" class="px-4 py-2 rounded-lg bg-stone-100 hover:bg-stone-200 text-espresso-950 font-bold text-xs">Cancel</button>
-                    <button type="submit" id="verify-owner-otp-btn" class="px-5 py-2 rounded-lg bg-amberwarm-500 hover:bg-amberwarm-400 text-espresso-950 font-bold text-xs">Verify &amp; Login</button>
+                    <button type="submit" class="px-5 py-2 rounded-lg bg-amberwarm-500 hover:bg-amberwarm-400 text-espresso-950 font-bold text-xs">Unlock</button>
                 </div>
             </form>
         </div>
@@ -1213,7 +912,6 @@
                 <button type="button" data-studio-tab="gear" class="studio-tab-btn text-espresso-900 px-3 py-1.5 rounded-full">Gear</button>
                 <button type="button" data-studio-tab="hero" class="studio-tab-btn text-espresso-900 px-3 py-1.5 rounded-full">Hero Photo</button>
                 <button type="button" data-studio-tab="about" class="studio-tab-btn text-espresso-900 px-3 py-1.5 rounded-full">About Photo</button>
-                <button type="button" data-studio-tab="otpconfig" class="studio-tab-btn text-espresso-900 px-3 py-1.5 rounded-full">OTP Delivery</button>
             </div>
 
             <form id="upload-studio-form" class="p-6 space-y-4 overflow-y-auto">
@@ -1550,49 +1248,21 @@
         let uploadedImageDataUrl = '';
         const VISITOR_STORAGE_KEY = 'mohan_irayya_visitor_logs_v1';
         const OWNER_AUTH_KEY = 'mohan_irayya_owner_unlocked_v1';
-        const OTP_DELIVERY_CONFIG_KEY = 'mohan_irayya_otp_delivery_v1';
-        const AUTHORIZED_OWNER_EMAIL = 'mohaninaik8050@gmail.com';
-        const AUTHORIZED_OWNER_MOBILE = '8050378067';
+        const OWNER_ACCESS_CODE = '4748';
         let isOwnerAuthenticated = false;
-        let generatedOwnerOtp = '';
-        let ownerOtpExpiry = 0;
-
-        function getOtpDeliveryConfig() {
-            try {
-                const raw = localStorage.getItem(OTP_DELIVERY_CONFIG_KEY);
-                return raw ? JSON.parse(raw) : { emailjsServiceId: '', emailjsTemplateId: '', emailjsPublicKey: '', smsWebhookUrl: '' };
-            } catch (e) {
-                return { emailjsServiceId: '', emailjsTemplateId: '', emailjsPublicKey: '', smsWebhookUrl: '' };
-            }
-        }
 
         function openOwnerAuthModal() {
             if (isOwnerAuthenticated) {
                 lockOwnerMode();
                 return;
             }
-            generatedOwnerOtp = '';
-            ownerOtpExpiry = 0;
             const errEl = document.getElementById('owner-auth-error');
-            const emailInput = document.getElementById('owner-email-input');
-            const mobileInput = document.getElementById('owner-mobile-input');
-            const otpStep = document.getElementById('owner-otp-step');
-            const otpInput = document.getElementById('owner-otp-input');
+            const pinInput = document.getElementById('owner-pin-input');
 
             if (errEl) errEl.classList.add('hidden');
-            if (emailInput) emailInput.value = '';
-            if (mobileInput) mobileInput.value = '';
-            if (otpStep) otpStep.classList.add('hidden');
-            if (otpInput) otpInput.value = '';
+            if (pinInput) pinInput.value = '';
             document.getElementById('owner-auth-modal').classList.remove('hidden');
-            if (emailInput) emailInput.focus();
-        }
-
-        function normalizeIndianMobile(raw) {
-            const digits = String(raw || '').replace(/\D/g, '');
-            if (digits.length === 12 && digits.startsWith('91')) return digits.slice(2);
-            if (digits.length === 11 && digits.startsWith('0')) return digits.slice(1);
-            return digits;
+            if (pinInput) pinInput.focus();
         }
 
         function closeOwnerAuthModal() {
@@ -1657,103 +1327,6 @@
                 return raw ? JSON.parse(raw) : [];
             } catch (e) {
                 return [];
-            }
-        }
-
-        async function handleGenerateOwnerOtp() {
-            const emailVal = (document.getElementById('owner-email-input')?.value || '').trim().toLowerCase();
-            const mobileVal = normalizeIndianMobile(document.getElementById('owner-mobile-input')?.value || '');
-            const errEl = document.getElementById('owner-auth-error');
-            const otpStep = document.getElementById('owner-otp-step');
-            const statusTitle = document.getElementById('owner-otp-status-title');
-            const statusDesc = document.getElementById('owner-otp-status-desc');
-            const waOtpLink = document.getElementById('owner-otp-wa-link');
-            const smsOtpLink = document.getElementById('owner-otp-sms-link');
-            const otpInput = document.getElementById('owner-otp-input');
-
-            if (emailVal !== AUTHORIZED_OWNER_EMAIL || mobileVal !== AUTHORIZED_OWNER_MOBILE) {
-                generatedOwnerOtp = '';
-                if (otpStep) otpStep.classList.add('hidden');
-                if (errEl) {
-                    errEl.textContent = 'Access Denied. Only the registered owner Gmail ID and Mobile Number have permission to generate an OTP.';
-                    errEl.classList.remove('hidden');
-                }
-                return;
-            }
-
-            if (errEl) errEl.classList.add('hidden');
-            const otpArray = new Uint32Array(1);
-            if (window.crypto && window.crypto.getRandomValues) {
-                window.crypto.getRandomValues(otpArray);
-                generatedOwnerOtp = String(100000 + (otpArray[0] % 900000));
-            } else {
-                generatedOwnerOtp = String(Math.floor(100000 + Math.random() * 900000));
-            }
-            ownerOtpExpiry = Date.now() + 5 * 60 * 1000;
-
-            const otpMessageText = `Mohan Irayya Photography Owner Login OTP: ${generatedOwnerOtp} (Valid for 5 minutes). Do not share this code.`;
-            const waUrl = `https://wa.me/91${AUTHORIZED_OWNER_MOBILE}?text=${encodeURIComponent(otpMessageText)}`;
-            const smsUrl = `sms:+91${AUTHORIZED_OWNER_MOBILE}?body=${encodeURIComponent(otpMessageText)}`;
-
-            if (waOtpLink) waOtpLink.href = waUrl;
-            if (smsOtpLink) smsOtpLink.href = smsUrl;
-            if (otpStep) otpStep.classList.remove('hidden');
-            if (otpInput) {
-                otpInput.value = '';
-                otpInput.focus();
-            }
-
-            // Check if automatic background EmailJS or SMS Webhook is configured
-            const cfg = getOtpDeliveryConfig();
-            let sentAutomatically = false;
-
-            if (cfg.emailjsServiceId && cfg.emailjsTemplateId && cfg.emailjsPublicKey) {
-                try {
-                    const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            service_id: cfg.emailjsServiceId,
-                            template_id: cfg.emailjsTemplateId,
-                            user_id: cfg.emailjsPublicKey,
-                            template_params: {
-                                to_email: AUTHORIZED_OWNER_EMAIL,
-                                to_name: 'Mohan Irayya',
-                                otp_code: generatedOwnerOtp,
-                                mobile_number: '+91 ' + AUTHORIZED_OWNER_MOBILE,
-                                message: otpMessageText
-                            }
-                        })
-                    });
-                    if (res.ok) sentAutomatically = true;
-                } catch (e) {}
-            }
-
-            if (cfg.smsWebhookUrl) {
-                try {
-                    const res = await fetch(cfg.smsWebhookUrl, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            mobile: '+91' + AUTHORIZED_OWNER_MOBILE,
-                            email: AUTHORIZED_OWNER_EMAIL,
-                            otp: generatedOwnerOtp,
-                            message: otpMessageText
-                        })
-                    });
-                    if (res.ok) sentAutomatically = true;
-                } catch (e) {}
-            }
-
-            if (sentAutomatically) {
-                if (statusTitle) statusTitle.textContent = 'OTP Sent Automatically to Your Phone / Gmail!';
-                if (statusDesc) statusDesc.innerHTML = 'Your 6-digit OTP has been sent directly to <strong>mohaninaik8050@gmail.com</strong> / <strong>+91 8050378067</strong>. Check your phone notification and enter it below.';
-                showToast('OTP sent to your registered phone/Gmail! Check your notification.');
-            } else {
-                if (statusTitle) statusTitle.textContent = 'Send OTP to Your Registered Mobile (+91 8050378067)';
-                if (statusDesc) statusDesc.innerHTML = 'For security, the OTP is hidden from this screen. Tap <strong>Send via WhatsApp</strong> or <strong>Send via SMS</strong> below to deliver the OTP directly to <strong>+91 8050378067</strong>:';
-                window.open(waUrl, '_blank', 'noopener,noreferrer');
-                showToast('Opening WhatsApp to deliver your 6-digit OTP to +91 8050378067...');
             }
         }
 
@@ -3019,7 +2592,7 @@
             });
 
             const photoBox = document.getElementById('studio-photo-box');
-            const hidePhoto = ['fieldnote', 'conservation', 'achievement', 'otpconfig'].includes(tab);
+            const hidePhoto = ['fieldnote', 'conservation', 'achievement'].includes(tab);
             if (photoBox) photoBox.classList.toggle('hidden', hidePhoto);
 
             const fields = document.getElementById('studio-dynamic-fields');
@@ -3226,31 +2799,6 @@
                     <p class="text-xs text-stone-600 leading-relaxed">
                         Select a high-resolution image above or paste an image URL, then click <strong>Publish Now</strong> to update your ${tab === 'hero' ? 'Home Hero background' : 'About Me portrait'}.
                     </p>
-                `;
-            } else if (tab === 'otpconfig') {
-                const cfg = getOtpDeliveryConfig();
-                fields.innerHTML = `
-                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-[11px] text-amber-950 leading-relaxed">
-                        <strong>Automatic Background OTP Delivery:</strong> Connect a free <strong>EmailJS</strong> account (sends OTP straight to <code>mohaninaik8050@gmail.com</code> so it pops up on your phone) or an SMS gateway webhook URL (Fast2SMS / Twilio / Make).
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-bold text-stone-600 mb-1">EmailJS Service ID</label>
-                        <input type="text" id="st-ejs-service" value="${escapeHtml(cfg.emailjsServiceId || '')}" placeholder="e.g., service_xxxxxxx" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-[11px] font-bold text-stone-600 mb-1">EmailJS Template ID</label>
-                            <input type="text" id="st-ejs-template" value="${escapeHtml(cfg.emailjsTemplateId || '')}" placeholder="e.g., template_xxxxxxx" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-bold text-stone-600 mb-1">EmailJS Public Key</label>
-                            <input type="text" id="st-ejs-key" value="${escapeHtml(cfg.emailjsPublicKey || '')}" placeholder="e.g., user_xxxxxxxxxxxx" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-bold text-stone-600 mb-1">Optional SMS Gateway Webhook URL (Fast2SMS / Twilio / Make)</label>
-                        <input type="url" id="st-sms-webhook" value="${escapeHtml(cfg.smsWebhookUrl || '')}" placeholder="https://..." class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
-                    </div>
                 `;
             }
         }
@@ -3991,18 +3539,6 @@
                     closeUploadStudio();
                     navigateTo('about');
                     showToast('About Us portrait updated!');
-                } else if (activeStudioTab === 'otpconfig') {
-                    const updatedCfg = {
-                        emailjsServiceId: (document.getElementById('st-ejs-service')?.value || '').trim(),
-                        emailjsTemplateId: (document.getElementById('st-ejs-template')?.value || '').trim(),
-                        emailjsPublicKey: (document.getElementById('st-ejs-key')?.value || '').trim(),
-                        smsWebhookUrl: (document.getElementById('st-sms-webhook')?.value || '').trim()
-                    };
-                    try {
-                        localStorage.setItem(OTP_DELIVERY_CONFIG_KEY, JSON.stringify(updatedCfg));
-                    } catch (err) {}
-                    closeUploadStudio();
-                    showToast('OTP delivery settings saved!');
                 }
                 });
             }
@@ -4077,7 +3613,7 @@
             // Record current visit source on load
             recordCurrentVisit();
 
-            // Owner authentication wiring (Gmail + Mobile + OTP Only)
+            // Owner authentication wiring (4-Digit Code Only - No Hints)
             checkOwnerSession();
             const ownerAccessBtn = document.getElementById('owner-access-btn');
             if (ownerAccessBtn) ownerAccessBtn.addEventListener('click', openOwnerAuthModal);
@@ -4091,43 +3627,39 @@
             const cancelOwnerAuthBtn = document.getElementById('cancel-owner-auth-btn');
             if (cancelOwnerAuthBtn) cancelOwnerAuthBtn.addEventListener('click', closeOwnerAuthModal);
 
-            const generateOtpBtn = document.getElementById('generate-owner-otp-btn');
-            if (generateOtpBtn) generateOtpBtn.addEventListener('click', handleGenerateOwnerOtp);
+            const ownerAuthModal = document.getElementById('owner-auth-modal');
+            if (ownerAuthModal) {
+                ownerAuthModal.addEventListener('click', (e) => {
+                    if (e.target.id === 'owner-auth-modal') closeOwnerAuthModal();
+                });
+            }
 
             const ownerAuthForm = document.getElementById('owner-auth-form');
             if (ownerAuthForm) {
                 ownerAuthForm.addEventListener('submit', (e) => {
                     e.preventDefault();
-                    const emailVal = (document.getElementById('owner-email-input')?.value || '').trim().toLowerCase();
-                    const mobileVal = normalizeIndianMobile(document.getElementById('owner-mobile-input')?.value || '');
-                    const enteredOtp = (document.getElementById('owner-otp-input')?.value || '').trim();
+                    const enteredCode = (document.getElementById('owner-pin-input')?.value || '').trim();
                     const errEl = document.getElementById('owner-auth-error');
 
-                    if (emailVal !== AUTHORIZED_OWNER_EMAIL || mobileVal !== AUTHORIZED_OWNER_MOBILE) {
-                        if (errEl) {
-                            errEl.textContent = 'Access Denied. Unauthorized Gmail ID or Mobile Number.';
-                            errEl.classList.remove('hidden');
-                        }
-                        return;
-                    }
-
-                    if (!generatedOwnerOtp || Date.now() > ownerOtpExpiry) {
-                        handleGenerateOwnerOtp();
-                        return;
-                    }
-
-                    if (enteredOtp === generatedOwnerOtp) {
+                    if (enteredCode === OWNER_ACCESS_CODE) {
                         isOwnerAuthenticated = true;
-                        generatedOwnerOtp = '';
                         try {
                             sessionStorage.setItem(OWNER_AUTH_KEY, 'true');
                         } catch (err) {}
+                        if (errEl) errEl.classList.add('hidden');
                         applyOwnerUIState();
                         closeOwnerAuthModal();
-                        showToast('Welcome Mohan! Owner Upload Mode unlocked.');
-                    } else if (errEl) {
-                        errEl.textContent = 'Invalid OTP. Please enter the 6-digit OTP generated for your owner account.';
-                        errEl.classList.remove('hidden');
+                        showToast('Welcome Mohan! Owner Mode unlocked.');
+                    } else {
+                        if (errEl) {
+                            errEl.textContent = 'Access Denied. Invalid 4-digit code.';
+                            errEl.classList.remove('hidden');
+                        }
+                        const pinInput = document.getElementById('owner-pin-input');
+                        if (pinInput) {
+                            pinInput.value = '';
+                            pinInput.focus();
+                        }
                     }
                 });
             }
