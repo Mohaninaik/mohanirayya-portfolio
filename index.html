@@ -987,24 +987,24 @@
                 <!-- OTP Entry Step (Appears after Authorized Gmail + Mobile Verified) -->
                 <div id="owner-otp-step" class="hidden space-y-3 pt-2 border-t border-stone-200">
                     <div id="owner-otp-dispatch-banner" class="bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg p-3 text-[11px] leading-relaxed space-y-2.5">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="font-bold flex items-center gap-1.5">
-                                <i class="fa-solid fa-shield-check text-emerald-600"></i>
-                                <span>Verified Owner OTP</span>
-                            </span>
-                            <span id="owner-otp-code-display" class="font-mono text-sm font-extrabold tracking-widest bg-white border border-emerald-300 text-espresso-950 px-2.5 py-0.5 rounded shadow-sm">------</span>
+                <!-- OTP Entry Step (Appears after Authorized Gmail + Mobile Verified - NEVER displays OTP on screen) -->
+                <div id="owner-otp-step" class="hidden space-y-3 pt-2 border-t border-stone-200">
+                    <div id="owner-otp-dispatch-banner" class="bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg p-3 text-[11px] leading-relaxed space-y-2">
+                        <div class="font-bold flex items-center gap-1.5">
+                            <i class="fa-solid fa-paper-plane text-emerald-600"></i>
+                            <span id="owner-otp-status-title">OTP Dispatched to Your Phone / Gmail</span>
                         </div>
-                        <p class="text-[11px] text-emerald-800">
-                            Static GitHub websites cannot send paid carrier SMS automatically without a gateway—use your verified OTP above or send it to your phone (`+91 8050378067`):
+                        <p id="owner-otp-status-desc" class="text-[11px] text-emerald-800">
+                            For your security, the OTP is never displayed on this screen. Check your message/inbox on <strong>+91 8050378067</strong> or tap below to receive it on your phone:
                         </p>
-                        <div class="grid grid-cols-2 gap-2 pt-0.5">
+                        <div id="owner-otp-manual-links" class="grid grid-cols-2 gap-2 pt-0.5">
                             <a id="owner-otp-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] py-2 px-2.5 rounded-lg flex items-center justify-center gap-1.5 transition-colors shadow-sm">
                                 <i class="fa-brands fa-whatsapp text-sm"></i>
-                                <span>WhatsApp OTP</span>
+                                <span>Send via WhatsApp</span>
                             </a>
                             <a id="owner-otp-sms-link" href="#" class="bg-espresso-950 hover:bg-espresso-800 text-white font-bold text-[11px] py-2 px-2.5 rounded-lg flex items-center justify-center gap-1.5 transition-colors shadow-sm">
                                 <i class="fa-solid fa-comment-sms text-sm text-amberwarm-400"></i>
-                                <span>SMS Message</span>
+                                <span>Send via SMS</span>
                             </a>
                         </div>
                     </div>
@@ -1213,6 +1213,7 @@
                 <button type="button" data-studio-tab="gear" class="studio-tab-btn text-espresso-900 px-3 py-1.5 rounded-full">Gear</button>
                 <button type="button" data-studio-tab="hero" class="studio-tab-btn text-espresso-900 px-3 py-1.5 rounded-full">Hero Photo</button>
                 <button type="button" data-studio-tab="about" class="studio-tab-btn text-espresso-900 px-3 py-1.5 rounded-full">About Photo</button>
+                <button type="button" data-studio-tab="otpconfig" class="studio-tab-btn text-espresso-900 px-3 py-1.5 rounded-full">OTP Delivery</button>
             </div>
 
             <form id="upload-studio-form" class="p-6 space-y-4 overflow-y-auto">
@@ -1549,48 +1550,19 @@
         let uploadedImageDataUrl = '';
         const VISITOR_STORAGE_KEY = 'mohan_irayya_visitor_logs_v1';
         const OWNER_AUTH_KEY = 'mohan_irayya_owner_unlocked_v1';
+        const OTP_DELIVERY_CONFIG_KEY = 'mohan_irayya_otp_delivery_v1';
         const AUTHORIZED_OWNER_EMAIL = 'mohaninaik8050@gmail.com';
         const AUTHORIZED_OWNER_MOBILE = '8050378067';
         let isOwnerAuthenticated = false;
         let generatedOwnerOtp = '';
         let ownerOtpExpiry = 0;
 
-        function normalizeIndianMobile(raw) {
-            const digits = String(raw || '').replace(/\D/g, '');
-            if (digits.length === 12 && digits.startsWith('91')) {
-                return digits.slice(2);
-            }
-            if (digits.length === 11 && digits.startsWith('0')) {
-                return digits.slice(1);
-            }
-            return digits;
-        }
-
-        function checkOwnerSession() {
+        function getOtpDeliveryConfig() {
             try {
-                isOwnerAuthenticated = sessionStorage.getItem(OWNER_AUTH_KEY) === 'true';
+                const raw = localStorage.getItem(OTP_DELIVERY_CONFIG_KEY);
+                return raw ? JSON.parse(raw) : { emailjsServiceId: '', emailjsTemplateId: '', emailjsPublicKey: '', smsWebhookUrl: '' };
             } catch (e) {
-                isOwnerAuthenticated = false;
-            }
-            applyOwnerUIState();
-        }
-
-        function applyOwnerUIState() {
-            const headerUpload = document.getElementById('header-upload-btn');
-            const lockBadge = document.getElementById('owner-lock-status-btn');
-            const accessLabel = document.getElementById('owner-access-label');
-            const ownerControls = document.querySelectorAll('.owner-only-control');
-
-            if (isOwnerAuthenticated) {
-                if (headerUpload) headerUpload.classList.remove('hidden');
-                if (lockBadge) lockBadge.classList.remove('hidden');
-                if (accessLabel) accessLabel.textContent = 'Owner Unlocked (Lock)';
-                ownerControls.forEach(el => el.classList.remove('hidden'));
-            } else {
-                if (headerUpload) headerUpload.classList.add('hidden');
-                if (lockBadge) lockBadge.classList.add('hidden');
-                if (accessLabel) accessLabel.textContent = 'Owner Login';
-                ownerControls.forEach(el => el.classList.add('hidden'));
+                return { emailjsServiceId: '', emailjsTemplateId: '', emailjsPublicKey: '', smsWebhookUrl: '' };
             }
         }
 
@@ -1616,28 +1588,85 @@
             if (emailInput) emailInput.focus();
         }
 
+        function normalizeIndianMobile(raw) {
+            const digits = String(raw || '').replace(/\D/g, '');
+            if (digits.length === 12 && digits.startsWith('91')) return digits.slice(2);
+            if (digits.length === 11 && digits.startsWith('0')) return digits.slice(1);
+            return digits;
+        }
+
         function closeOwnerAuthModal() {
-            generatedOwnerOtp = '';
-            document.getElementById('owner-auth-modal').classList.add('hidden');
+            const modal = document.getElementById('owner-auth-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function applyOwnerUIState() {
+            const uploadBtn = document.getElementById('header-upload-btn');
+            const lockBtn = document.getElementById('owner-lock-status-btn');
+            const accessLabel = document.getElementById('owner-access-label');
+
+            if (uploadBtn) uploadBtn.classList.toggle('hidden', !isOwnerAuthenticated);
+            if (lockBtn) lockBtn.classList.toggle('hidden', !isOwnerAuthenticated);
+            if (accessLabel) accessLabel.textContent = isOwnerAuthenticated ? 'Lock Owner Mode' : 'Owner Login';
+
+            document.querySelectorAll('.owner-only-control').forEach(el => {
+                el.classList.toggle('hidden', !isOwnerAuthenticated);
+            });
+        }
+
+        function checkOwnerSession() {
+            try {
+                isOwnerAuthenticated = sessionStorage.getItem(OWNER_AUTH_KEY) === 'true';
+            } catch (e) {
+                isOwnerAuthenticated = false;
+            }
+            applyOwnerUIState();
         }
 
         function lockOwnerMode() {
             isOwnerAuthenticated = false;
-            generatedOwnerOtp = '';
             try {
                 sessionStorage.removeItem(OWNER_AUTH_KEY);
             } catch (e) {}
             applyOwnerUIState();
-            closeUploadStudio();
-            showToast('Owner Mode locked. Public visitor view active.');
+            showToast('Owner Mode locked.');
         }
 
-        function handleGenerateOwnerOtp() {
+        function detectVisitorSource() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const utm = (params.get('utm_source') || '').toLowerCase();
+                const ref = (document.referrer || '').toLowerCase();
+                if (utm.includes('insta') || ref.includes('instagram')) return 'Instagram';
+                if (utm.includes('fb') || utm.includes('facebook') || ref.includes('facebook')) return 'Facebook';
+                if (utm.includes('wa') || utm.includes('whatsapp') || ref.includes('whatsapp')) return 'WhatsApp';
+                if (utm.includes('google') || ref.includes('google.')) return 'Google Search';
+            } catch (e) {}
+            return 'Direct / Portfolio Link';
+        }
+
+        function detectDeviceLabel() {
+            const ua = navigator.userAgent || '';
+            if (/Mobile|Android|iPhone|iPad/i.test(ua)) return 'Mobile Browser';
+            return 'Desktop Browser';
+        }
+
+        function getVisitorLogs() {
+            try {
+                const raw = localStorage.getItem(VISITOR_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        async function handleGenerateOwnerOtp() {
             const emailVal = (document.getElementById('owner-email-input')?.value || '').trim().toLowerCase();
             const mobileVal = normalizeIndianMobile(document.getElementById('owner-mobile-input')?.value || '');
             const errEl = document.getElementById('owner-auth-error');
             const otpStep = document.getElementById('owner-otp-step');
-            const otpCodeDisplay = document.getElementById('owner-otp-code-display');
+            const statusTitle = document.getElementById('owner-otp-status-title');
+            const statusDesc = document.getElementById('owner-otp-status-desc');
             const waOtpLink = document.getElementById('owner-otp-wa-link');
             const smsOtpLink = document.getElementById('owner-otp-sms-link');
             const otpInput = document.getElementById('owner-otp-input');
@@ -1663,51 +1692,68 @@
             ownerOtpExpiry = Date.now() + 5 * 60 * 1000;
 
             const otpMessageText = `Mohan Irayya Photography Owner Login OTP: ${generatedOwnerOtp} (Valid for 5 minutes). Do not share this code.`;
-            if (otpCodeDisplay) {
-                otpCodeDisplay.textContent = generatedOwnerOtp;
-            }
-            if (waOtpLink) {
-                waOtpLink.href = `https://wa.me/91${AUTHORIZED_OWNER_MOBILE}?text=${encodeURIComponent(otpMessageText)}`;
-            }
-            if (smsOtpLink) {
-                smsOtpLink.href = `sms:+91${AUTHORIZED_OWNER_MOBILE}?body=${encodeURIComponent(otpMessageText)}`;
-            }
+            const waUrl = `https://wa.me/91${AUTHORIZED_OWNER_MOBILE}?text=${encodeURIComponent(otpMessageText)}`;
+            const smsUrl = `sms:+91${AUTHORIZED_OWNER_MOBILE}?body=${encodeURIComponent(otpMessageText)}`;
+
+            if (waOtpLink) waOtpLink.href = waUrl;
+            if (smsOtpLink) smsOtpLink.href = smsUrl;
             if (otpStep) otpStep.classList.remove('hidden');
             if (otpInput) {
                 otpInput.value = '';
                 otpInput.focus();
             }
-            showToast('Verified owner identity! Enter the 6-digit OTP shown or send it to +91 8050378067.');
-        }
 
-        // VISITOR SOURCE & REFERRAL TRACKER
-        function detectVisitorSource() {
-            const params = new URLSearchParams(window.location.search);
-            const utm = (params.get('utm_source') || params.get('source') || params.get('ref') || '').toLowerCase();
-            const ref = (document.referrer || '').toLowerCase();
+            // Check if automatic background EmailJS or SMS Webhook is configured
+            const cfg = getOtpDeliveryConfig();
+            let sentAutomatically = false;
 
-            if (utm.includes('insta') || ref.includes('instagram.com') || ref.includes('l.instagram.com')) return 'Instagram';
-            if (utm.includes('fb') || utm.includes('facebook') || ref.includes('facebook.com') || ref.includes('m.facebook.com')) return 'Facebook';
-            if (utm.includes('google') || ref.includes('google.')) return 'Google Search';
-            if (utm.includes('whatsapp') || utm.includes('wa') || ref.includes('whatsapp.com')) return 'WhatsApp';
-            return 'Direct Visit';
-        }
+            if (cfg.emailjsServiceId && cfg.emailjsTemplateId && cfg.emailjsPublicKey) {
+                try {
+                    const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            service_id: cfg.emailjsServiceId,
+                            template_id: cfg.emailjsTemplateId,
+                            user_id: cfg.emailjsPublicKey,
+                            template_params: {
+                                to_email: AUTHORIZED_OWNER_EMAIL,
+                                to_name: 'Mohan Irayya',
+                                otp_code: generatedOwnerOtp,
+                                mobile_number: '+91 ' + AUTHORIZED_OWNER_MOBILE,
+                                message: otpMessageText
+                            }
+                        })
+                    });
+                    if (res.ok) sentAutomatically = true;
+                } catch (e) {}
+            }
 
-        function detectDeviceLabel() {
-            const ua = navigator.userAgent || '';
-            if (/android/i.test(ua)) return 'Android Mobile';
-            if (/iPhone|iPad|iPod/i.test(ua)) return 'iPhone / iOS';
-            if (/Windows/i.test(ua)) return 'Windows PC';
-            if (/Mac/i.test(ua)) return 'Mac';
-            return 'Web Browser';
-        }
+            if (cfg.smsWebhookUrl) {
+                try {
+                    const res = await fetch(cfg.smsWebhookUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            mobile: '+91' + AUTHORIZED_OWNER_MOBILE,
+                            email: AUTHORIZED_OWNER_EMAIL,
+                            otp: generatedOwnerOtp,
+                            message: otpMessageText
+                        })
+                    });
+                    if (res.ok) sentAutomatically = true;
+                } catch (e) {}
+            }
 
-        function getVisitorLogs() {
-            try {
-                const raw = localStorage.getItem(VISITOR_STORAGE_KEY);
-                return raw ? JSON.parse(raw) : [];
-            } catch (e) {
-                return [];
+            if (sentAutomatically) {
+                if (statusTitle) statusTitle.textContent = 'OTP Sent Automatically to Your Phone / Gmail!';
+                if (statusDesc) statusDesc.innerHTML = 'Your 6-digit OTP has been sent directly to <strong>mohaninaik8050@gmail.com</strong> / <strong>+91 8050378067</strong>. Check your phone notification and enter it below.';
+                showToast('OTP sent to your registered phone/Gmail! Check your notification.');
+            } else {
+                if (statusTitle) statusTitle.textContent = 'Send OTP to Your Registered Mobile (+91 8050378067)';
+                if (statusDesc) statusDesc.innerHTML = 'For security, the OTP is hidden from this screen. Tap <strong>Send via WhatsApp</strong> or <strong>Send via SMS</strong> below to deliver the OTP directly to <strong>+91 8050378067</strong>:';
+                window.open(waUrl, '_blank', 'noopener,noreferrer');
+                showToast('Opening WhatsApp to deliver your 6-digit OTP to +91 8050378067...');
             }
         }
 
@@ -2411,11 +2457,11 @@
                     </div>
                     <div>
                         <label class="block text-[11px] font-bold text-stone-600 mb-1">Travel Route / How Going *</label>
-                        <textarea id="ue-how" rows="2" required class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">${escapeHtml(item.howGoing)}</textarea>
+                        <input type="text" id="ue-how" value="${escapeHtml(item.howGoing)}" required class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
                     </div>
                     <div>
-                        <label class="block text-[11px] font-bold text-stone-600 mb-1">Plan Details *</label>
-                        <textarea id="ue-desc" rows="2" required class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">${escapeHtml(item.planDetails)}</textarea>
+                        <label class="block text-[11px] font-bold text-stone-600 mb-1">Walk Plan &amp; Details *</label>
+                        <textarea id="ue-desc" rows="3" required class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">${escapeHtml(item.planDetails)}</textarea>
                     </div>
                 `;
             } else if (sectionType === 'gear') {
@@ -2427,12 +2473,12 @@
                             <input type="text" id="ue-tag" value="${escapeHtml(item.tag)}" required class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-stone-600 mb-1">Gear Name *</label>
+                            <label class="block text-[11px] font-bold text-stone-600 mb-1">Equipment Name *</label>
                             <input type="text" id="ue-title" value="${escapeHtml(item.title)}" required class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
                         </div>
                     </div>
                     <div>
-                        <label class="block text-[11px] font-bold text-stone-600 mb-1">Description *</label>
+                        <label class="block text-[11px] font-bold text-stone-600 mb-1">Field Usage Notes *</label>
                         <textarea id="ue-desc" rows="3" required class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">${escapeHtml(item.description)}</textarea>
                     </div>
                 `;
@@ -2444,120 +2490,96 @@
         function closeUniversalEditModal() {
             pendingEditRequest = null;
             editUploadedDataUrl = '';
-            document.getElementById('universal-edit-modal').classList.add('hidden');
+            const modal = document.getElementById('universal-edit-modal');
+            if (modal) modal.classList.add('hidden');
         }
 
-        // Sync Gallery Favorite (Like) directly into Our Work
-        function syncGalleryFavoriteToWork(item) {
-            item.liked = !item.liked;
-            item.likes += item.liked ? 1 : -1;
-
-            let linkedWork = null;
-            if (item.workId !== null && item.workId !== undefined) {
-                linkedWork = wildlifeWorks.find(w => w.id === item.workId);
-            }
-            if (!linkedWork) {
-                linkedWork = wildlifeWorks.find(w => w.img === item.img || w.title === item.title);
+        // 9. RENDER HOME STORIES / FIELD NOTES, CONSERVATION & ACHIEVEMENTS
+        function renderHomeJournalAndAchievements() {
+            const fnCount = document.getElementById('home-fieldnotes-count');
+            const fnPrev = document.getElementById('home-fieldnotes-preview');
+            if (fnCount) fnCount.textContent = fieldNotesList.length + (fieldNotesList.length === 1 ? ' Note' : ' Notes');
+            if (fnPrev && fieldNotesList.length > 0) {
+                fnPrev.textContent = '"' + fieldNotesList[0].title + '" — ' + fieldNotesList[0].story;
             }
 
-            if (item.liked) {
-                if (linkedWork) {
-                    linkedWork.liked = true;
-                    linkedWork.likes = Math.max(linkedWork.likes, item.likes);
-                } else {
-                    const newWorkId = Date.now();
-                    const todayStr = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-                    item.workId = newWorkId;
-                    wildlifeWorks.unshift({
-                        id: newWorkId,
-                        title: item.title,
-                        category: item.category,
-                        date: todayStr,
-                        place: item.place,
-                        exif: item.exif,
-                        img: item.img,
-                        fallback: item.fallback,
-                        description: "Selected as a favorite frame from the Gallery — captured in " + item.place + " (" + item.exif + ").",
-                        likes: item.likes,
-                        liked: true,
-                        comments: [...item.comments]
-                    });
-                }
-                showToast('Added "' + item.title + '" to Favorites & Our Work!');
-            } else {
-                if (linkedWork) {
-                    linkedWork.liked = false;
-                }
-                showToast('Removed "' + item.title + '" from Favorites.');
+            const consCount = document.getElementById('home-conservation-count');
+            const consPrev = document.getElementById('home-conservation-preview');
+            if (consCount) consCount.textContent = conservationList.length + (conservationList.length === 1 ? ' Initiative' : ' Initiatives');
+            if (consPrev && conservationList.length > 0) {
+                consPrev.textContent = '"' + conservationList[0].title + '" — ' + conservationList[0].summary;
             }
 
-            renderWorkGrid();
-            savePortfolioData();
-            if (wildlifeWorks[currentWorkIndex]) {
-                renderWorkViewer(currentWorkIndex);
-            }
-            renderHomeFeaturedWork();
-        }
-
-        function openLightbox(item) {
-            currentLightboxItem = item;
-            const lbImg = document.getElementById('lb-img');
-            lbImg.src = item.img;
-            lbImg.onerror = function() {
-                if (this.src !== item.fallback) this.src = item.fallback;
-            };
-            document.getElementById('lb-cat').textContent = item.category;
-            document.getElementById('lb-title').textContent = item.title;
-            document.getElementById('lb-meta').textContent = `${item.place} • ${item.exif}`;
-            document.getElementById('lb-story-btn').onclick = () => {
-                closeLightbox();
-                openWorkItem(item.workId !== undefined ? item.workId : 0);
-            };
-            updateLightboxLikeUI(item);
-            renderLightboxComments(item);
-            document.getElementById('gallery-lightbox').classList.remove('hidden');
-        }
-
-        function closeLightbox() {
-            currentLightboxItem = null;
-            document.getElementById('gallery-lightbox').classList.add('hidden');
-        }
-
-        function updateLightboxLikeUI(item) {
-            const countEl = document.getElementById('lb-like-count');
-            const iconEl = document.getElementById('lb-like-icon');
-            const btnEl = document.getElementById('lb-like-btn');
-            if (!countEl || !iconEl || !btnEl) return;
-            countEl.textContent = item.likes;
-            if (item.liked) {
-                iconEl.classList.remove('fa-regular');
-                iconEl.classList.add('fa-solid');
-                btnEl.classList.add('border-rose-500', 'bg-rose-50');
-            } else {
-                iconEl.classList.remove('fa-solid');
-                iconEl.classList.add('fa-regular');
-                btnEl.classList.remove('border-rose-500', 'bg-rose-50');
-            }
-        }
-
-        function renderLightboxComments(item) {
-            const list = document.getElementById('lb-comments-list');
-            const countEl = document.getElementById('lb-comment-count');
-            if (!list || !countEl) return;
-            countEl.textContent = item.comments.length;
-            if (item.comments.length === 0) {
-                list.innerHTML = `<p class="text-xs text-stone-400 italic">No comments yet. Share your thoughts on this shot!</p>`;
+            const achGrid = document.getElementById('home-achievements-grid');
+            if (!achGrid) return;
+            if (achievementsList.length === 0) {
+                achGrid.innerHTML = `<div class="col-span-full bg-stone-50 border border-dashed border-stone-300 rounded-2xl p-6 text-center text-xs text-stone-500">No achievements added yet.</div>`;
                 return;
             }
-            list.innerHTML = item.comments.map(c => `
-                <div class="bg-white p-2.5 rounded-lg border border-stone-200/80 shadow-sm">
-                    <div class="flex items-center justify-between mb-0.5">
-                        <span class="font-bold text-[11px] text-espresso-950">${escapeHtml(c.author)}</span>
-                        <span class="text-[10px] text-stone-400">${escapeHtml(c.time)}</span>
+
+            achGrid.innerHTML = achievementsList.slice(0, 3).map((item, idx) => `
+                <article class="bg-[#f7f7f6] rounded-2xl p-5 border border-stone-200/80 flex flex-col justify-between space-y-3">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="bg-amberwarm-500/20 text-espresso-950 font-bold text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full">${escapeHtml(item.badge)}</span>
+                            <span class="text-[11px] font-bold text-[#2f5d46]">${escapeHtml(item.year)}</span>
+                        </div>
+                        <h3 class="font-serif text-base font-bold text-espresso-950">${escapeHtml(item.title)}</h3>
+                        <p class="text-xs text-stone-600 leading-relaxed">${escapeHtml(item.detail)}</p>
                     </div>
-                    <p class="text-xs text-stone-700 leading-relaxed">${escapeHtml(c.text)}</p>
-                </div>
+                    <div class="owner-only-control ${isOwnerAuthenticated ? '' : 'hidden'} pt-2 border-t border-stone-200 flex justify-end gap-2">
+                        <button type="button" data-ach-edit="${idx}" class="ach-edit-btn text-[11px] font-bold text-amberwarm-600 hover:underline">Edit</button>
+                        <button type="button" data-ach-del="${idx}" class="ach-del-btn text-[11px] font-bold text-rose-600 hover:underline">Delete</button>
+                    </div>
+                </article>
             `).join('');
+
+            achGrid.querySelectorAll('.ach-edit-btn').forEach(btn => {
+                btn.addEventListener('click', () => openUniversalEditModal('achievement', Number(btn.getAttribute('data-ach-edit'))));
+            });
+            achGrid.querySelectorAll('.ach-del-btn').forEach(btn => {
+                btn.addEventListener('click', () => requestDeleteSectionItem('achievement', Number(btn.getAttribute('data-ach-del'))));
+            });
+        }
+
+        // 10. RENDER GALLERY PAGE & LIGHTBOX
+        let currentSharePayload = null;
+
+        function copyTextToClipboardSafe(text) {
+            try {
+                const temp = document.createElement('textarea');
+                temp.value = text;
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand('copy');
+                document.body.removeChild(temp);
+            } catch (e) {}
+        }
+
+        function openSharePhotoModal(info) {
+            const title = info.title || 'Wildlife Capture';
+            const place = info.place || 'Karnataka, India';
+            const category = info.category || 'Wildlife';
+            const shareUrl = 'https://www.mohanirayya.in/';
+            const shareText = `${title} (${category} • ${place}) — Captured by Mohan Irayya Photography (${shareUrl})`;
+
+            currentSharePayload = { title, place, category, shareUrl, shareText };
+
+            const titleEl = document.getElementById('share-modal-title');
+            const subEl = document.getElementById('share-modal-subtitle');
+            const waLink = document.getElementById('share-wa-link');
+            const fbLink = document.getElementById('share-fb-link');
+
+            if (titleEl) titleEl.textContent = title;
+            if (subEl) subEl.textContent = `${category} • ${place} • Mohan Irayya Photography`;
+            if (waLink) waLink.href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+            if (fbLink) fbLink.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}&quote=${encodeURIComponent(shareText)}`;
+
+            document.getElementById('share-photo-modal').classList.remove('hidden');
+        }
+
+        function closeSharePhotoModal() {
+            document.getElementById('share-photo-modal').classList.add('hidden');
         }
 
         function shareGalleryPhoto(item) {
@@ -2568,357 +2590,320 @@
             });
         }
 
-        let currentSharePayload = null;
-
-        function openSharePhotoModal(info) {
-            const pageUrl = 'https://www.mohanirayya.in/';
-            const shareText = info.title + ' — Mohan Irayya Photography (' + info.place + ') | View story: ' + pageUrl;
-            currentSharePayload = {
-                title: info.title,
-                place: info.place,
-                shareText: shareText,
-                pageUrl: pageUrl
-            };
-
-            const titleEl = document.getElementById('share-modal-title');
-            const subEl = document.getElementById('share-modal-subtitle');
-            const waLink = document.getElementById('share-wa-link');
-            const fbLink = document.getElementById('share-fb-link');
-
-            if (titleEl) titleEl.textContent = info.title;
-            if (subEl) subEl.textContent = info.place + ' • Mohan Irayya Photography';
-            if (waLink) waLink.href = 'https://wa.me/?text=' + encodeURIComponent(shareText);
-            if (fbLink) fbLink.href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(pageUrl) + '&quote=' + encodeURIComponent(shareText);
-
-            document.getElementById('share-photo-modal').classList.remove('hidden');
-        }
-
-        function closeSharePhotoModal() {
-            document.getElementById('share-photo-modal').classList.add('hidden');
-        }
-
-        function copyTextToClipboardSafe(text) {
-            const tempInput = document.createElement('input');
-            tempInput.value = text;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
+        function syncGalleryFavoriteToWork(galItem) {
+            galItem.liked = !galItem.liked;
+            galItem.likes += galItem.liked ? 1 : -1;
+            const matchingWork = wildlifeWorks.find(w => (galItem.workId && w.id === galItem.workId) || (w.img === galItem.img && w.title === galItem.title));
+            if (matchingWork) {
+                matchingWork.liked = galItem.liked;
+                matchingWork.likes = galItem.likes;
+            }
+            savePortfolioData();
+            showToast(galItem.liked ? 'Added "' + galItem.title + '" to Favorites!' : 'Removed from Favorites.');
         }
 
         function renderGalleryPage() {
             const grid = document.getElementById('gallery-main-grid');
             if (!grid) return;
-
-            const items = activeGalleryFilter === 'All'
+            const filtered = activeGalleryFilter === 'All'
                 ? galleryItems
-                : galleryItems.filter(item => item.category === activeGalleryFilter);
+                : galleryItems.filter(g => g.category === activeGalleryFilter);
 
-            if (items.length === 0) {
-                grid.innerHTML = `
-                    <div class="col-span-full bg-white border border-dashed border-stone-300 rounded-3xl p-10 text-center space-y-3">
-                        <div class="w-12 h-12 rounded-full bg-stone-100 text-[#2f5d46] flex items-center justify-center mx-auto text-lg">
-                            <i class="fa-regular fa-images"></i>
-                        </div>
-                        <h3 class="font-serif text-xl font-bold text-espresso-950">Gallery Ready for Your Photographs</h3>
-                        <p class="text-xs text-stone-500 max-w-md mx-auto">
-                            No photos uploaded in this category yet. Unlock Owner Mode (PIN: <strong>8067</strong>) and click <strong>+ Add Photo</strong> to start building your gallery.
-                        </p>
-                    </div>
-                `;
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full bg-stone-50 border border-dashed border-stone-300 rounded-2xl p-8 text-center text-xs text-stone-500">No photographs in this category yet.</div>`;
                 return;
             }
 
-            grid.innerHTML = items.map((item, idx) => `
-                <article class="bg-white text-espresso-950 rounded-2xl overflow-hidden shadow-xl border border-stone-200/80 flex flex-col justify-between group">
-                    <div data-gal-open="${idx}" class="gal-open-trigger aspect-[4/3] bg-espresso-950 relative overflow-hidden cursor-pointer">
-                        <img src="${item.img}" data-fallback="${item.fallback}" alt="${escapeHtml(item.title)}" class="gal-img w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <span class="absolute top-3 left-3 bg-black/75 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded">
-                            ${escapeHtml(item.category)}
-                        </span>
-                        ${item.liked ? '<span class="absolute top-3 right-3 bg-rose-600 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow"><i class="fa-solid fa-heart mr-1"></i>Fav</span>' : ''}
-                        <div class="owner-only-control ${isOwnerAuthenticated ? '' : 'hidden'} absolute bottom-2.5 right-2.5 flex items-center gap-1.5">
-                            <button type="button" data-gal-edit="${idx}" title="Edit Photo Details" class="gal-edit-btn bg-amberwarm-500 hover:bg-amberwarm-400 text-espresso-950 text-[10px] font-bold px-2 py-1 rounded-md shadow flex items-center gap-1 transition-colors">
-                                <i class="fa-solid fa-pen"></i>
-                                <span>Edit</span>
-                            </button>
-                            <button type="button" data-gal-del="${idx}" title="Delete Image" class="gal-del-btn bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-bold px-2 py-1 rounded-md shadow flex items-center gap-1 transition-colors">
-                                <i class="fa-solid fa-trash-can"></i>
-                                <span>Delete</span>
-                            </button>
+            grid.innerHTML = filtered.map((item) => {
+                const actualIdx = galleryItems.indexOf(item);
+                return `
+                    <article data-gal-idx="${actualIdx}" class="gal-card-trigger bg-white rounded-2xl overflow-hidden shadow-md border border-stone-200/80 cursor-pointer group flex flex-col justify-between hover:-translate-y-1 transition-all duration-300">
+                        <div>
+                            <div class="aspect-[4/3] bg-espresso-950 relative overflow-hidden">
+                                <img src="${item.img}" data-fallback="${item.fallback}" alt="${escapeHtml(item.title)}" class="gal-grid-img w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <span class="absolute top-3 left-3 bg-black/75 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded">${escapeHtml(item.category)}</span>
+                                <div class="owner-only-control ${isOwnerAuthenticated ? '' : 'hidden'} absolute bottom-2.5 right-2.5 flex items-center gap-1.5">
+                                    <button type="button" data-gal-edit="${actualIdx}" class="gal-edit-trigger bg-amberwarm-500 hover:bg-amberwarm-400 text-espresso-950 text-[10px] font-bold px-2 py-1 rounded-md shadow">Edit</button>
+                                    <button type="button" data-gal-del="${actualIdx}" class="gal-del-trigger bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-bold px-2 py-1 rounded-md shadow">Delete</button>
+                                </div>
+                            </div>
+                            <div class="p-4 space-y-1">
+                                <h3 class="font-serif text-base font-bold text-espresso-950 line-clamp-1">${escapeHtml(item.title)}</h3>
+                                <p class="text-[11px] text-stone-500"><i class="fa-solid fa-location-dot text-amberwarm-600 mr-1"></i>${escapeHtml(item.place)} &bull; ${escapeHtml(item.exif)}</p>
+                            </div>
                         </div>
-                    </div>
-                    <div class="p-3.5 bg-white flex items-center justify-between gap-2 text-xs">
-                        <div class="min-w-0">
-                            <h3 class="font-serif font-bold text-espresso-950 text-sm line-clamp-1">${escapeHtml(item.title)}</h3>
-                            <p class="text-[11px] text-stone-500 line-clamp-1">${escapeHtml(item.place)}</p>
-                        </div>
-                        <div class="flex items-center gap-1.5 flex-shrink-0">
-                            <button type="button" data-gal-like="${idx}" aria-label="Like photo" class="gal-like-btn px-2.5 py-1.5 rounded-lg border ${item.liked ? 'border-rose-500 bg-rose-50 text-rose-600' : 'border-stone-200 hover:border-rose-400 text-espresso-950'} font-bold text-[11px] flex items-center gap-1 transition-colors">
+                        <div class="px-4 py-2.5 bg-stone-50 border-t border-stone-100 flex items-center justify-between text-xs font-bold text-stone-600">
+                            <button type="button" data-gal-like="${actualIdx}" class="gal-like-trigger flex items-center gap-1.5 hover:text-rose-600 transition-colors ${item.liked ? 'text-rose-600' : ''}">
                                 <i class="${item.liked ? 'fa-solid' : 'fa-regular'} fa-heart text-rose-500"></i>
-                                <span>${item.likes}</span>
+                                <span>Like (${item.likes})</span>
                             </button>
-                            <button type="button" data-gal-comment="${idx}" aria-label="Comment on photo" class="gal-comment-btn px-2.5 py-1.5 rounded-lg border border-stone-200 hover:border-moss-700 text-espresso-950 font-bold text-[11px] flex items-center gap-1 transition-colors">
-                                <i class="fa-regular fa-comment text-moss-700"></i>
-                                <span>${item.comments.length}</span>
+                            <button type="button" data-gal-comment="${actualIdx}" class="gal-comment-trigger flex items-center gap-1.5 hover:text-[#2f5d46] transition-colors">
+                                <i class="fa-regular fa-comment text-[#2f5d46]"></i>
+                                <span>Comment (${item.comments.length})</span>
                             </button>
-                            <button type="button" data-gal-share="${idx}" aria-label="Share photo" class="gal-share-btn px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-amberwarm-500 text-espresso-950 font-bold text-[11px] flex items-center gap-1 transition-colors">
+                            <button type="button" data-gal-share="${actualIdx}" class="gal-share-trigger flex items-center gap-1.5 hover:text-amberwarm-600 transition-colors">
                                 <i class="fa-solid fa-share-nodes"></i>
+                                <span>Share</span>
                             </button>
                         </div>
-                    </div>
-                </article>
-            `).join('');
+                    </article>
+                `;
+            }).join('');
 
-            grid.querySelectorAll('.gal-img').forEach(img => {
+            grid.querySelectorAll('.gal-grid-img').forEach(img => {
                 img.addEventListener('error', function() {
                     const fb = this.getAttribute('data-fallback');
                     if (fb && this.src !== fb) this.src = fb;
                 });
             });
 
-            grid.querySelectorAll('.gal-open-trigger').forEach(el => {
-                el.addEventListener('click', () => {
-                    const idx = Number(el.getAttribute('data-gal-open'));
-                    if (items[idx]) openLightbox(items[idx]);
-                });
-            });
-
-            grid.querySelectorAll('.gal-like-btn').forEach(btn => {
+            grid.querySelectorAll('.gal-like-trigger').forEach(btn => {
                 btn.addEventListener('click', (e) => {
                     e.stopPropagation();
-                    const idx = Number(btn.getAttribute('data-gal-like'));
-                    const item = items[idx];
-                    if (!item) return;
-                    syncGalleryFavoriteToWork(item);
-                    renderGalleryPage();
-                });
-            });
-
-            grid.querySelectorAll('.gal-comment-btn').forEach(btn => {
-                btn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    const idx = Number(btn.getAttribute('data-gal-comment'));
-                    if (items[idx]) {
-                        openLightbox(items[idx]);
-                        const authorInput = document.getElementById('lb-comment-author');
-                        if (authorInput) authorInput.focus();
+                    const item = galleryItems[Number(btn.getAttribute('data-gal-like'))];
+                    if (item) {
+                        syncGalleryFavoriteToWork(item);
+                        renderGalleryPage();
                     }
                 });
             });
 
-            grid.querySelectorAll('.gal-share-btn').forEach(btn => {
+            grid.querySelectorAll('.gal-comment-trigger').forEach(btn => {
                 btn.addEventListener('click', (e) => {
                     e.stopPropagation();
-                    const idx = Number(btn.getAttribute('data-gal-share'));
-                    if (items[idx]) shareGalleryPhoto(items[idx]);
+                    const item = galleryItems[Number(btn.getAttribute('data-gal-comment'))];
+                    if (item) {
+                        openLightbox(item);
+                        const cInput = document.getElementById('lb-comment-author');
+                        if (cInput) cInput.focus();
+                    }
                 });
             });
 
-            grid.querySelectorAll('.gal-edit-btn').forEach(btn => {
+            grid.querySelectorAll('.gal-share-trigger').forEach(btn => {
                 btn.addEventListener('click', (e) => {
                     e.stopPropagation();
-                    const idx = Number(btn.getAttribute('data-gal-edit'));
-                    if (items[idx]) openUniversalEditModal('gallery', items[idx]);
+                    const item = galleryItems[Number(btn.getAttribute('data-gal-share'))];
+                    if (item) shareGalleryPhoto(item);
                 });
             });
 
-            grid.querySelectorAll('.gal-del-btn').forEach(btn => {
+            grid.querySelectorAll('.gal-edit-trigger').forEach(btn => {
                 btn.addEventListener('click', (e) => {
                     e.stopPropagation();
-                    const idx = Number(btn.getAttribute('data-gal-del'));
-                    if (items[idx]) requestDeleteSectionItem('gallery', items[idx]);
+                    openUniversalEditModal('gallery', Number(btn.getAttribute('data-gal-edit')));
+                });
+            });
+
+            grid.querySelectorAll('.gal-del-trigger').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    requestDeleteSectionItem('gallery', Number(btn.getAttribute('data-gal-del')));
+                });
+            });
+
+            grid.querySelectorAll('.gal-card-trigger').forEach(card => {
+                card.addEventListener('click', () => {
+                    const item = galleryItems[Number(card.getAttribute('data-gal-idx'))];
+                    if (item) openLightbox(item);
                 });
             });
         }
 
-        function renderWorkshopsPage() {
-            const grid = document.getElementById('workshops-list-grid');
-            if (grid) {
-                if (workshopsList.length === 0) {
-                    grid.innerHTML = `<div class="col-span-full bg-white border border-dashed border-stone-300 rounded-2xl p-8 text-center text-xs text-stone-500">No workshops scheduled yet. Unlock Owner Mode to add upcoming field workshops.</div>`;
+        function updateLightboxLikeUI(item) {
+            const countEl = document.getElementById('lb-like-count');
+            const iconEl = document.getElementById('lb-like-icon');
+            const btnEl = document.getElementById('lb-like-btn');
+            if (countEl) countEl.textContent = item.likes;
+            if (iconEl && btnEl) {
+                if (item.liked) {
+                    iconEl.classList.remove('fa-regular');
+                    iconEl.classList.add('fa-solid');
+                    btnEl.classList.add('border-rose-500', 'bg-rose-50');
                 } else {
-                    grid.innerHTML = workshopsList.map((ws, idx) => `
-                        <article class="bg-white text-espresso-950 rounded-2xl overflow-hidden shadow-lg border border-stone-200/80 flex flex-col justify-between">
+                    iconEl.classList.remove('fa-solid');
+                    iconEl.classList.add('fa-regular');
+                    btnEl.classList.remove('border-rose-500', 'bg-rose-50');
+                }
+            }
+        }
+
+        function renderLightboxComments(item) {
+            const list = document.getElementById('lb-comments-list');
+            const countEl = document.getElementById('lb-comment-count');
+            if (countEl) countEl.textContent = item.comments.length;
+            if (!list) return;
+            if (item.comments.length === 0) {
+                list.innerHTML = `<p class="text-[11px] text-stone-400 italic">No comments yet. Be the first to comment!</p>`;
+                return;
+            }
+            list.innerHTML = item.comments.map(c => `
+                <div class="bg-stone-50 p-2.5 rounded-lg border border-stone-200/80">
+                    <div class="flex items-center justify-between mb-0.5">
+                        <span class="font-bold text-[11px] text-espresso-950">${escapeHtml(c.author)}</span>
+                        <span class="text-[10px] text-stone-400">${escapeHtml(c.time)}</span>
+                    </div>
+                    <p class="text-xs text-stone-700">${escapeHtml(c.text)}</p>
+                </div>
+            `).join('');
+        }
+
+        function openLightbox(item) {
+            currentLightboxItem = item;
+            const imgEl = document.getElementById('lb-img');
+            if (imgEl) {
+                imgEl.src = item.img;
+                imgEl.onerror = function() {
+                    if (item.fallback && this.src !== item.fallback) this.src = item.fallback;
+                };
+            }
+            document.getElementById('lb-cat').textContent = item.category;
+            document.getElementById('lb-title').textContent = item.title;
+            document.getElementById('lb-meta').textContent = `${item.place} • ${item.exif}`;
+            updateLightboxLikeUI(item);
+            renderLightboxComments(item);
+
+            const storyBtn = document.getElementById('lb-story-btn');
+            if (storyBtn) {
+                storyBtn.onclick = () => {
+                    closeLightbox();
+                    const wIdx = wildlifeWorks.findIndex(w => (item.workId && w.id === item.workId) || (w.img === item.img && w.title === item.title));
+                    openWorkItem(wIdx !== -1 ? wIdx : 0);
+                };
+            }
+            document.getElementById('gallery-lightbox').classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            currentLightboxItem = null;
+            document.getElementById('gallery-lightbox').classList.add('hidden');
+        }
+
+        // 11. RENDER WORKSHOPS, STORIES / FIELD NOTES & CONSERVATION PAGE
+        function renderWorkshopsPage() {
+            const wsGrid = document.getElementById('workshops-list-grid');
+            if (wsGrid) {
+                if (workshopsList.length === 0) {
+                    wsGrid.innerHTML = `<div class="col-span-full bg-stone-50 border border-dashed border-stone-300 rounded-2xl p-6 text-center text-xs text-stone-500">No field workshops listed right now.</div>`;
+                } else {
+                    wsGrid.innerHTML = workshopsList.map((ws, idx) => `
+                        <article class="bg-white rounded-2xl overflow-hidden shadow-md border border-stone-200 flex flex-col justify-between">
                             <div>
-                                <div class="aspect-[16/9] bg-espresso-950 relative overflow-hidden">
+                                <div class="aspect-[16/9] bg-stone-900 relative overflow-hidden">
                                     <img src="${ws.img}" data-fallback="${ws.fallback}" alt="${escapeHtml(ws.title)}" class="ws-img w-full h-full object-cover">
-                                    <span class="absolute top-3 left-3 ${ws.badgeStyle || 'bg-amberwarm-500 text-espresso-950'} text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded">
-                                        ${escapeHtml(ws.badge)}
-                                    </span>
-                                    <div class="owner-only-control ${isOwnerAuthenticated ? '' : 'hidden'} absolute bottom-2.5 right-2.5 flex items-center gap-1.5">
-                                        <button type="button" data-ws-edit="${idx}" class="ws-edit-btn bg-amberwarm-500 hover:bg-amberwarm-400 text-espresso-950 text-[10px] font-bold px-2.5 py-1 rounded-md shadow flex items-center gap-1">
-                                            <i class="fa-solid fa-pen"></i><span>Edit</span>
-                                        </button>
-                                        <button type="button" data-ws-del="${idx}" class="ws-del-btn bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-md shadow flex items-center gap-1">
-                                            <i class="fa-solid fa-trash-can"></i><span>Delete</span>
-                                        </button>
-                                    </div>
+                                    <span class="absolute top-3 left-3 ${ws.badgeStyle || 'bg-amberwarm-500 text-espresso-950'} text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded">${escapeHtml(ws.badge)}</span>
                                 </div>
                                 <div class="p-5 space-y-2">
-                                    <div class="text-[11px] font-bold text-[#2f5d46]">${escapeHtml(ws.dates)}</div>
+                                    <div class="text-[11px] font-bold text-[#2f5d46]">${escapeHtml(ws.dates)} &bull; ${escapeHtml(ws.level)}</div>
                                     <h3 class="font-serif text-lg font-bold text-espresso-950">${escapeHtml(ws.title)}</h3>
                                     <p class="text-xs text-stone-600 leading-relaxed">${escapeHtml(ws.description)}</p>
                                 </div>
                             </div>
-                            <div class="px-5 py-3 bg-stone-50 border-t border-stone-100 flex items-center justify-between text-xs">
-                                <span class="font-semibold text-stone-500"><i class="fa-solid fa-signal mr-1 text-amberwarm-600"></i>${escapeHtml(ws.level)}</span>
-                                <button type="button" data-nav="contact" class="nav-trigger font-bold text-[#2f5d46] hover:underline">Inquire &rarr;</button>
+                            <div class="px-5 py-3 bg-stone-50 border-t border-stone-100 flex items-center justify-between">
+                                <a href="https://wa.me/918050378067?text=${encodeURIComponent('Hi Mohan, I would like to inquire about the workshop: ' + ws.title)}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#2f5d46] hover:underline">
+                                    Inquire on WhatsApp &rarr;
+                                </a>
+                                <div class="owner-only-control ${isOwnerAuthenticated ? '' : 'hidden'} flex items-center gap-2">
+                                    <button type="button" data-ws-edit="${idx}" class="ws-edit-btn text-xs font-bold text-amberwarm-600 hover:underline">Edit</button>
+                                    <button type="button" data-ws-del="${idx}" class="ws-del-btn text-xs font-bold text-rose-600 hover:underline">Delete</button>
+                                </div>
                             </div>
                         </article>
                     `).join('');
 
-                    grid.querySelectorAll('.ws-img').forEach(img => {
+                    wsGrid.querySelectorAll('.ws-img').forEach(img => {
                         img.addEventListener('error', function() {
                             const fb = this.getAttribute('data-fallback');
                             if (fb && this.src !== fb) this.src = fb;
                         });
                     });
-                    grid.querySelectorAll('.ws-edit-btn').forEach(btn => {
+                    wsGrid.querySelectorAll('.ws-edit-btn').forEach(btn => {
                         btn.addEventListener('click', () => openUniversalEditModal('workshop', Number(btn.getAttribute('data-ws-edit'))));
                     });
-                    grid.querySelectorAll('.ws-del-btn').forEach(btn => {
+                    wsGrid.querySelectorAll('.ws-del-btn').forEach(btn => {
                         btn.addEventListener('click', () => requestDeleteSectionItem('workshop', Number(btn.getAttribute('data-ws-del'))));
                     });
-                    grid.querySelectorAll('.nav-trigger').forEach(btn => {
-                        btn.addEventListener('click', () => navigateTo(btn.getAttribute('data-nav')));
-                    });
                 }
             }
 
-            // Render Stories / Field Notes inside Workshops Hub
             const fnContainer = document.getElementById('fieldnotes-list-container');
             if (fnContainer) {
-                if (fieldNotesList.length === 0) {
-                    fnContainer.innerHTML = `<div class="bg-white border border-dashed border-stone-300 rounded-2xl p-6 text-xs text-stone-500 text-center">No field notes added yet.</div>`;
-                } else {
-                    fnContainer.innerHTML = fieldNotesList.map((fn, idx) => `
-                        <article class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm space-y-2">
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="text-[10px] font-bold uppercase tracking-wider text-[#2f5d46]">${escapeHtml(fn.date)} &bull; ${escapeHtml(fn.location)}</span>
-                                <div class="owner-only-control ${isOwnerAuthenticated ? '' : 'hidden'} flex items-center gap-1.5">
-                                    <button type="button" data-fn-edit="${idx}" class="fn-edit-btn bg-amberwarm-500 hover:bg-amberwarm-400 text-espresso-950 text-[10px] font-bold px-2 py-0.5 rounded">Edit</button>
-                                    <button type="button" data-fn-del="${idx}" class="fn-del-btn bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-bold px-2 py-0.5 rounded">Delete</button>
-                                </div>
-                            </div>
-                            <h3 class="font-serif text-base font-bold text-espresso-950">${escapeHtml(fn.title)}</h3>
-                            <p class="text-xs text-stone-600 leading-relaxed">${escapeHtml(fn.story)}</p>
-                        </article>
-                    `).join('');
+                fnContainer.innerHTML = fieldNotesList.map((fn, idx) => `
+                    <article class="bg-white rounded-2xl p-5 border border-stone-200 shadow-sm space-y-2">
+                        <div class="flex items-center justify-between text-[11px] font-bold text-[#2f5d46]">
+                            <span><i class="fa-regular fa-compass mr-1"></i>${escapeHtml(fn.location)}</span>
+                            <span>${escapeHtml(fn.date)}</span>
+                        </div>
+                        <h3 class="font-serif text-base font-bold text-espresso-950">${escapeHtml(fn.title)}</h3>
+                        <p class="text-xs text-stone-600 leading-relaxed">${escapeHtml(fn.story)}</p>
+                        <div class="owner-only-control ${isOwnerAuthenticated ? '' : 'hidden'} pt-2 border-t border-stone-100 flex justify-end gap-3">
+                            <button type="button" data-fn-edit="${idx}" class="fn-edit-btn text-[11px] font-bold text-amberwarm-600 hover:underline">Edit</button>
+                            <button type="button" data-fn-del="${idx}" class="fn-del-btn text-[11px] font-bold text-rose-600 hover:underline">Delete</button>
+                        </div>
+                    </article>
+                `).join('');
 
-                    fnContainer.querySelectorAll('.fn-edit-btn').forEach(btn => {
-                        btn.addEventListener('click', () => openUniversalEditModal('fieldnote', Number(btn.getAttribute('data-fn-edit'))));
-                    });
-                    fnContainer.querySelectorAll('.fn-del-btn').forEach(btn => {
-                        btn.addEventListener('click', () => requestDeleteSectionItem('fieldnote', Number(btn.getAttribute('data-fn-del'))));
-                    });
-                }
+                fnContainer.querySelectorAll('.fn-edit-btn').forEach(btn => {
+                    btn.addEventListener('click', () => openUniversalEditModal('fieldnote', Number(btn.getAttribute('data-fn-edit'))));
+                });
+                fnContainer.querySelectorAll('.fn-del-btn').forEach(btn => {
+                    btn.addEventListener('click', () => requestDeleteSectionItem('fieldnote', Number(btn.getAttribute('data-fn-del'))));
+                });
             }
 
-            // Render Conservation Initiatives inside Workshops Hub
-            const conContainer = document.getElementById('conservation-list-container');
-            if (conContainer) {
-                if (conservationList.length === 0) {
-                    conContainer.innerHTML = `<div class="bg-white border border-dashed border-stone-300 rounded-2xl p-6 text-xs text-stone-500 text-center">No conservation updates added yet.</div>`;
-                } else {
-                    conContainer.innerHTML = conservationList.map((con, idx) => `
-                        <article class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm space-y-2">
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700"><i class="fa-solid fa-leaf mr-1"></i>${escapeHtml(con.tag)}</span>
-                                <div class="owner-only-control ${isOwnerAuthenticated ? '' : 'hidden'} flex items-center gap-1.5">
-                                    <button type="button" data-con-edit="${idx}" class="con-edit-btn bg-amberwarm-500 hover:bg-amberwarm-400 text-espresso-950 text-[10px] font-bold px-2 py-0.5 rounded">Edit</button>
-                                    <button type="button" data-con-del="${idx}" class="con-del-btn bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-bold px-2 py-0.5 rounded">Delete</button>
-                                </div>
-                            </div>
-                            <h3 class="font-serif text-base font-bold text-espresso-950">${escapeHtml(con.title)}</h3>
-                            <p class="text-xs text-stone-600 leading-relaxed">${escapeHtml(con.summary)}</p>
-                        </article>
-                    `).join('');
+            const consContainer = document.getElementById('conservation-list-container');
+            if (consContainer) {
+                consContainer.innerHTML = conservationList.map((c, idx) => `
+                    <article class="bg-emerald-50/50 rounded-2xl p-5 border border-emerald-200/80 shadow-sm space-y-2">
+                        <span class="inline-block bg-emerald-700 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full">${escapeHtml(c.tag)}</span>
+                        <h3 class="font-serif text-base font-bold text-espresso-950">${escapeHtml(c.title)}</h3>
+                        <p class="text-xs text-stone-700 leading-relaxed">${escapeHtml(c.summary)}</p>
+                        <div class="owner-only-control ${isOwnerAuthenticated ? '' : 'hidden'} pt-2 border-t border-emerald-200/60 flex justify-end gap-3">
+                            <button type="button" data-cons-edit="${idx}" class="cons-edit-btn text-[11px] font-bold text-amberwarm-600 hover:underline">Edit</button>
+                            <button type="button" data-cons-del="${idx}" class="cons-del-btn text-[11px] font-bold text-rose-600 hover:underline">Delete</button>
+                        </div>
+                    </article>
+                `).join('');
 
-                    conContainer.querySelectorAll('.con-edit-btn').forEach(btn => {
-                        btn.addEventListener('click', () => openUniversalEditModal('conservation', Number(btn.getAttribute('data-con-edit'))));
-                    });
-                    conContainer.querySelectorAll('.con-del-btn').forEach(btn => {
-                        btn.addEventListener('click', () => requestDeleteSectionItem('conservation', Number(btn.getAttribute('data-con-del'))));
-                    });
-                }
+                consContainer.querySelectorAll('.cons-edit-btn').forEach(btn => {
+                    btn.addEventListener('click', () => openUniversalEditModal('conservation', Number(btn.getAttribute('data-cons-edit'))));
+                });
+                consContainer.querySelectorAll('.cons-del-btn').forEach(btn => {
+                    btn.addEventListener('click', () => requestDeleteSectionItem('conservation', Number(btn.getAttribute('data-cons-del'))));
+                });
             }
         }
 
-        function renderHomeJournalAndAchievements() {
-            const fnCount = document.getElementById('home-fieldnotes-count');
-            const fnPrev = document.getElementById('home-fieldnotes-preview');
-            if (fnCount) fnCount.textContent = fieldNotesList.length + ' Notes';
-            if (fnPrev && fieldNotesList.length > 0) {
-                fnPrev.textContent = fieldNotesList[0].title + ' — ' + fieldNotesList[0].story;
-            }
-
-            const conCount = document.getElementById('home-conservation-count');
-            const conPrev = document.getElementById('home-conservation-preview');
-            if (conCount) conCount.textContent = conservationList.length + ' Initiatives';
-            if (conPrev && conservationList.length > 0) {
-                conPrev.textContent = conservationList[0].title + ' — ' + conservationList[0].summary;
-            }
-
-            const achGrid = document.getElementById('home-achievements-grid');
-            if (achGrid) {
-                if (achievementsList.length === 0) {
-                    achGrid.innerHTML = `<div class="col-span-full bg-stone-50 border border-dashed border-stone-300 rounded-2xl p-6 text-center text-xs text-stone-500">No achievements added yet.</div>`;
-                } else {
-                    achGrid.innerHTML = achievementsList.slice(0, 3).map((ach, idx) => `
-                        <article class="bg-[#f7f7f6] rounded-2xl p-5 border border-stone-200/80 flex flex-col justify-between space-y-3">
-                            <div class="space-y-2">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="bg-amberwarm-500/20 text-espresso-950 text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full">${escapeHtml(ach.year)} &bull; ${escapeHtml(ach.badge)}</span>
-                                    <div class="owner-only-control ${isOwnerAuthenticated ? '' : 'hidden'} flex items-center gap-1">
-                                        <button type="button" data-home-ach-edit="${idx}" class="home-ach-edit-btn bg-amberwarm-500 text-espresso-950 text-[10px] font-bold px-2 py-0.5 rounded">Edit</button>
-                                        <button type="button" data-home-ach-del="${idx}" class="home-ach-del-btn bg-rose-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">Delete</button>
-                                    </div>
-                                </div>
-                                <h3 class="font-serif text-base font-bold text-espresso-950">${escapeHtml(ach.title)}</h3>
-                                <p class="text-xs text-stone-600 leading-relaxed">${escapeHtml(ach.detail)}</p>
-                            </div>
-                        </article>
-                    `).join('');
-
-                    achGrid.querySelectorAll('.home-ach-edit-btn').forEach(btn => {
-                        btn.addEventListener('click', () => openUniversalEditModal('achievement', Number(btn.getAttribute('data-home-ach-edit'))));
-                    });
-                    achGrid.querySelectorAll('.home-ach-del-btn').forEach(btn => {
-                        btn.addEventListener('click', () => requestDeleteSectionItem('achievement', Number(btn.getAttribute('data-home-ach-del'))));
-                    });
-                }
-            }
-        }
-
+        // 12. RENDER ACHIEVEMENTS, NEXT WALK & GEAR PAGES
         function renderAchievementsPage() {
             const grid = document.getElementById('achievements-page-grid');
             if (!grid) return;
             if (achievementsList.length === 0) {
-                grid.innerHTML = `<div class="col-span-full bg-white border border-dashed border-stone-300 rounded-3xl p-10 text-center text-xs text-stone-500">No achievements added yet. Unlock Owner Mode to add milestones and awards.</div>`;
+                grid.innerHTML = `<div class="col-span-full bg-stone-50 border border-dashed border-stone-300 rounded-2xl p-8 text-center text-xs text-stone-500">No achievements added yet.</div>`;
                 return;
             }
-            grid.innerHTML = achievementsList.map((ach, idx) => `
-                <article class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm flex flex-col justify-between space-y-3">
+            grid.innerHTML = achievementsList.map((item, idx) => `
+                <article class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm flex flex-col justify-between space-y-4">
                     <div class="space-y-2">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="bg-[#2f5d46]/10 text-[#2f5d46] text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">${escapeHtml(ach.year)} &bull; ${escapeHtml(ach.badge)}</span>
-                            <div class="owner-only-control ${isOwnerAuthenticated ? '' : 'hidden'} flex items-center gap-1.5">
-                                <button type="button" data-ach-edit="${idx}" class="ach-edit-btn bg-amberwarm-500 hover:bg-amberwarm-400 text-espresso-950 text-[10px] font-bold px-2 py-0.5 rounded">Edit</button>
-                                <button type="button" data-ach-del="${idx}" class="ach-del-btn bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-bold px-2 py-0.5 rounded">Delete</button>
-                            </div>
+                        <div class="flex items-center justify-between">
+                            <span class="bg-amberwarm-500 text-espresso-950 text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full">${escapeHtml(item.badge)}</span>
+                            <span class="text-xs font-bold text-[#2f5d46]">${escapeHtml(item.year)}</span>
                         </div>
-                        <h3 class="font-serif text-lg font-bold text-espresso-950">${escapeHtml(ach.title)}</h3>
-                        <p class="text-xs text-stone-600 leading-relaxed">${escapeHtml(ach.detail)}</p>
+                        <h3 class="font-serif text-lg font-bold text-espresso-950">${escapeHtml(item.title)}</h3>
+                        <p class="text-xs text-stone-600 leading-relaxed">${escapeHtml(item.detail)}</p>
+                    </div>
+                    <div class="owner-only-control ${isOwnerAuthenticated ? '' : 'hidden'} pt-3 border-t border-stone-100 flex justify-end gap-3">
+                        <button type="button" data-achp-edit="${idx}" class="achp-edit-btn text-xs font-bold text-amberwarm-600 hover:underline">Edit</button>
+                        <button type="button" data-achp-del="${idx}" class="achp-del-btn text-xs font-bold text-rose-600 hover:underline">Delete</button>
                     </div>
                 </article>
             `).join('');
 
-            grid.querySelectorAll('.ach-edit-btn').forEach(btn => {
-                btn.addEventListener('click', () => openUniversalEditModal('achievement', Number(btn.getAttribute('data-ach-edit'))));
+            grid.querySelectorAll('.achp-edit-btn').forEach(btn => {
+                btn.addEventListener('click', () => openUniversalEditModal('achievement', Number(btn.getAttribute('data-achp-edit'))));
             });
-            grid.querySelectorAll('.ach-del-btn').forEach(btn => {
-                btn.addEventListener('click', () => requestDeleteSectionItem('achievement', Number(btn.getAttribute('data-ach-del'))));
+            grid.querySelectorAll('.achp-del-btn').forEach(btn => {
+                btn.addEventListener('click', () => requestDeleteSectionItem('achievement', Number(btn.getAttribute('data-achp-del'))));
             });
         }
 
@@ -2926,41 +2911,31 @@
             const container = document.getElementById('nextwalk-list-container');
             if (!container) return;
             if (nextWalksList.length === 0) {
-                container.innerHTML = `
-                    <div class="bg-white border border-dashed border-stone-300 rounded-3xl p-10 text-center space-y-3">
-                        <div class="w-12 h-12 rounded-full bg-stone-100 text-[#2f5d46] flex items-center justify-center mx-auto text-lg">
-                            <i class="fa-solid fa-compass"></i>
-                        </div>
-                        <h3 class="font-serif text-xl font-bold text-espresso-950">No Upcoming Walks Scheduled Yet</h3>
-                        <p class="text-xs text-stone-500 max-w-md mx-auto">
-                            Unlock Owner Mode in the footer (PIN: <strong>8067</strong>) and click <strong>+ Add Next Walk</strong> to post your next field destination and travel plan.
-                        </p>
-                    </div>
-                `;
+                container.innerHTML = `<div class="bg-stone-50 border border-dashed border-stone-300 rounded-2xl p-8 text-center text-xs text-stone-500">No upcoming field walks scheduled yet. Unlock Owner Mode to publish your next destination!</div>`;
                 return;
             }
-            container.innerHTML = nextWalksList.map((nw, idx) => `
-                <article class="bg-white rounded-3xl overflow-hidden shadow-lg border border-stone-200 grid grid-cols-1 lg:grid-cols-12">
-                    <div class="lg:col-span-5 bg-espresso-950 relative min-h-[220px]">
-                        <img src="${nw.img}" data-fallback="${nw.fallback}" alt="${escapeHtml(nw.destination)}" class="nw-img w-full h-full object-cover">
-                        <span class="absolute top-3 left-3 ${nw.badgeStyle || 'bg-amberwarm-500 text-espresso-950'} text-[10px] font-bold uppercase px-2.5 py-1 rounded">${escapeHtml(nw.statusBadge || 'Upcoming')}</span>
+            container.innerHTML = nextWalksList.map((walk, idx) => `
+                <article class="bg-white rounded-3xl overflow-hidden shadow-md border border-stone-200 grid grid-cols-1 md:grid-cols-12">
+                    <div class="md:col-span-4 bg-stone-900 min-h-[200px]">
+                        <img src="${walk.img}" data-fallback="${walk.fallback}" alt="${escapeHtml(walk.destination)}" class="nw-img w-full h-full object-cover">
                     </div>
-                    <div class="lg:col-span-7 p-6 space-y-3 flex flex-col justify-between">
+                    <div class="md:col-span-8 p-6 flex flex-col justify-between space-y-3">
                         <div class="space-y-2">
                             <div class="flex flex-wrap items-center justify-between gap-2">
-                                <span class="text-xs font-bold text-[#2f5d46]"><i class="fa-regular fa-calendar mr-1"></i>${escapeHtml(nw.dateLabel)} &bull; ${escapeHtml(nw.region)}</span>
-                                <div class="owner-only-control ${isOwnerAuthenticated ? '' : 'hidden'} flex items-center gap-1.5">
-                                    <button type="button" data-nw-edit="${idx}" class="nw-edit-btn bg-amberwarm-500 hover:bg-amberwarm-400 text-espresso-950 text-[10px] font-bold px-2.5 py-1 rounded">Edit</button>
-                                    <button type="button" data-nw-del="${idx}" class="nw-del-btn bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-bold px-2.5 py-1 rounded">Delete</button>
-                                </div>
+                                <span class="text-xs font-bold text-[#2f5d46]"><i class="fa-regular fa-calendar mr-1"></i>${escapeHtml(walk.dateLabel)} &bull; ${escapeHtml(walk.region)}</span>
+                                <span class="${walk.badgeStyle || 'bg-amberwarm-500 text-espresso-950'} text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full">${escapeHtml(walk.statusBadge || 'Planned')}</span>
                             </div>
-                            <h3 class="font-serif text-2xl font-bold text-espresso-950">${escapeHtml(nw.destination)}</h3>
-                            <p class="text-xs text-stone-600"><strong>Route / Travel:</strong> ${escapeHtml(nw.howGoing)}</p>
-                            <p class="text-xs text-stone-600 leading-relaxed">${escapeHtml(nw.planDetails)}</p>
+                            <h3 class="font-serif text-xl font-bold text-espresso-950">${escapeHtml(walk.destination)}</h3>
+                            <p class="text-xs text-stone-600"><strong>Target Wildlife:</strong> ${escapeHtml(walk.targetSpecies)}</p>
+                            <p class="text-xs text-stone-600"><strong>Route / Travel:</strong> ${escapeHtml(walk.howGoing)}</p>
+                            <p class="text-xs text-stone-600 leading-relaxed">${escapeHtml(walk.planDetails)}</p>
                         </div>
-                        <div class="pt-3 border-t border-stone-100 flex items-center justify-between text-xs">
-                            <span class="font-semibold text-stone-500"><i class="fa-solid fa-binoculars mr-1 text-amberwarm-600"></i>Target: ${escapeHtml(nw.targetSpecies)}</span>
-                            <button type="button" data-nav="contact" class="nav-trigger font-bold text-[#2f5d46] hover:underline">Join Walk &rarr;</button>
+                        <div class="pt-3 border-t border-stone-100 flex items-center justify-between">
+                            <a href="https://wa.me/918050378067?text=${encodeURIComponent('Hi Mohan, I would like to join your Next Walk to ' + walk.destination)}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#2f5d46] hover:underline">Ask to Join on WhatsApp &rarr;</a>
+                            <div class="owner-only-control ${isOwnerAuthenticated ? '' : 'hidden'} flex items-center gap-3">
+                                <button type="button" data-nw-edit="${idx}" class="nw-edit-btn text-xs font-bold text-amberwarm-600 hover:underline">Edit</button>
+                                <button type="button" data-nw-del="${idx}" class="nw-del-btn text-xs font-bold text-rose-600 hover:underline">Delete</button>
+                            </div>
                         </div>
                     </div>
                 </article>
@@ -2978,41 +2953,28 @@
             container.querySelectorAll('.nw-del-btn').forEach(btn => {
                 btn.addEventListener('click', () => requestDeleteSectionItem('nextwalk', Number(btn.getAttribute('data-nw-del'))));
             });
-            container.querySelectorAll('.nav-trigger').forEach(btn => {
-                btn.addEventListener('click', () => navigateTo(btn.getAttribute('data-nav')));
-            });
         }
 
         function renderGearPage() {
             const grid = document.getElementById('gear-items-grid');
             if (!grid) return;
             if (gearItemsList.length === 0) {
-                grid.innerHTML = `
-                    <div class="col-span-full bg-white border border-dashed border-stone-300 rounded-3xl p-10 text-center space-y-3">
-                        <div class="w-12 h-12 rounded-full bg-stone-100 text-[#2f5d46] flex items-center justify-center mx-auto text-lg">
-                            <i class="fa-solid fa-camera"></i>
-                        </div>
-                        <h3 class="font-serif text-xl font-bold text-espresso-950">Camera Bag Details Ready</h3>
-                        <p class="text-xs text-stone-500 max-w-md mx-auto">
-                            Unlock Owner Mode in the footer (PIN: <strong>8067</strong>) and click <strong>+ Add Gear Item</strong> to share your cameras, telephoto lenses, and field accessories.
-                        </p>
-                    </div>
-                `;
+                grid.innerHTML = `<div class="col-span-full bg-stone-50 border border-dashed border-stone-300 rounded-2xl p-8 text-center text-xs text-stone-500">No camera gear listed yet. Unlock Owner Mode to add your bodies, lenses, and field accessories!</div>`;
                 return;
             }
-            grid.innerHTML = gearItemsList.map((g, idx) => `
-                <article class="bg-white rounded-2xl overflow-hidden shadow-md border border-stone-200 flex flex-col justify-between">
-                    ${g.img ? `<div class="aspect-[16/10] bg-stone-900 overflow-hidden"><img src="${g.img}" alt="${escapeHtml(g.title)}" class="w-full h-full object-cover"></div>` : ''}
-                    <div class="p-5 space-y-2 flex-1">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-[#2f5d46]">${escapeHtml(g.tag)}</span>
-                            <div class="owner-only-control ${isOwnerAuthenticated ? '' : 'hidden'} flex items-center gap-1.5">
-                                <button type="button" data-gear-edit="${idx}" class="gear-edit-btn bg-amberwarm-500 text-espresso-950 text-[10px] font-bold px-2 py-0.5 rounded">Edit</button>
-                                <button type="button" data-gear-del="${idx}" class="gear-del-btn bg-rose-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">Delete</button>
-                            </div>
+            grid.innerHTML = gearItemsList.map((gear, idx) => `
+                <article class="bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        ${gear.img ? `<div class="aspect-[16/9] bg-stone-900 overflow-hidden"><img src="${gear.img}" alt="${escapeHtml(gear.title)}" class="w-full h-full object-cover"></div>` : ''}
+                        <div class="p-5 space-y-2">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-[#2f5d46]">${escapeHtml(gear.tag)}</span>
+                            <h3 class="font-serif text-base font-bold text-espresso-950">${escapeHtml(gear.title)}</h3>
+                            <p class="text-xs text-stone-600 leading-relaxed">${escapeHtml(gear.description)}</p>
                         </div>
-                        <h3 class="font-serif text-base font-bold text-espresso-950">${escapeHtml(g.title)}</h3>
-                        <p class="text-xs text-stone-600 leading-relaxed">${escapeHtml(g.description)}</p>
+                    </div>
+                    <div class="owner-only-control ${isOwnerAuthenticated ? '' : 'hidden'} px-5 py-3 bg-stone-50 border-t border-stone-100 flex justify-end gap-3">
+                        <button type="button" data-gear-edit="${idx}" class="gear-edit-btn text-xs font-bold text-amberwarm-600 hover:underline">Edit</button>
+                        <button type="button" data-gear-del="${idx}" class="gear-del-btn text-xs font-bold text-rose-600 hover:underline">Delete</button>
                     </div>
                 </article>
             `).join('');
@@ -3025,19 +2987,21 @@
             });
         }
 
-        function openUploadStudio(tabName) {
+        // 13. OWNER UPLOAD STUDIO MODAL CONTROLLERS
+        function openUploadStudio(defaultTab) {
             if (!isOwnerAuthenticated) {
                 openOwnerAuthModal();
                 return;
             }
             uploadedImageDataUrl = '';
-            const fileInput = document.getElementById('studio-file-input');
-            const urlInput = document.getElementById('studio-image-url');
-            const previewWrap = document.getElementById('studio-preview-wrapper');
-            if (fileInput) fileInput.value = '';
-            if (urlInput) urlInput.value = '';
-            if (previewWrap) previewWrap.classList.add('hidden');
-            switchStudioTab(tabName || 'work');
+            const fileIn = document.getElementById('studio-file-input');
+            const urlIn = document.getElementById('studio-image-url');
+            const prevWrap = document.getElementById('studio-preview-wrapper');
+            if (fileIn) fileIn.value = '';
+            if (urlIn) urlIn.value = '';
+            if (prevWrap) prevWrap.classList.add('hidden');
+
+            switchStudioTab(defaultTab || 'work');
             document.getElementById('upload-studio-modal').classList.remove('hidden');
         }
 
@@ -3048,17 +3012,15 @@
         function switchStudioTab(tab) {
             activeStudioTab = tab;
             document.querySelectorAll('.studio-tab-btn').forEach(btn => {
-                const isSelected = btn.getAttribute('data-studio-tab') === tab;
-                btn.classList.toggle('bg-moss-700', isSelected);
-                btn.classList.toggle('text-white', isSelected);
-                btn.classList.toggle('text-espresso-900', !isSelected);
+                const isActive = btn.getAttribute('data-studio-tab') === tab;
+                btn.classList.toggle('bg-moss-700', isActive);
+                btn.classList.toggle('text-white', isActive);
+                btn.classList.toggle('text-espresso-900', !isActive);
             });
 
             const photoBox = document.getElementById('studio-photo-box');
-            const noPhotoTabs = ['fieldnote', 'conservation', 'achievement', 'security'];
-            if (photoBox) {
-                photoBox.classList.toggle('hidden', noPhotoTabs.includes(tab));
-            }
+            const hidePhoto = ['fieldnote', 'conservation', 'achievement', 'otpconfig'].includes(tab);
+            if (photoBox) photoBox.classList.toggle('hidden', hidePhoto);
 
             const fields = document.getElementById('studio-dynamic-fields');
             if (!fields) return;
@@ -3080,14 +3042,14 @@
                             </select>
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-stone-600 mb-1">Date Captured</label>
-                            <input type="text" id="st-date" placeholder="e.g., December 2026" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
+                            <label class="block text-[11px] font-bold text-stone-600 mb-1">Date Captured *</label>
+                            <input type="text" id="st-date" required placeholder="e.g., December 2026" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
                         </div>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label class="block text-[11px] font-bold text-stone-600 mb-1">Location / Place *</label>
-                            <input type="text" id="st-place" required placeholder="e.g., Dandeli, Karnataka" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
+                            <input type="text" id="st-place" required placeholder="e.g., Western Ghats, Karnataka" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-stone-600 mb-1">Camera / EXIF Settings</label>
@@ -3096,11 +3058,11 @@
                     </div>
                     <div>
                         <label class="block text-[11px] font-bold text-stone-600 mb-1">Field Story &amp; Description *</label>
-                        <textarea id="st-desc" rows="3" required placeholder="Share the story behind this frame..." class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs"></textarea>
+                        <textarea id="st-desc" rows="3" required placeholder="Share the story behind this wildlife capture..." class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs"></textarea>
                     </div>
-                    <label class="flex items-center gap-2 text-xs text-stone-700 font-medium">
+                    <label class="flex items-center gap-2 text-xs text-stone-700 font-semibold">
                         <input type="checkbox" id="st-also-gallery" checked class="rounded text-moss-700">
-                        <span>Also display in Photo Gallery</span>
+                        <span>Also add to Photo Gallery automatically</span>
                     </label>
                 `;
             } else if (tab === 'gallery') {
@@ -3121,69 +3083,69 @@
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-stone-600 mb-1">Location *</label>
-                            <input type="text" id="st-place" required placeholder="e.g., Karnataka, India" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
+                            <input type="text" id="st-place" required placeholder="Karnataka, India" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
                         </div>
                     </div>
                     <div>
                         <label class="block text-[11px] font-bold text-stone-600 mb-1">EXIF Settings</label>
-                        <input type="text" id="st-exif" placeholder="e.g., 600mm • f/6.3 • ISO 800" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
+                        <input type="text" id="st-exif" placeholder="e.g., 600mm • f/6.3 • ISO 640" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
                     </div>
                 `;
             } else if (tab === 'workshop') {
                 fields.innerHTML = `
                     <div>
                         <label class="block text-[11px] font-bold text-stone-600 mb-1">Workshop Title *</label>
-                        <input type="text" id="st-title" required placeholder="e.g., Western Ghats Birding Walk" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
+                        <input type="text" id="st-title" required placeholder="e.g., Coastal Birding & Fieldcraft Walk" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-[11px] font-bold text-stone-600 mb-1">Dates &amp; Location *</label>
-                            <input type="text" id="st-dates" required placeholder="e.g., Weekend Batch • Coorg" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
+                            <label class="block text-[11px] font-bold text-stone-600 mb-1">Dates &amp; Venue *</label>
+                            <input type="text" id="st-dates" required placeholder="e.g., Sunday Morning • Murudeshwar" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-stone-600 mb-1">Badge Label</label>
-                            <input type="text" id="st-badge" placeholder="e.g., Open Now" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
+                            <label class="block text-[11px] font-bold text-stone-600 mb-1">Badge</label>
+                            <input type="text" id="st-badge" placeholder="Open for Registration" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
                         </div>
                     </div>
                     <div>
                         <label class="block text-[11px] font-bold text-stone-600 mb-1">Skill Level</label>
-                        <input type="text" id="st-level" placeholder="e.g., Beginners & Enthusiasts" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
+                        <input type="text" id="st-level" placeholder="Beginners & Enthusiasts" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
                     </div>
                     <div>
-                        <label class="block text-[11px] font-bold text-stone-600 mb-1">Workshop Description *</label>
-                        <textarea id="st-desc" rows="3" required placeholder="What participants will learn in the field..." class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs"></textarea>
+                        <label class="block text-[11px] font-bold text-stone-600 mb-1">Workshop Details *</label>
+                        <textarea id="st-desc" rows="3" required placeholder="What participants will learn..." class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs"></textarea>
                     </div>
                 `;
             } else if (tab === 'fieldnote') {
                 fields.innerHTML = `
                     <div>
                         <label class="block text-[11px] font-bold text-stone-600 mb-1">Field Note Title *</label>
-                        <input type="text" id="st-title" required placeholder="e.g., Dawn Mist in Agumbe Rainforest" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
+                        <input type="text" id="st-title" required placeholder="e.g., Dawn Mist on the Forest Trail" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label class="block text-[11px] font-bold text-stone-600 mb-1">Date / Season *</label>
-                            <input type="text" id="st-date" required placeholder="e.g., Monsoon 2026" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
+                            <input type="text" id="st-date" required placeholder="e.g., Winter Field Log" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-stone-600 mb-1">Forest / Location *</label>
-                            <input type="text" id="st-place" required placeholder="e.g., Agumbe, Karnataka" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
+                            <label class="block text-[11px] font-bold text-stone-600 mb-1">Location *</label>
+                            <input type="text" id="st-place" required placeholder="e.g., Western Ghats" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
                         </div>
                     </div>
                     <div>
-                        <label class="block text-[11px] font-bold text-stone-600 mb-1">Field Story &amp; Observations *</label>
-                        <textarea id="st-desc" rows="4" required placeholder="Write your personal experience from the field..." class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs"></textarea>
+                        <label class="block text-[11px] font-bold text-stone-600 mb-1">Field Note Story *</label>
+                        <textarea id="st-desc" rows="4" required placeholder="Write your observations and field reflections..." class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs"></textarea>
                     </div>
                 `;
             } else if (tab === 'conservation') {
                 fields.innerHTML = `
                     <div>
-                        <label class="block text-[11px] font-bold text-stone-600 mb-1">Initiative Tag *</label>
+                        <label class="block text-[11px] font-bold text-stone-600 mb-1">Conservation Focus Tag *</label>
                         <input type="text" id="st-tag" required placeholder="e.g., Habitat Protection" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
                     </div>
                     <div>
-                        <label class="block text-[11px] font-bold text-stone-600 mb-1">Title *</label>
-                        <input type="text" id="st-title" required placeholder="e.g., Protecting Local Wetland Roosts" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
+                        <label class="block text-[11px] font-bold text-stone-600 mb-1">Initiative Title *</label>
+                        <input type="text" id="st-title" required placeholder="e.g., Protecting Local Wetland Birds" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
                     </div>
                     <div>
                         <label class="block text-[11px] font-bold text-stone-600 mb-1">Summary *</label>
@@ -3194,12 +3156,12 @@
                 fields.innerHTML = `
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-[11px] font-bold text-stone-600 mb-1">Year / Date *</label>
+                            <label class="block text-[11px] font-bold text-stone-600 mb-1">Year *</label>
                             <input type="text" id="st-year" required placeholder="e.g., 2026" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-stone-600 mb-1">Category / Badge *</label>
-                            <input type="text" id="st-badge" required placeholder="e.g., Award / Exhibition" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
+                            <label class="block text-[11px] font-bold text-stone-600 mb-1">Badge *</label>
+                            <input type="text" id="st-badge" required placeholder="e.g., Feature / Exhibition" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
                         </div>
                     </div>
                     <div>
@@ -3216,30 +3178,30 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label class="block text-[11px] font-bold text-stone-600 mb-1">Destination *</label>
-                            <input type="text" id="st-title" required placeholder="e.g., Kabini Backwaters" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
+                            <input type="text" id="st-title" required placeholder="e.g., Ranganathittu Bird Sanctuary" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-stone-600 mb-1">Date / Schedule *</label>
-                            <input type="text" id="st-date" required placeholder="e.g., Next Sunday Morning" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
+                            <label class="block text-[11px] font-bold text-stone-600 mb-1">Walk Date *</label>
+                            <input type="text" id="st-date" required placeholder="e.g., Next Sunday, 6:00 AM" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
                         </div>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label class="block text-[11px] font-bold text-stone-600 mb-1">Region *</label>
-                            <input type="text" id="st-region" required placeholder="e.g., Mysuru District, Karnataka" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
+                            <input type="text" id="st-region" required placeholder="Karnataka, India" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-stone-600 mb-1">Target Species</label>
-                            <input type="text" id="st-species" placeholder="e.g., Raptors, Peafowl & Mammals" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
+                            <input type="text" id="st-species" placeholder="e.g., River Terns, Painted Storks" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
                         </div>
                     </div>
                     <div>
                         <label class="block text-[11px] font-bold text-stone-600 mb-1">Travel Route / How Going *</label>
-                        <textarea id="st-how" rows="2" placeholder="e.g., Early morning drive from Bengaluru..." required class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs"></textarea>
+                        <textarea id="st-how" rows="2" required placeholder="e.g., Early morning drive from Bengaluru via Mysuru road" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs"></textarea>
                     </div>
                     <div>
-                        <label class="block text-[11px] font-bold text-stone-600 mb-1">Walk Plan &amp; Notes *</label>
-                        <textarea id="st-desc" rows="2" placeholder="Share trail timing, gear carried, and target species..." required class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs"></textarea>
+                        <label class="block text-[11px] font-bold text-stone-600 mb-1">Walk Plan &amp; Field Notes *</label>
+                        <textarea id="st-desc" rows="2" required placeholder="Timings, trail details, and gear tips..." class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs"></textarea>
                     </div>
                 `;
             } else if (tab === 'gear') {
@@ -3247,16 +3209,16 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label class="block text-[11px] font-bold text-stone-600 mb-1">Gear Category *</label>
-                            <input type="text" id="st-tag" placeholder="e.g., Super-Telephoto Lens" required class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
+                            <input type="text" id="st-tag" required placeholder="e.g., Camera Body / Telephoto Lens" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-stone-600 mb-1">Gear Name *</label>
-                            <input type="text" id="st-title" placeholder="e.g., Canon RF 200-800mm" required class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
+                            <label class="block text-[11px] font-bold text-stone-600 mb-1">Equipment Name *</label>
+                            <input type="text" id="st-title" required placeholder="e.g., 150-600mm Contemporary Lens" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
                         </div>
                     </div>
                     <div>
-                        <label class="block text-[11px] font-bold text-stone-600 mb-1">Field Usage Description *</label>
-                        <textarea id="st-desc" rows="3" placeholder="How you use this gear in the wild..." required class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs"></textarea>
+                        <label class="block text-[11px] font-bold text-stone-600 mb-1">Field Usage &amp; Notes *</label>
+                        <textarea id="st-desc" rows="3" required placeholder="Why you use this gear in the wild..." class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs"></textarea>
                     </div>
                 `;
             } else if (tab === 'hero' || tab === 'about') {
@@ -3264,6 +3226,31 @@
                     <p class="text-xs text-stone-600 leading-relaxed">
                         Select a high-resolution image above or paste an image URL, then click <strong>Publish Now</strong> to update your ${tab === 'hero' ? 'Home Hero background' : 'About Me portrait'}.
                     </p>
+                `;
+            } else if (tab === 'otpconfig') {
+                const cfg = getOtpDeliveryConfig();
+                fields.innerHTML = `
+                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-[11px] text-amber-950 leading-relaxed">
+                        <strong>Automatic Background OTP Delivery:</strong> Connect a free <strong>EmailJS</strong> account (sends OTP straight to <code>mohaninaik8050@gmail.com</code> so it pops up on your phone) or an SMS gateway webhook URL (Fast2SMS / Twilio / Make).
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-stone-600 mb-1">EmailJS Service ID</label>
+                        <input type="text" id="st-ejs-service" value="${escapeHtml(cfg.emailjsServiceId || '')}" placeholder="e.g., service_xxxxxxx" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-bold text-stone-600 mb-1">EmailJS Template ID</label>
+                            <input type="text" id="st-ejs-template" value="${escapeHtml(cfg.emailjsTemplateId || '')}" placeholder="e.g., template_xxxxxxx" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-stone-600 mb-1">EmailJS Public Key</label>
+                            <input type="text" id="st-ejs-key" value="${escapeHtml(cfg.emailjsPublicKey || '')}" placeholder="e.g., user_xxxxxxxxxxxx" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-stone-600 mb-1">Optional SMS Gateway Webhook URL (Fast2SMS / Twilio / Make)</label>
+                        <input type="url" id="st-sms-webhook" value="${escapeHtml(cfg.smsWebhookUrl || '')}" placeholder="https://..." class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
+                    </div>
                 `;
             }
         }
@@ -4004,6 +3991,18 @@
                     closeUploadStudio();
                     navigateTo('about');
                     showToast('About Us portrait updated!');
+                } else if (activeStudioTab === 'otpconfig') {
+                    const updatedCfg = {
+                        emailjsServiceId: (document.getElementById('st-ejs-service')?.value || '').trim(),
+                        emailjsTemplateId: (document.getElementById('st-ejs-template')?.value || '').trim(),
+                        emailjsPublicKey: (document.getElementById('st-ejs-key')?.value || '').trim(),
+                        smsWebhookUrl: (document.getElementById('st-sms-webhook')?.value || '').trim()
+                    };
+                    try {
+                        localStorage.setItem(OTP_DELIVERY_CONFIG_KEY, JSON.stringify(updatedCfg));
+                    } catch (err) {}
+                    closeUploadStudio();
+                    showToast('OTP delivery settings saved!');
                 }
                 });
             }
