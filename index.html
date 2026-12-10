@@ -1605,6 +1605,38 @@
             const emailInput = document.getElementById('owner-email-input');
             const mobileInput = document.getElementById('owner-mobile-input');
             const otpStep = document.getElementById('owner-otp-step');
+            const otpInput = document.getElementById('owner-otp-input');
+
+            if (errEl) errEl.classList.add('hidden');
+            if (emailInput) emailInput.value = '';
+            if (mobileInput) mobileInput.value = '';
+            if (otpStep) otpStep.classList.add('hidden');
+            if (otpInput) otpInput.value = '';
+            document.getElementById('owner-auth-modal').classList.remove('hidden');
+            if (emailInput) emailInput.focus();
+        }
+
+        function closeOwnerAuthModal() {
+            generatedOwnerOtp = '';
+            document.getElementById('owner-auth-modal').classList.add('hidden');
+        }
+
+        function lockOwnerMode() {
+            isOwnerAuthenticated = false;
+            generatedOwnerOtp = '';
+            try {
+                sessionStorage.removeItem(OWNER_AUTH_KEY);
+            } catch (e) {}
+            applyOwnerUIState();
+            closeUploadStudio();
+            showToast('Owner Mode locked. Public visitor view active.');
+        }
+
+        function handleGenerateOwnerOtp() {
+            const emailVal = (document.getElementById('owner-email-input')?.value || '').trim().toLowerCase();
+            const mobileVal = normalizeIndianMobile(document.getElementById('owner-mobile-input')?.value || '');
+            const errEl = document.getElementById('owner-auth-error');
+            const otpStep = document.getElementById('owner-otp-step');
             const otpCodeDisplay = document.getElementById('owner-otp-code-display');
             const waOtpLink = document.getElementById('owner-otp-wa-link');
             const smsOtpLink = document.getElementById('owner-otp-sms-link');
@@ -1646,66 +1678,6 @@
                 otpInput.focus();
             }
             showToast('Verified owner identity! Enter the 6-digit OTP shown or send it to +91 8050378067.');
-        }
-
-        function closeOwnerAuthModal() {
-            generatedOwnerOtp = '';
-            document.getElementById('owner-auth-modal').classList.add('hidden');
-        }
-
-        function lockOwnerMode() {
-            isOwnerAuthenticated = false;
-            generatedOwnerOtp = '';
-            try {
-                sessionStorage.removeItem(OWNER_AUTH_KEY);
-            } catch (e) {}
-            applyOwnerUIState();
-            closeUploadStudio();
-            showToast('Owner Mode locked. Public visitor view active.');
-        }
-
-        function handleGenerateOwnerOtp() {
-            const emailVal = (document.getElementById('owner-email-input')?.value || '').trim().toLowerCase();
-            const mobileVal = normalizeIndianMobile(document.getElementById('owner-mobile-input')?.value || '');
-            const errEl = document.getElementById('owner-auth-error');
-            const otpStep = document.getElementById('owner-otp-step');
-            const waOtpLink = document.getElementById('owner-otp-wa-link');
-            const smsOtpLink = document.getElementById('owner-otp-sms-link');
-            const otpInput = document.getElementById('owner-otp-input');
-
-            if (emailVal !== AUTHORIZED_OWNER_EMAIL || mobileVal !== AUTHORIZED_OWNER_MOBILE) {
-                generatedOwnerOtp = '';
-                if (otpStep) otpStep.classList.add('hidden');
-                if (errEl) {
-                    errEl.textContent = 'Access Denied. Only the registered owner Gmail ID and Mobile Number have permission to generate an OTP.';
-                    errEl.classList.remove('hidden');
-                }
-                return;
-            }
-
-            if (errEl) errEl.classList.add('hidden');
-            const otpArray = new Uint32Array(1);
-            if (window.crypto && window.crypto.getRandomValues) {
-                window.crypto.getRandomValues(otpArray);
-                generatedOwnerOtp = String(100000 + (otpArray[0] % 900000));
-            } else {
-                generatedOwnerOtp = String(Math.floor(100000 + Math.random() * 900000));
-            }
-            ownerOtpExpiry = Date.now() + 5 * 60 * 1000;
-
-            const otpMessageText = `Mohan Irayya Photography Owner Login OTP: ${generatedOwnerOtp} (Valid for 5 minutes). Do not share this code.`;
-            if (waOtpLink) {
-                waOtpLink.href = `https://wa.me/91${AUTHORIZED_OWNER_MOBILE}?text=${encodeURIComponent(otpMessageText)}`;
-            }
-            if (smsOtpLink) {
-                smsOtpLink.href = `sms:+91${AUTHORIZED_OWNER_MOBILE}?body=${encodeURIComponent(otpMessageText)}`;
-            }
-            if (otpStep) otpStep.classList.remove('hidden');
-            if (otpInput) {
-                otpInput.value = '';
-                otpInput.focus();
-            }
-            showToast('OTP generated! Tap WhatsApp OTP or SMS Message to receive it on +91 8050378067.');
         }
 
         // VISITOR SOURCE & REFERRAL TRACKER
