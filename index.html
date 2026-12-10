@@ -108,7 +108,7 @@
     <!-- ========================================================= -->
     <div id="home-hero-backdrop" class="relative w-full min-h-[480px] sm:min-h-[580px] bg-stone-900 flex flex-col justify-between overflow-hidden transition-all duration-300">
         <!-- Hero Wildlife Background Image -->
-        <img id="home-hero-bg-img" src="IMG_5375.JPG.jpg" data-fallback="IMG_5375.JPG" data-secondary-fallback="https://images.unsplash.com/photo-1536514498073-50e69d39c6cf?auto=format&fit=crop&w=1800&q=85" alt="Mohan Irayya Wildlife Photography Hero" class="absolute inset-0 w-full h-full object-cover object-center">
+        <img id="home-hero-bg-img" src="https://images.unsplash.com/photo-1536514498073-50e69d39c6cf?auto=format&fit=crop&w=1800&q=85" data-fallback="https://images.unsplash.com/photo-1536514498073-50e69d39c6cf?auto=format&fit=crop&w=1800&q=85" data-secondary-fallback="" alt="Mohan Irayya Wildlife Photography Hero" class="absolute inset-0 w-full h-full object-cover object-center">
         <div id="home-hero-overlay-top" class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/35 to-transparent pointer-events-none"></div>
         <div id="home-hero-overlay-bottom" class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"></div>
 
@@ -199,7 +199,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                 <div class="lg:col-span-5 relative">
                     <div class="aspect-[4/5] rounded-3xl overflow-hidden shadow-xl border-4 border-stone-100 bg-stone-900 relative">
-                        <img id="home-about-portrait-img" src="IMG_7360_2.PNG" data-fallback="IMG_7360_2.png" data-secondary-fallback="https://placehold.co/800x1000/1f1a18/f0b338?text=Mohan+Irayya" alt="Mohan Irayya Wildlife Photographer" class="w-full h-full object-cover">
+                        <img id="home-about-portrait-img" src="assets/image-unavailable.svg" data-fallback="assets/image-unavailable.svg" data-secondary-fallback="https://placehold.co/800x1000/1f1a18/f0b338?text=Mohan+Irayya" alt="Mohan Irayya Wildlife Photographer" class="w-full h-full object-cover">
                         <button type="button" class="owner-only-control quick-about-upload-btn hidden absolute bottom-3 right-3 bg-amberwarm-500 hover:bg-amberwarm-400 text-espresso-950 font-bold text-[11px] px-3 py-1.5 rounded-full shadow-lg">
                             <i class="fa-solid fa-camera mr-1"></i>Change Photo
                         </button>
@@ -500,7 +500,7 @@
                 <!-- Portrait Column -->
                 <div class="lg:col-span-5 lg:sticky lg:top-8 space-y-5">
                     <div class="aspect-[4/5] rounded-3xl overflow-hidden shadow-xl border-4 border-stone-100 bg-stone-900 relative">
-                        <img id="about-portrait-img" src="IMG_7360_2.PNG" data-fallback="IMG_7360_2.png" data-secondary-fallback="https://placehold.co/800x1000/1f1a18/f0b338?text=Mohan+Irayya" alt="Mohan Irayya" class="w-full h-full object-cover">
+                        <img id="about-portrait-img" src="assets/image-unavailable.svg" data-fallback="assets/image-unavailable.svg" data-secondary-fallback="https://placehold.co/800x1000/1f1a18/f0b338?text=Mohan+Irayya" alt="Mohan Irayya" class="w-full h-full object-cover">
                         <button type="button" class="owner-only-control quick-about-upload-btn hidden absolute bottom-3 right-3 bg-amberwarm-500 text-espresso-950 font-bold text-[11px] px-3 py-1.5 rounded-full shadow-lg">
                             <i class="fa-solid fa-camera mr-1"></i>Change Photo
                         </button>
@@ -947,6 +947,7 @@
     <!-- JAVASCRIPT APPLICATION LOGIC                              -->
     <!-- ========================================================= -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Supabase config validates its URL and safely disables the client until real credentials are added. -->
     <script src="js/supabase-config.js"></script>
     <script>
         const CONTENT_STORAGE_KEY = 'mohan_irayya_portfolio_data_v2';
@@ -970,8 +971,8 @@
                 date: "Details coming soon",
                 place: "Karnataka, India",
                 exif: "EXIF details coming soon",
-                img: "IMG_6407.JPG.jpg",
-                fallback: "IMG_6407.JPG",
+                img: "assets/image-unavailable.svg",
+                fallback: "assets/image-unavailable.svg",
                 description: "Title, location, and field story details will be added soon by Mohan Irayya.",
                 likes: 1,
                 liked: false,
@@ -984,8 +985,8 @@
                 date: "Details coming soon",
                 place: "Karnataka, India",
                 exif: "EXIF details coming soon",
-                img: "IMG_5372.JPG.jpg",
-                fallback: "IMG_5372.JPG",
+                img: "assets/image-unavailable.svg",
+                fallback: "assets/image-unavailable.svg",
                 description: "Title, location, and field story details will be added soon by Mohan Irayya.",
                 likes: 1,
                 liked: false,
@@ -998,8 +999,8 @@
                 date: "Details coming soon",
                 place: "Karnataka, India",
                 exif: "EXIF details coming soon",
-                img: "IMG_5374.JPG.jpg",
-                fallback: "IMG_5374.JPG",
+                img: "assets/image-unavailable.svg",
+                fallback: "assets/image-unavailable.svg",
                 description: "Title, location, and field story details will be added soon by Mohan Irayya.",
                 likes: 1,
                 liked: false,
@@ -1012,8 +1013,8 @@
                 date: "Details coming soon",
                 place: "Karnataka, India",
                 exif: "EXIF details coming soon",
-                img: "IMG_5375.JPG_2.jpg",
-                fallback: "IMG_5375.JPG",
+                img: "assets/image-unavailable.svg",
+                fallback: "assets/image-unavailable.svg",
                 description: "Title, location, and field story details will be added soon by Mohan Irayya.",
                 likes: 1,
                 liked: false,
@@ -1026,8 +1027,8 @@
                 date: "Details coming soon",
                 place: "Karnataka, India",
                 exif: "EXIF details coming soon",
-                img: "IMG_5376.JPG.jpg",
-                fallback: "IMG_5376.JPG",
+                img: "assets/image-unavailable.svg",
+                fallback: "assets/image-unavailable.svg",
                 description: "Title, location, and field story details will be added soon by Mohan Irayya.",
                 likes: 1,
                 liked: false,
@@ -1040,8 +1041,8 @@
                 date: "Details coming soon",
                 place: "Karnataka, India",
                 exif: "EXIF details coming soon",
-                img: "IMG_5473.JPG.jpg",
-                fallback: "IMG_5473.JPG",
+                img: "assets/image-unavailable.svg",
+                fallback: "assets/image-unavailable.svg",
                 description: "Title, location, and field story details will be added soon by Mohan Irayya.",
                 likes: 1,
                 liked: false,
@@ -1054,8 +1055,8 @@
                 date: "Details coming soon",
                 place: "Karnataka, India",
                 exif: "EXIF details coming soon",
-                img: "IMG_5682.JPG.jpg",
-                fallback: "IMG_5682.JPG",
+                img: "assets/image-unavailable.svg",
+                fallback: "assets/image-unavailable.svg",
                 description: "Title, location, and field story details will be added soon by Mohan Irayya.",
                 likes: 1,
                 liked: false,
@@ -1068,8 +1069,8 @@
                 date: "Details coming soon",
                 place: "Karnataka, India",
                 exif: "EXIF details coming soon",
-                img: "IMG_5824.JPG.jpg",
-                fallback: "IMG_5824.JPG",
+                img: "assets/image-unavailable.svg",
+                fallback: "assets/image-unavailable.svg",
                 description: "Title, location, and field story details will be added soon by Mohan Irayya.",
                 likes: 1,
                 liked: false,
@@ -1082,8 +1083,8 @@
                 date: "Details coming soon",
                 place: "Karnataka, India",
                 exif: "EXIF details coming soon",
-                img: "IMG_6338.JPG.jpg",
-                fallback: "IMG_6338.JPG",
+                img: "assets/image-unavailable.svg",
+                fallback: "assets/image-unavailable.svg",
                 description: "Title, location, and field story details will be added soon by Mohan Irayya.",
                 likes: 1,
                 liked: false,
@@ -1093,15 +1094,15 @@
 
         // 2. GALLERY DATA STORE (Synced with Mohan's 9 Uploaded Photographs)
         const galleryItems = [
-            { title: "Indian Roller Taking Flight", category: "Birds", place: "Karnataka, India", exif: "Details coming soon", workId: 101, likes: 1, liked: false, comments: [], img: "IMG_6407.JPG.jpg", fallback: "IMG_6407.JPG" },
-            { title: "Red-vented Bulbul Calling", category: "Birds", place: "Karnataka, India", exif: "Details coming soon", workId: 102, likes: 1, liked: false, comments: [], img: "IMG_5372.JPG.jpg", fallback: "IMG_5372.JPG" },
-            { title: "Indian Peafowl Trio in Scrubland", category: "Birds", place: "Karnataka, India", exif: "Details coming soon", workId: 103, likes: 1, liked: false, comments: [], img: "IMG_5374.JPG.jpg", fallback: "IMG_5374.JPG" },
-            { title: "Indian Peafowl in Sunlit Canopy", category: "Birds", place: "Karnataka, India", exif: "Details coming soon", workId: 104, likes: 1, liked: false, comments: [], img: "IMG_5375.JPG_2.jpg", fallback: "IMG_5375.JPG" },
-            { title: "Bee-eater Silhouette Mid-Catch", category: "Birds", place: "Karnataka, India", exif: "Details coming soon", workId: 105, likes: 1, liked: false, comments: [], img: "IMG_5376.JPG.jpg", fallback: "IMG_5376.JPG" },
-            { title: "Green Vine Snake Portrait", category: "Reptiles", place: "Karnataka, India", exif: "Details coming soon", workId: 106, likes: 1, liked: false, comments: [], img: "IMG_5473.JPG.jpg", fallback: "IMG_5473.JPG" },
-            { title: "Striped Spiny Caterpillars", category: "Macro", place: "Karnataka, India", exif: "Details coming soon", workId: 107, likes: 1, liked: false, comments: [], img: "IMG_5682.JPG.jpg", fallback: "IMG_5682.JPG" },
-            { title: "Forest Calotes Shedding Skin", category: "Reptiles", place: "Karnataka, India", exif: "Details coming soon", workId: 108, likes: 1, liked: false, comments: [], img: "IMG_5824.JPG.jpg", fallback: "IMG_5824.JPG" },
-            { title: "Wolf Snake Flicking Tongue", category: "Reptiles", place: "Karnataka, India", exif: "Details coming soon", workId: 109, likes: 1, liked: false, comments: [], img: "IMG_6338.JPG.jpg", fallback: "IMG_6338.JPG" }
+            { title: "Indian Roller Taking Flight", category: "Birds", place: "Karnataka, India", exif: "Details coming soon", workId: 101, likes: 1, liked: false, comments: [], img: "assets/image-unavailable.svg", fallback: "assets/image-unavailable.svg" },
+            { title: "Red-vented Bulbul Calling", category: "Birds", place: "Karnataka, India", exif: "Details coming soon", workId: 102, likes: 1, liked: false, comments: [], img: "assets/image-unavailable.svg", fallback: "assets/image-unavailable.svg" },
+            { title: "Indian Peafowl Trio in Scrubland", category: "Birds", place: "Karnataka, India", exif: "Details coming soon", workId: 103, likes: 1, liked: false, comments: [], img: "assets/image-unavailable.svg", fallback: "assets/image-unavailable.svg" },
+            { title: "Indian Peafowl in Sunlit Canopy", category: "Birds", place: "Karnataka, India", exif: "Details coming soon", workId: 104, likes: 1, liked: false, comments: [], img: "assets/image-unavailable.svg", fallback: "assets/image-unavailable.svg" },
+            { title: "Bee-eater Silhouette Mid-Catch", category: "Birds", place: "Karnataka, India", exif: "Details coming soon", workId: 105, likes: 1, liked: false, comments: [], img: "assets/image-unavailable.svg", fallback: "assets/image-unavailable.svg" },
+            { title: "Green Vine Snake Portrait", category: "Reptiles", place: "Karnataka, India", exif: "Details coming soon", workId: 106, likes: 1, liked: false, comments: [], img: "assets/image-unavailable.svg", fallback: "assets/image-unavailable.svg" },
+            { title: "Striped Spiny Caterpillars", category: "Macro", place: "Karnataka, India", exif: "Details coming soon", workId: 107, likes: 1, liked: false, comments: [], img: "assets/image-unavailable.svg", fallback: "assets/image-unavailable.svg" },
+            { title: "Forest Calotes Shedding Skin", category: "Reptiles", place: "Karnataka, India", exif: "Details coming soon", workId: 108, likes: 1, liked: false, comments: [], img: "assets/image-unavailable.svg", fallback: "assets/image-unavailable.svg" },
+            { title: "Wolf Snake Flicking Tongue", category: "Reptiles", place: "Karnataka, India", exif: "Details coming soon", workId: 109, likes: 1, liked: false, comments: [], img: "assets/image-unavailable.svg", fallback: "assets/image-unavailable.svg" }
         ];
 
         // 3. WORKSHOPS DATA STORE (Sample Reference Entries — Editable via Owner Mode)
@@ -1113,7 +1114,7 @@
                 dates: "Weekend Batch • Karnataka Forest Edge",
                 description: "Learn how to track forest bird calls, read natural morning light, master shutter speed for perched and in-flight birds, and approach wildlife without disturbance.",
                 level: "Beginners & Enthusiasts",
-                img: "IMG_5375.JPG.jpg",
+                img: "assets/image-unavailable.svg",
                 fallback: "https://images.unsplash.com/photo-1536514498073-50e69d39c6cf?auto=format&fit=crop&w=1200&q=85"
             },
             {
@@ -1548,7 +1549,7 @@
             grid.innerHTML = wildlifeWorks.slice(0, 3).map((item, idx) => `
                 <article data-work-open="${idx}" class="home-work-open-trigger bg-white rounded-xl overflow-hidden shadow-md border border-stone-200/70 cursor-pointer group hover:-translate-y-1 transition-all duration-300">
                     <div class="aspect-[4/3] bg-stone-900 overflow-hidden">
-                        <img src="${item.img}" data-fallback="${item.fallback}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <img loading="lazy" decoding="async" src="${item.img}" data-fallback="${item.fallback}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     </div>
                     <div class="p-4 space-y-1">
                         <span class="text-[10px] font-bold uppercase tracking-wider text-[#2f5d46]">${escapeHtml(item.category)} &bull; ${escapeHtml(item.place)}</span>
@@ -1669,7 +1670,7 @@
                 return `
                 <article data-work-idx="${actualIndex}" class="work-card-trigger bg-white rounded-2xl overflow-hidden shadow-lg cursor-pointer group transition-all duration-300 hover:-translate-y-1 ${actualIndex === currentWorkIndex ? 'ring-4 ring-amberwarm-500' : ''}">
                     <div class="aspect-[4/3] bg-espresso-950 relative overflow-hidden">
-                        <img src="${item.img}" data-fallback="${item.fallback}" alt="${escapeHtml(item.title)}" class="work-grid-img w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <img loading="lazy" decoding="async" src="${item.img}" data-fallback="${item.fallback}" alt="${escapeHtml(item.title)}" class="work-grid-img w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                         <span class="absolute top-2.5 left-2.5 bg-black/70 text-white text-[10px] font-bold uppercase px-2 py-0.5 rounded">
                             ${escapeHtml(item.category)}
                         </span>
@@ -2210,7 +2211,7 @@
                     <article data-gal-idx="${actualIdx}" class="gal-card-trigger bg-white rounded-2xl overflow-hidden shadow-md border border-stone-200/80 cursor-pointer group flex flex-col justify-between hover:-translate-y-1 transition-all duration-300">
                         <div>
                             <div class="aspect-[4/3] bg-espresso-950 relative overflow-hidden">
-                                <img src="${item.img}" data-fallback="${item.fallback}" alt="${escapeHtml(item.title)}" class="gal-grid-img w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <img loading="lazy" decoding="async" src="${item.img}" data-fallback="${item.fallback}" alt="${escapeHtml(item.title)}" class="gal-grid-img w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                 <span class="absolute top-3 left-3 bg-black/75 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded">${escapeHtml(item.category)}</span>
                                 <div class="owner-only-control ${isOwnerAuthenticated ? '' : 'hidden'} absolute bottom-2.5 right-2.5 flex items-center gap-1.5">
                                     <button type="button" data-gal-edit="${actualIdx}" class="gal-edit-trigger bg-amberwarm-500 hover:bg-amberwarm-400 text-espresso-950 text-[10px] font-bold px-2 py-1 rounded-md shadow">Edit</button>
