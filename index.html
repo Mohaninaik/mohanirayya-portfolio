@@ -951,7 +951,7 @@
     </footer>
 
     <!-- ========================================================= -->
-    <!-- OWNER AUTHENTICATION MODAL (MOHAN IRAYYA ONLY)            -->
+    <!-- OWNER AUTHENTICATION MODAL (GMAIL + MOBILE + OTP ONLY)    -->
     <!-- ========================================================= -->
     <div id="owner-auth-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white text-espresso-950 rounded-2xl max-w-sm w-full overflow-hidden shadow-2xl">
@@ -966,190 +966,70 @@
             </div>
             <form id="owner-auth-form" class="p-6 space-y-4">
                 <p class="text-xs text-stone-600 leading-relaxed">
-                    Upload &amp; content management is restricted strictly to the website owner (<strong>Mohan Irayya Naik</strong>). Enter your Owner PIN to unlock upload controls.
+                    Authorized owner access only. Verify your registered Gmail ID and mobile number to generate a one-time login OTP.
                 </p>
+
                 <div>
-                    <label class="block text-[11px] font-bold text-espresso-950 mb-1">Owner PIN *</label>
-                    <input type="password" id="owner-pin-input" placeholder="Enter PIN (Default: 8067)" required class="w-full border border-stone-300 rounded-lg px-3.5 py-2 text-sm tracking-widest focus:outline-none focus:border-moss-700">
-                    <p class="text-[10px] text-stone-400 mt-1">Default PIN is <strong>8067</strong> unless changed in Owner Studio &rarr; Change PIN.</p>
+                    <label class="block text-[11px] font-bold text-espresso-950 mb-1">Owner Gmail ID *</label>
+                    <input type="email" id="owner-email-input" placeholder="Enter your Gmail ID" required autocomplete="off" class="w-full border border-stone-300 rounded-lg px-3.5 py-2 text-xs focus:outline-none focus:border-moss-700">
                 </div>
-                <div id="owner-pin-error" class="hidden text-xs font-bold text-rose-600">
-                    Incorrect PIN. Only the owner can unlock upload tools.
-                </div>
-                <div class="flex items-center justify-between gap-2 pt-2">
-                    <button type="button" id="reset-owner-pin-btn" class="text-[11px] font-semibold text-stone-500 hover:text-espresso-950 underline">Reset to 8067</button>
+
+                <div>
+                    <label class="block text-[11px] font-bold text-espresso-950 mb-1">Registered Mobile Number *</label>
                     <div class="flex gap-2">
-                        <button type="button" id="cancel-owner-auth-btn" class="px-4 py-2 rounded-lg bg-stone-100 hover:bg-stone-200 text-espresso-950 font-bold text-xs">Cancel</button>
-                        <button type="submit" class="px-5 py-2 rounded-lg bg-amberwarm-500 hover:bg-amberwarm-400 text-espresso-950 font-bold text-xs">Unlock Owner Mode</button>
-                    </div>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ========================================================= -->
-    <!-- CREATOR UPLOAD STUDIO MODAL (OWNER ONLY)                  -->
-    <!-- ========================================================= -->
-    <div id="upload-studio-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white text-espresso-950 rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
-            <div class="px-6 py-4 bg-espresso-950 text-white flex items-center justify-between">
-                <div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-amberwarm-400">Owner Content Studio</span>
-                    <h3 class="font-serif text-lg font-bold">Upload New Field Work &amp; Updates</h3>
-                </div>
-                <button type="button" id="close-studio-btn" aria-label="Close Upload Studio" class="w-8 h-8 rounded-full bg-white/10 hover:bg-amberwarm-500 hover:text-espresso-950 flex items-center justify-center text-xs transition-colors">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <!-- Studio Section Tabs -->
-            <div class="px-6 pt-3 pb-2 bg-stone-100 border-b border-stone-200 flex flex-wrap gap-1.5 text-xs font-bold">
-                <button type="button" id="tab-studio-work" data-studio-tab="work" class="studio-tab-btn bg-moss-700 text-white px-3 py-1.5 rounded-lg">Our Work</button>
-                <button type="button" id="tab-studio-gallery" data-studio-tab="gallery" class="studio-tab-btn text-espresso-900 hover:bg-stone-200 px-3 py-1.5 rounded-lg">Gallery</button>
-                <button type="button" id="tab-studio-workshop" data-studio-tab="workshop" class="studio-tab-btn text-espresso-900 hover:bg-stone-200 px-3 py-1.5 rounded-lg">Workshop</button>
-                <button type="button" id="tab-studio-fieldnote" data-studio-tab="fieldnote" class="studio-tab-btn text-espresso-900 hover:bg-stone-200 px-3 py-1.5 rounded-lg">Field Note</button>
-                <button type="button" id="tab-studio-conservation" data-studio-tab="conservation" class="studio-tab-btn text-espresso-900 hover:bg-stone-200 px-3 py-1.5 rounded-lg">Conservation</button>
-                <button type="button" id="tab-studio-achievement" data-studio-tab="achievement" class="studio-tab-btn text-espresso-900 hover:bg-stone-200 px-3 py-1.5 rounded-lg">Achievement</button>
-                <button type="button" id="tab-studio-nextwalk" data-studio-tab="nextwalk" class="studio-tab-btn text-espresso-900 hover:bg-stone-200 px-3 py-1.5 rounded-lg">Next Walk</button>
-                <button type="button" id="tab-studio-gear" data-studio-tab="gear" class="studio-tab-btn text-espresso-900 hover:bg-stone-200 px-3 py-1.5 rounded-lg">Gear</button>
-                <button type="button" id="tab-studio-hero" data-studio-tab="hero" class="studio-tab-btn text-espresso-900 hover:bg-stone-200 px-3 py-1.5 rounded-lg">Home Hero</button>
-                <button type="button" id="tab-studio-about" data-studio-tab="about" class="studio-tab-btn text-espresso-900 hover:bg-stone-200 px-3 py-1.5 rounded-lg">About Photo</button>
-                <button type="button" id="tab-studio-security" data-studio-tab="security" class="studio-tab-btn text-espresso-900 hover:bg-stone-200 px-3 py-1.5 rounded-lg"><i class="fa-solid fa-key mr-1"></i>Change PIN</button>
-            </div>
-
-            <form id="upload-studio-form" class="p-6 space-y-4 overflow-y-auto">
-                <!-- Photo Upload / URL -->
-                <div id="studio-photo-box" class="bg-stone-50 border border-dashed border-stone-300 rounded-2xl p-4 space-y-3">
-                        <label class="text-xs font-bold text-espresso-950">Select Photo From Device</label>
-                        <input type="file" id="studio-file-input" accept="image/*" class="text-xs text-stone-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amberwarm-500 file:text-espresso-950 hover:file:bg-amberwarm-400">
-                    </div>
-                    <input type="url" id="studio-image-url" placeholder="Or paste direct image URL (optional)..." class="w-full bg-white border border-stone-300 rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:border-moss-700">
-                    <div id="studio-preview-wrapper" class="hidden pt-1">
-                        <img id="studio-preview-img" src="" alt="Upload Preview" class="max-h-40 rounded-xl object-cover border border-stone-200">
+                        <input type="tel" id="owner-mobile-input" placeholder="Enter mobile number" required autocomplete="off" class="w-full border border-stone-300 rounded-lg px-3.5 py-2 text-xs focus:outline-none focus:border-moss-700">
+                        <button type="button" id="generate-owner-otp-btn" class="bg-[#2f5d46] hover:bg-[#244937] text-white font-bold text-[11px] px-3.5 py-2 rounded-lg flex-shrink-0 transition-colors">
+                            Generate OTP
+                        </button>
                     </div>
                 </div>
 
-                <!-- Dynamic Fields per Section -->
-                <div id="studio-dynamic-fields" class="space-y-3"></div>
-
-                <div class="pt-3 border-t border-stone-200 flex justify-end gap-2">
-                    <button type="button" id="cancel-studio-btn" class="px-4 py-2 rounded-lg bg-stone-100 hover:bg-stone-200 text-espresso-950 font-bold text-xs">Cancel</button>
-                    <button type="submit" class="px-5 py-2 rounded-lg bg-amberwarm-500 hover:bg-amberwarm-400 text-espresso-950 font-bold text-xs">Publish Now</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ========================================================= -->
-    <!-- VISITOR INSIGHTS MODAL (OWNER ONLY)                       -->
-    <!-- ========================================================= -->
-    <div id="visitor-insights-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white text-espresso-950 rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
-            <div class="px-6 py-4 bg-espresso-950 text-white flex items-center justify-between">
-                <div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-amberwarm-400">Analytics &amp; Referral Sources</span>
-                    <h3 class="font-serif text-lg font-bold">Visitor Insights (<span id="nav-visitor-badge">0</span> Visits)</h3>
-                </div>
-                <button type="button" id="close-insights-btn" aria-label="Close Insights" class="w-8 h-8 rounded-full bg-white/10 hover:bg-amberwarm-500 hover:text-espresso-950 flex items-center justify-center text-xs">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <div class="p-6 space-y-4 overflow-y-auto">
-                <div class="bg-amberwarm-500/15 border border-amberwarm-500/40 rounded-xl p-3 flex items-center justify-between text-xs">
-                    <span id="current-visit-source" class="font-bold text-espresso-950">Arrived via Direct Visit</span>
-                    <span id="current-visit-meta" class="text-stone-600">Web Browser</span>
-                </div>
-                <div class="grid grid-cols-5 gap-2 text-center text-xs">
-                    <div class="bg-stone-50 p-2.5 rounded-xl border border-stone-200"><div id="count-instagram" class="font-bold text-base text-pink-600">0</div><div class="text-[10px] text-stone-500">Instagram</div></div>
-                    <div class="bg-stone-50 p-2.5 rounded-xl border border-stone-200"><div id="count-facebook" class="font-bold text-base text-blue-600">0</div><div class="text-[10px] text-stone-500">Facebook</div></div>
-                    <div class="bg-stone-50 p-2.5 rounded-xl border border-stone-200"><div id="count-google" class="font-bold text-base text-amber-600">0</div><div class="text-[10px] text-stone-500">Google</div></div>
-                    <div class="bg-stone-50 p-2.5 rounded-xl border border-stone-200"><div id="count-whatsapp" class="font-bold text-base text-emerald-600">0</div><div class="text-[10px] text-stone-500">WhatsApp</div></div>
-                    <div class="bg-stone-50 p-2.5 rounded-xl border border-stone-200"><div id="count-direct" class="font-bold text-base text-espresso-950">0</div><div class="text-[10px] text-stone-500">Direct</div></div>
-                </div>
-                <div class="flex flex-wrap gap-1.5">
-                    <button type="button" data-copy-utm="instagram" class="copy-utm-btn bg-stone-100 hover:bg-stone-200 text-espresso-950 text-[11px] font-bold px-3 py-1.5 rounded-lg">Copy Insta Bio Link</button>
-                    <button type="button" data-copy-utm="whatsapp" class="copy-utm-btn bg-stone-100 hover:bg-stone-200 text-espresso-950 text-[11px] font-bold px-3 py-1.5 rounded-lg">Copy WhatsApp Link</button>
-                    <button type="button" id="simulate-insta-btn" class="bg-pink-50 hover:bg-pink-100 text-pink-700 text-[11px] font-bold px-3 py-1.5 rounded-lg">Test Insta Log</button>
-                    <button type="button" id="clear-visits-btn" class="bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold px-3 py-1.5 rounded-lg">Clear Log</button>
-                </div>
-                <div id="visitor-log-list" class="space-y-2 max-h-44 overflow-y-auto"></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ========================================================= -->
-    <!-- GALLERY LIGHTBOX MODAL (WITH LIKE, COMMENT & SHARE)       -->
-    <!-- ========================================================= -->
-    <div id="gallery-lightbox" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white text-espresso-950 rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl border border-white/10 relative grid grid-cols-1 lg:grid-cols-12 max-h-[92vh]">
-            <button type="button" id="close-lightbox-btn" aria-label="Close Lightbox" class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-black/70 hover:bg-amberwarm-500 hover:text-espresso-950 text-white flex items-center justify-center transition-colors">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-            <!-- Left Image Preview -->
-            <div class="lg:col-span-7 bg-black flex items-center justify-center min-h-[260px] max-h-[75vh]">
-                <img id="lb-img" src="" data-fallback="https://placehold.co/1200x800/1f1a18/f0b338?text=Mohan+Irayya+Photography" alt="Preview" class="max-h-[75vh] w-full object-contain">
-            </div>
-
-            <!-- Right Details, Like, Share & Comments -->
-            <div class="lg:col-span-5 p-5 sm:p-6 flex flex-col justify-between space-y-4 overflow-y-auto max-h-[85vh]">
-                <div class="space-y-3">
+                <!-- OTP Entry Step (Appears after Authorized Gmail + Mobile Verified) -->
+                <div id="owner-otp-step" class="hidden space-y-3 pt-2 border-t border-stone-200">
+                    <div id="owner-otp-dispatch-banner" class="bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg p-3 text-[11px] leading-relaxed space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold flex items-center gap-1.5">
+                                <i class="fa-solid fa-shield-check text-emerald-600"></i>
+                                <span>Verified Owner OTP</span>
+                            </span>
+                            <span id="owner-otp-code-display" class="font-mono text-sm font-extrabold tracking-widest bg-white border border-emerald-300 text-espresso-950 px-2.5 py-0.5 rounded shadow-sm">------</span>
+                        </div>
+                        <p class="text-[11px] text-emerald-800">
+                            Static GitHub websites cannot send paid carrier SMS automatically without a gateway—use your verified OTP above or send it to your phone (`+91 8050378067`):
+                        </p>
+                        <div class="grid grid-cols-2 gap-2 pt-0.5">
+                            <a id="owner-otp-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] py-2 px-2.5 rounded-lg flex items-center justify-center gap-1.5 transition-colors shadow-sm">
+                                <i class="fa-brands fa-whatsapp text-sm"></i>
+                                <span>WhatsApp OTP</span>
+                            </a>
+                            <a id="owner-otp-sms-link" href="#" class="bg-espresso-950 hover:bg-espresso-800 text-white font-bold text-[11px] py-2 px-2.5 rounded-lg flex items-center justify-center gap-1.5 transition-colors shadow-sm">
+                                <i class="fa-solid fa-comment-sms text-sm text-amberwarm-400"></i>
+                                <span>SMS Message</span>
+                            </a>
+                        </div>
+                    </div>
                     <div>
-                        <span id="lb-cat" class="inline-block bg-amberwarm-500 text-espresso-950 text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded">Birds</span>
-                        <h3 id="lb-title" class="font-serif text-espresso-950 text-xl font-bold mt-1.5">Title</h3>
-                        <p id="lb-meta" class="text-stone-500 text-xs mt-0.5">Location &amp; EXIF</p>
-                    </div>
-
-                    <!-- Like, Share & Full Story Bar -->
-                    <div class="pt-2 border-t border-stone-200 flex flex-wrap items-center gap-2">
-                        <button type="button" id="lb-like-btn" class="flex items-center gap-1.5 border border-stone-300 hover:border-rose-500 text-espresso-950 font-bold text-xs px-3.5 py-2 rounded-lg transition-colors">
-                            <i id="lb-like-icon" class="fa-regular fa-heart text-rose-500 text-sm"></i>
-                            <span>Like (<span id="lb-like-count">0</span>)</span>
-                        </button>
-                        <button type="button" id="lb-share-btn" class="flex items-center gap-1.5 bg-stone-100 hover:bg-amberwarm-500 text-espresso-950 font-bold text-xs px-3.5 py-2 rounded-lg transition-colors">
-                            <i class="fa-solid fa-share-nodes"></i>
-                            <span>Share</span>
-                        </button>
-                        <button type="button" id="lb-story-btn" class="bg-moss-700 hover:bg-moss-800 text-white font-bold text-xs px-3.5 py-2 rounded-lg transition-colors">
-                            Full Story &rarr;
-                        </button>
-                        <button type="button" id="lb-edit-btn" class="owner-only-control hidden flex items-center gap-1.5 bg-amberwarm-500 hover:bg-amberwarm-400 text-espresso-950 font-bold text-xs px-3.5 py-2 rounded-lg transition-colors">
-                            <i class="fa-solid fa-pen-to-square"></i>
-                            <span>Edit</span>
-                        </button>
-                        <button type="button" id="lb-delete-btn" class="owner-only-control hidden flex items-center gap-1.5 bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 font-bold text-xs px-3.5 py-2 rounded-lg transition-colors">
-                            <i class="fa-solid fa-trash-can"></i>
-                            <span>Delete</span>
-                        </button>
-                    </div>
-
-                    <!-- Gallery Photo Comments -->
-                    <div class="pt-3 border-t border-stone-200 space-y-2.5">
-                        <h4 class="font-serif text-sm font-bold text-espresso-950">
-                            Comments (<span id="lb-comment-count">0</span>)
-                        </h4>
-
-                        <form id="lb-comment-form" class="space-y-2 bg-stone-50 p-3 rounded-xl border border-stone-200">
-                            <input type="text" id="lb-comment-author" placeholder="Your Name" required class="w-full bg-white border border-stone-300 rounded-md px-3 py-1.5 text-xs focus:outline-none focus:border-moss-700">
-                            <div class="flex gap-2">
-                                <input type="text" id="lb-comment-text" placeholder="Write a comment..." required class="w-full bg-white border border-stone-300 rounded-md px-3 py-1.5 text-xs focus:outline-none focus:border-moss-700">
-                                <button type="submit" class="bg-moss-700 hover:bg-moss-800 text-white font-bold text-xs px-3.5 py-1.5 rounded-md flex-shrink-0">
-                                    Post
-                                </button>
-                            </div>
-                        </form>
-
-                        <div id="lb-comments-list" class="space-y-2 max-h-44 overflow-y-auto pr-1"></div>
+                        <label class="block text-[11px] font-bold text-espresso-950 mb-1">Enter 6-Digit OTP *</label>
+                        <input type="text" id="owner-otp-input" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="one-time-code" class="w-full border border-stone-300 rounded-lg px-3.5 py-2 text-sm font-bold tracking-[0.35em] text-center focus:outline-none focus:border-moss-700">
                     </div>
                 </div>
-            </div>
+
+                <div id="owner-auth-error" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-lg p-2.5">
+                    Access Denied. Unauthorized Gmail ID or Mobile Number.
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" id="cancel-owner-auth-btn" class="px-4 py-2 rounded-lg bg-stone-100 hover:bg-stone-200 text-espresso-950 font-bold text-xs">Cancel</button>
+                    <button type="submit" id="verify-owner-otp-btn" class="px-5 py-2 rounded-lg bg-amberwarm-500 hover:bg-amberwarm-400 text-espresso-950 font-bold text-xs">Verify &amp; Login</button>
+                </div>
+            </form>
         </div>
     </div>
 
     <!-- ========================================================= -->
-    <!-- OWNER DELETE IMAGE CONFIRMATION MODAL                     -->
+    <!-- DELETE CONFIRMATION MODAL (OWNER ONLY - ALL SECTIONS)     -->
     <!-- ========================================================= -->
-    <div id="delete-confirm-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="delete-confirm-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white text-espresso-950 rounded-2xl max-w-sm w-full overflow-hidden shadow-2xl border border-stone-200">
             <div class="px-5 py-4 bg-rose-700 text-white flex items-center justify-between">
                 <div class="flex items-center gap-2">
@@ -1161,12 +1041,12 @@
                 </button>
             </div>
             <div class="p-5 space-y-4">
-                <p class="text-xs text-stone-600 leading-relaxed">
-                    Are you sure you want to remove <strong id="delete-target-title" class="text-espresso-950">this item</strong>?
+                <p class="text-xs text-stone-700 leading-relaxed">
+                    Are you sure you want to permanently delete <strong id="delete-target-title" class="text-espresso-950">this item</strong>? This action cannot be undone.
                 </p>
-                <label id="delete-sync-wrapper" class="flex items-center gap-2 text-xs text-stone-700 font-medium bg-stone-50 p-2.5 rounded-xl border border-stone-200">
+                <label id="delete-sync-wrapper" class="flex items-center gap-2 text-xs text-stone-600 bg-stone-50 p-2.5 rounded-lg border border-stone-200">
                     <input type="checkbox" id="delete-sync-both" checked class="rounded text-rose-600">
-                    <span>Also remove matching copy from Our Work &amp; Gallery</span>
+                    <span>Also remove matching photo from both Our Work &amp; Gallery</span>
                 </label>
                 <div class="flex justify-end gap-2 pt-1">
                     <button type="button" id="cancel-delete-btn" class="px-4 py-2 rounded-lg bg-stone-100 hover:bg-stone-200 text-espresso-950 font-bold text-xs">Cancel</button>
@@ -1180,29 +1060,176 @@
     </div>
 
     <!-- ========================================================= -->
-    <!-- OWNER UNIVERSAL EDIT ITEM MODAL (ALL SECTIONS)            -->
+    <!-- UNIVERSAL EDIT MODAL (OWNER ONLY - ALL SECTIONS)          -->
     <!-- ========================================================= -->
-    <div id="universal-edit-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white text-espresso-950 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-stone-200 max-h-[92vh] flex flex-col">
+    <div id="universal-edit-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white text-espresso-950 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
             <div class="px-6 py-4 bg-espresso-950 text-white flex items-center justify-between">
                 <div>
-                    <span id="universal-edit-subtitle" class="text-[10px] font-bold uppercase tracking-widest text-amberwarm-400">Owner Editor</span>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-amberwarm-400">Owner Editor</span>
                     <h3 id="universal-edit-heading" class="font-serif text-lg font-bold">Edit Details</h3>
                 </div>
-                <button type="button" id="close-universal-edit-btn" aria-label="Close" class="w-8 h-8 rounded-full bg-white/10 hover:bg-amberwarm-500 hover:text-espresso-950 flex items-center justify-center text-xs transition-colors">
+                <button type="button" id="close-universal-edit-btn" aria-label="Close Editor" class="w-8 h-8 rounded-full bg-white/10 hover:bg-amberwarm-500 hover:text-espresso-950 flex items-center justify-center text-xs transition-colors">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            <form id="universal-edit-form" class="p-6 space-y-3.5 overflow-y-auto">
-                <div id="universal-edit-photo-box" class="bg-stone-50 border border-dashed border-stone-300 rounded-xl p-3 space-y-2">
-                    <label class="block text-[11px] font-bold text-espresso-950">Replace Image (Optional)</label>
-                    <input type="file" id="universal-edit-file" accept="image/*" class="text-xs text-stone-600 file:mr-3 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amberwarm-500 file:text-espresso-950">
-                    <input type="url" id="universal-edit-img-url" placeholder="Or update image URL..." class="w-full bg-white border border-stone-300 rounded-lg px-3 py-1.5 text-xs">
+            <form id="universal-edit-form" class="p-6 space-y-4 overflow-y-auto">
+                <div id="universal-edit-photo-box" class="bg-stone-50 border border-dashed border-stone-300 rounded-xl p-3.5 space-y-2">
+                    <label class="block text-[11px] font-bold text-espresso-950">Replace Photograph (Optional)</label>
+                    <input type="file" id="universal-edit-file" accept="image/*" class="text-xs text-stone-600 file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amberwarm-500 file:text-espresso-950">
+                    <input type="url" id="universal-edit-img-url" placeholder="Or paste new image URL..." class="w-full bg-white border border-stone-300 rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:border-moss-700">
                 </div>
                 <div id="universal-edit-fields" class="space-y-3"></div>
                 <div class="pt-3 border-t border-stone-200 flex justify-end gap-2">
                     <button type="button" id="cancel-universal-edit-btn" class="px-4 py-2 rounded-lg bg-stone-100 hover:bg-stone-200 text-espresso-950 font-bold text-xs">Cancel</button>
                     <button type="submit" class="px-5 py-2 rounded-lg bg-amberwarm-500 hover:bg-amberwarm-400 text-espresso-950 font-bold text-xs">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- GALLERY LIGHTBOX MODAL (LIKE, COMMENT, SHARE, EDIT & DEL) -->
+    <!-- ========================================================= -->
+    <div id="gallery-lightbox" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white text-espresso-950 rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl grid grid-cols-1 lg:grid-cols-12 max-h-[92vh]">
+            <div class="lg:col-span-7 bg-espresso-950 flex items-center justify-center relative min-h-[260px] sm:min-h-[400px]">
+                <img id="lb-img" src="" alt="Gallery Preview" class="w-full max-h-[75vh] object-contain">
+                <span id="lb-cat" class="absolute top-3 left-3 bg-amberwarm-500 text-espresso-950 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded">Birds</span>
+                <button type="button" id="close-lightbox-btn" aria-label="Close Lightbox" class="lg:hidden absolute top-3 right-3 w-8 h-8 rounded-full bg-black/75 text-white flex items-center justify-center text-xs">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="lg:col-span-5 p-5 sm:p-6 flex flex-col justify-between space-y-4 overflow-y-auto">
+                <div class="space-y-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                        <h3 id="lb-title" class="font-serif text-xl font-bold text-espresso-950">Photograph Title</h3>
+                        <button type="button" onclick="closeLightbox()" aria-label="Close" class="hidden lg:flex w-8 h-8 rounded-full bg-stone-100 hover:bg-amberwarm-500 text-espresso-950 items-center justify-center text-xs flex-shrink-0">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <p id="lb-meta" class="text-xs text-stone-500">Location &bull; EXIF</p>
+                    <div class="flex flex-wrap items-center gap-2 pt-1">
+                        <button type="button" id="lb-like-btn" class="flex items-center gap-1.5 border border-stone-300 hover:border-rose-500 text-espresso-950 font-bold text-xs px-3 py-1.5 rounded-lg transition-colors">
+                            <i id="lb-like-icon" class="fa-regular fa-heart text-rose-500"></i>
+                            <span>Like (<span id="lb-like-count">0</span>)</span>
+                        </button>
+                        <button type="button" id="lb-share-btn" class="flex items-center gap-1.5 bg-stone-100 hover:bg-amberwarm-500 text-espresso-950 font-bold text-xs px-3 py-1.5 rounded-lg transition-colors">
+                            <i class="fa-solid fa-share-nodes"></i>
+                            <span>Share</span>
+                        </button>
+                        <button type="button" id="lb-story-btn" class="bg-[#2f5d46] hover:bg-[#244937] text-white font-bold text-xs px-3 py-1.5 rounded-lg transition-colors">
+                            Story &rarr;
+                        </button>
+                        <button type="button" id="lb-edit-btn" class="owner-only-control hidden bg-amberwarm-500 hover:bg-amberwarm-400 text-espresso-950 font-bold text-xs px-2.5 py-1.5 rounded-lg">
+                            Edit
+                        </button>
+                        <button type="button" id="lb-delete-btn" class="owner-only-control hidden bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs px-2.5 py-1.5 rounded-lg">
+                            Delete
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pt-3 border-t border-stone-200 space-y-2">
+                    <h4 class="font-serif text-xs font-bold text-espresso-950">Comments (<span id="lb-comment-count">0</span>)</h4>
+                    <form id="lb-comment-form" class="space-y-2 bg-stone-50 p-2.5 rounded-xl border border-stone-200">
+                        <input type="text" id="lb-comment-author" placeholder="Your Name" required class="w-full bg-white border border-stone-300 rounded-md px-2.5 py-1.5 text-xs focus:outline-none focus:border-moss-700">
+                        <div class="flex gap-1.5">
+                            <input type="text" id="lb-comment-text" placeholder="Write a comment..." required class="w-full bg-white border border-stone-300 rounded-md px-2.5 py-1.5 text-xs focus:outline-none focus:border-moss-700">
+                            <button type="submit" class="bg-moss-700 hover:bg-moss-800 text-white font-bold text-xs px-3 py-1.5 rounded-md flex-shrink-0">Post</button>
+                        </div>
+                    </form>
+                    <div id="lb-comments-list" class="space-y-2 max-h-40 overflow-y-auto pr-1"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SHARE PHOTO MODAL (WHATSAPP, INSTAGRAM, FACEBOOK, COPY)   -->
+    <!-- ========================================================= -->
+    <div id="share-photo-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white text-espresso-950 rounded-2xl max-w-sm w-full overflow-hidden shadow-2xl border border-stone-200">
+            <div class="px-5 py-4 bg-espresso-950 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-share-nodes text-amberwarm-400"></i>
+                    <h3 class="font-serif text-base font-bold">Share Photograph</h3>
+                </div>
+                <button type="button" id="close-share-modal-btn" aria-label="Close" class="w-7 h-7 rounded-full bg-white/15 hover:bg-amberwarm-500 hover:text-espresso-950 flex items-center justify-center text-xs transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-4">
+                <div>
+                    <h4 id="share-modal-title" class="font-serif font-bold text-sm text-espresso-950">Photograph Title</h4>
+                    <p id="share-modal-subtitle" class="text-[11px] text-stone-500 mt-0.5">Mohan Irayya Photography</p>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5 text-xs font-bold">
+                    <a id="share-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition-colors shadow-sm">
+                        <i class="fa-brands fa-whatsapp text-sm"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                    <button type="button" id="share-insta-btn" class="bg-pink-600 hover:bg-pink-500 text-white py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition-colors shadow-sm">
+                        <i class="fa-brands fa-instagram text-sm"></i>
+                        <span>Instagram</span>
+                    </button>
+                    <a id="share-fb-link" href="#" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition-colors shadow-sm">
+                        <i class="fa-brands fa-facebook-f text-sm"></i>
+                        <span>Facebook</span>
+                    </a>
+                    <button type="button" id="share-copy-btn" class="bg-stone-100 hover:bg-amberwarm-500 text-espresso-950 py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition-colors border border-stone-200">
+                        <i class="fa-regular fa-copy text-sm"></i>
+                        <span>Copy Link</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- OWNER UPLOAD STUDIO MODAL (PUBLISH NEW CONTENT)           -->
+    <!-- ========================================================= -->
+    <div id="upload-studio-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white text-espresso-950 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
+            <div class="px-6 py-4 bg-espresso-950 text-white flex items-center justify-between">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-amberwarm-400">Owner Studio</span>
+                    <h3 class="font-serif text-lg font-bold">Publish &amp; Manage Portfolio</h3>
+                </div>
+                <button type="button" id="close-studio-btn" aria-label="Close Studio" class="w-8 h-8 rounded-full bg-white/10 hover:bg-amberwarm-500 hover:text-espresso-950 flex items-center justify-center text-xs transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Section Tabs -->
+            <div class="px-6 pt-3 pb-2 bg-stone-50 border-b border-stone-200 flex flex-wrap gap-1.5 text-[11px] font-bold">
+                <button type="button" data-studio-tab="work" class="studio-tab-btn bg-moss-700 text-white px-3 py-1.5 rounded-full">Our Work</button>
+                <button type="button" data-studio-tab="gallery" class="studio-tab-btn text-espresso-900 px-3 py-1.5 rounded-full">Gallery</button>
+                <button type="button" data-studio-tab="workshop" class="studio-tab-btn text-espresso-900 px-3 py-1.5 rounded-full">Workshop</button>
+                <button type="button" data-studio-tab="fieldnote" class="studio-tab-btn text-espresso-900 px-3 py-1.5 rounded-full">Field Note</button>
+                <button type="button" data-studio-tab="conservation" class="studio-tab-btn text-espresso-900 px-3 py-1.5 rounded-full">Conservation</button>
+                <button type="button" data-studio-tab="achievement" class="studio-tab-btn text-espresso-900 px-3 py-1.5 rounded-full">Achievement</button>
+                <button type="button" data-studio-tab="nextwalk" class="studio-tab-btn text-espresso-900 px-3 py-1.5 rounded-full">Next Walk</button>
+                <button type="button" data-studio-tab="gear" class="studio-tab-btn text-espresso-900 px-3 py-1.5 rounded-full">Gear</button>
+                <button type="button" data-studio-tab="hero" class="studio-tab-btn text-espresso-900 px-3 py-1.5 rounded-full">Hero Photo</button>
+                <button type="button" data-studio-tab="about" class="studio-tab-btn text-espresso-900 px-3 py-1.5 rounded-full">About Photo</button>
+            </div>
+
+            <form id="upload-studio-form" class="p-6 space-y-4 overflow-y-auto">
+                <div id="studio-photo-box" class="bg-stone-50 border border-dashed border-stone-300 rounded-xl p-4 space-y-2.5">
+                    <label class="block text-[11px] font-bold text-espresso-950">Select Photograph File or Paste Image URL</label>
+                    <input type="file" id="studio-file-input" accept="image/*" class="text-xs text-stone-600 file:mr-3 file:py-1.5 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amberwarm-500 file:text-espresso-950">
+                    <input type="url" id="studio-image-url" placeholder="Or paste image URL (https://...)" class="w-full bg-white border border-stone-300 rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:border-moss-700">
+                    <div id="studio-preview-wrapper" class="hidden pt-2">
+                        <img id="studio-preview-img" src="" alt="Preview" class="max-h-36 rounded-lg border border-stone-200 object-contain">
+                    </div>
+                </div>
+
+                <div id="studio-dynamic-fields" class="space-y-3"></div>
+
+                <div class="pt-3 border-t border-stone-200 flex justify-end gap-2">
+                    <button type="button" id="cancel-studio-btn" class="px-4 py-2 rounded-lg bg-stone-100 hover:bg-stone-200 text-espresso-950 font-bold text-xs">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-lg bg-[#2f5d46] hover:bg-[#244937] text-white font-bold text-xs">Publish Now</button>
                 </div>
             </form>
         </div>
@@ -1522,17 +1549,21 @@
         let uploadedImageDataUrl = '';
         const VISITOR_STORAGE_KEY = 'mohan_irayya_visitor_logs_v1';
         const OWNER_AUTH_KEY = 'mohan_irayya_owner_unlocked_v1';
-        const OWNER_PIN_STORAGE_KEY = 'mohan_irayya_custom_owner_pin_v1';
-        const DEFAULT_OWNER_PIN = '8067';
+        const AUTHORIZED_OWNER_EMAIL = 'mohaninaik8050@gmail.com';
+        const AUTHORIZED_OWNER_MOBILE = '8050378067';
         let isOwnerAuthenticated = false;
+        let generatedOwnerOtp = '';
+        let ownerOtpExpiry = 0;
 
-        function getOwnerPin() {
-            try {
-                const savedPin = localStorage.getItem(OWNER_PIN_STORAGE_KEY);
-                return savedPin && savedPin.trim() ? savedPin.trim() : DEFAULT_OWNER_PIN;
-            } catch (e) {
-                return DEFAULT_OWNER_PIN;
+        function normalizeIndianMobile(raw) {
+            const digits = String(raw || '').replace(/\D/g, '');
+            if (digits.length === 12 && digits.startsWith('91')) {
+                return digits.slice(2);
             }
+            if (digits.length === 11 && digits.startsWith('0')) {
+                return digits.slice(1);
+            }
+            return digits;
         }
 
         function checkOwnerSession() {
@@ -1568,26 +1599,113 @@
                 lockOwnerMode();
                 return;
             }
-            const errEl = document.getElementById('owner-pin-error');
-            const pinInput = document.getElementById('owner-pin-input');
+            generatedOwnerOtp = '';
+            ownerOtpExpiry = 0;
+            const errEl = document.getElementById('owner-auth-error');
+            const emailInput = document.getElementById('owner-email-input');
+            const mobileInput = document.getElementById('owner-mobile-input');
+            const otpStep = document.getElementById('owner-otp-step');
+            const otpCodeDisplay = document.getElementById('owner-otp-code-display');
+            const waOtpLink = document.getElementById('owner-otp-wa-link');
+            const smsOtpLink = document.getElementById('owner-otp-sms-link');
+            const otpInput = document.getElementById('owner-otp-input');
+
+            if (emailVal !== AUTHORIZED_OWNER_EMAIL || mobileVal !== AUTHORIZED_OWNER_MOBILE) {
+                generatedOwnerOtp = '';
+                if (otpStep) otpStep.classList.add('hidden');
+                if (errEl) {
+                    errEl.textContent = 'Access Denied. Only the registered owner Gmail ID and Mobile Number have permission to generate an OTP.';
+                    errEl.classList.remove('hidden');
+                }
+                return;
+            }
+
             if (errEl) errEl.classList.add('hidden');
-            if (pinInput) pinInput.value = '';
-            document.getElementById('owner-auth-modal').classList.remove('hidden');
-            if (pinInput) pinInput.focus();
+            const otpArray = new Uint32Array(1);
+            if (window.crypto && window.crypto.getRandomValues) {
+                window.crypto.getRandomValues(otpArray);
+                generatedOwnerOtp = String(100000 + (otpArray[0] % 900000));
+            } else {
+                generatedOwnerOtp = String(Math.floor(100000 + Math.random() * 900000));
+            }
+            ownerOtpExpiry = Date.now() + 5 * 60 * 1000;
+
+            const otpMessageText = `Mohan Irayya Photography Owner Login OTP: ${generatedOwnerOtp} (Valid for 5 minutes). Do not share this code.`;
+            if (otpCodeDisplay) {
+                otpCodeDisplay.textContent = generatedOwnerOtp;
+            }
+            if (waOtpLink) {
+                waOtpLink.href = `https://wa.me/91${AUTHORIZED_OWNER_MOBILE}?text=${encodeURIComponent(otpMessageText)}`;
+            }
+            if (smsOtpLink) {
+                smsOtpLink.href = `sms:+91${AUTHORIZED_OWNER_MOBILE}?body=${encodeURIComponent(otpMessageText)}`;
+            }
+            if (otpStep) otpStep.classList.remove('hidden');
+            if (otpInput) {
+                otpInput.value = '';
+                otpInput.focus();
+            }
+            showToast('Verified owner identity! Enter the 6-digit OTP shown or send it to +91 8050378067.');
         }
 
         function closeOwnerAuthModal() {
+            generatedOwnerOtp = '';
             document.getElementById('owner-auth-modal').classList.add('hidden');
         }
 
         function lockOwnerMode() {
             isOwnerAuthenticated = false;
+            generatedOwnerOtp = '';
             try {
                 sessionStorage.removeItem(OWNER_AUTH_KEY);
             } catch (e) {}
             applyOwnerUIState();
             closeUploadStudio();
             showToast('Owner Mode locked. Public visitor view active.');
+        }
+
+        function handleGenerateOwnerOtp() {
+            const emailVal = (document.getElementById('owner-email-input')?.value || '').trim().toLowerCase();
+            const mobileVal = normalizeIndianMobile(document.getElementById('owner-mobile-input')?.value || '');
+            const errEl = document.getElementById('owner-auth-error');
+            const otpStep = document.getElementById('owner-otp-step');
+            const waOtpLink = document.getElementById('owner-otp-wa-link');
+            const smsOtpLink = document.getElementById('owner-otp-sms-link');
+            const otpInput = document.getElementById('owner-otp-input');
+
+            if (emailVal !== AUTHORIZED_OWNER_EMAIL || mobileVal !== AUTHORIZED_OWNER_MOBILE) {
+                generatedOwnerOtp = '';
+                if (otpStep) otpStep.classList.add('hidden');
+                if (errEl) {
+                    errEl.textContent = 'Access Denied. Only the registered owner Gmail ID and Mobile Number have permission to generate an OTP.';
+                    errEl.classList.remove('hidden');
+                }
+                return;
+            }
+
+            if (errEl) errEl.classList.add('hidden');
+            const otpArray = new Uint32Array(1);
+            if (window.crypto && window.crypto.getRandomValues) {
+                window.crypto.getRandomValues(otpArray);
+                generatedOwnerOtp = String(100000 + (otpArray[0] % 900000));
+            } else {
+                generatedOwnerOtp = String(Math.floor(100000 + Math.random() * 900000));
+            }
+            ownerOtpExpiry = Date.now() + 5 * 60 * 1000;
+
+            const otpMessageText = `Mohan Irayya Photography Owner Login OTP: ${generatedOwnerOtp} (Valid for 5 minutes). Do not share this code.`;
+            if (waOtpLink) {
+                waOtpLink.href = `https://wa.me/91${AUTHORIZED_OWNER_MOBILE}?text=${encodeURIComponent(otpMessageText)}`;
+            }
+            if (smsOtpLink) {
+                smsOtpLink.href = `sms:+91${AUTHORIZED_OWNER_MOBILE}?body=${encodeURIComponent(otpMessageText)}`;
+            }
+            if (otpStep) otpStep.classList.remove('hidden');
+            if (otpInput) {
+                otpInput.value = '';
+                otpInput.focus();
+            }
+            showToast('OTP generated! Tap WhatsApp OTP or SMS Message to receive it on +91 8050378067.');
         }
 
         // VISITOR SOURCE & REFERRAL TRACKER
@@ -2540,7 +2658,7 @@
             }
 
             grid.innerHTML = items.map((item, idx) => `
-                <article class="bg-white text-espresso-950 rounded-2xl overflow-hidden shadow-xl flex flex-col justify-between group">
+                <article class="bg-white text-espresso-950 rounded-2xl overflow-hidden shadow-xl border border-stone-200/80 flex flex-col justify-between group">
                     <div data-gal-open="${idx}" class="gal-open-trigger aspect-[4/3] bg-espresso-950 relative overflow-hidden cursor-pointer">
                         <img src="${item.img}" data-fallback="${item.fallback}" alt="${escapeHtml(item.title)}" class="gal-img w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                         <span class="absolute top-3 left-3 bg-black/75 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded">
@@ -2555,6 +2673,25 @@
                             <button type="button" data-gal-del="${idx}" title="Delete Image" class="gal-del-btn bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-bold px-2 py-1 rounded-md shadow flex items-center gap-1 transition-colors">
                                 <i class="fa-solid fa-trash-can"></i>
                                 <span>Delete</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-3.5 bg-white flex items-center justify-between gap-2 text-xs">
+                        <div class="min-w-0">
+                            <h3 class="font-serif font-bold text-espresso-950 text-sm line-clamp-1">${escapeHtml(item.title)}</h3>
+                            <p class="text-[11px] text-stone-500 line-clamp-1">${escapeHtml(item.place)}</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-shrink-0">
+                            <button type="button" data-gal-like="${idx}" aria-label="Like photo" class="gal-like-btn px-2.5 py-1.5 rounded-lg border ${item.liked ? 'border-rose-500 bg-rose-50 text-rose-600' : 'border-stone-200 hover:border-rose-400 text-espresso-950'} font-bold text-[11px] flex items-center gap-1 transition-colors">
+                                <i class="${item.liked ? 'fa-solid' : 'fa-regular'} fa-heart text-rose-500"></i>
+                                <span>${item.likes}</span>
+                            </button>
+                            <button type="button" data-gal-comment="${idx}" aria-label="Comment on photo" class="gal-comment-btn px-2.5 py-1.5 rounded-lg border border-stone-200 hover:border-moss-700 text-espresso-950 font-bold text-[11px] flex items-center gap-1 transition-colors">
+                                <i class="fa-regular fa-comment text-moss-700"></i>
+                                <span>${item.comments.length}</span>
+                            </button>
+                            <button type="button" data-gal-share="${idx}" aria-label="Share photo" class="gal-share-btn px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-amberwarm-500 text-espresso-950 font-bold text-[11px] flex items-center gap-1 transition-colors">
+                                <i class="fa-solid fa-share-nodes"></i>
                             </button>
                         </div>
                     </div>
@@ -2583,6 +2720,26 @@
                     if (!item) return;
                     syncGalleryFavoriteToWork(item);
                     renderGalleryPage();
+                });
+            });
+
+            grid.querySelectorAll('.gal-comment-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const idx = Number(btn.getAttribute('data-gal-comment'));
+                    if (items[idx]) {
+                        openLightbox(items[idx]);
+                        const authorInput = document.getElementById('lb-comment-author');
+                        if (authorInput) authorInput.focus();
+                    }
+                });
+            });
+
+            grid.querySelectorAll('.gal-share-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const idx = Number(btn.getAttribute('data-gal-share'));
+                    if (items[idx]) shareGalleryPhoto(items[idx]);
                 });
             });
 
@@ -3136,23 +3293,6 @@
                         Select a high-resolution image above or paste an image URL, then click <strong>Publish Now</strong> to update your ${tab === 'hero' ? 'Home Hero background' : 'About Me portrait'}.
                     </p>
                 `;
-            } else if (tab === 'security') {
-                fields.innerHTML = `
-                    <div>
-                        <label class="block text-[11px] font-bold text-stone-600 mb-1">Current Owner PIN *</label>
-                        <input type="password" id="st-current-pin" required placeholder="Enter current PIN" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-[11px] font-bold text-stone-600 mb-1">New PIN / Password *</label>
-                            <input type="password" id="st-new-pin" required placeholder="Min 4 characters" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-bold text-stone-600 mb-1">Confirm New PIN *</label>
-                            <input type="password" id="st-confirm-pin" required placeholder="Re-enter new PIN" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-xs">
-                        </div>
-                    </div>
-                `;
             }
         }
 
@@ -3662,31 +3802,46 @@
                 });
             });
 
-            document.getElementById('close-studio-btn').addEventListener('click', closeUploadStudio);
-            document.getElementById('cancel-studio-btn').addEventListener('click', closeUploadStudio);
+            const closeStudioBtn = document.getElementById('close-studio-btn');
+            if (closeStudioBtn) closeStudioBtn.addEventListener('click', closeUploadStudio);
 
-            document.getElementById('studio-file-input').addEventListener('change', (e) => {
-                const file = e.target.files[0];
-                if (!file) return;
-                const reader = new FileReader();
-                reader.onload = function(ev) {
-                    uploadedImageDataUrl = ev.target.result;
-                    document.getElementById('studio-preview-img').src = uploadedImageDataUrl;
-                    document.getElementById('studio-preview-wrapper').classList.remove('hidden');
-                };
-                reader.readAsDataURL(file);
-            });
+            const cancelStudioBtn = document.getElementById('cancel-studio-btn');
+            if (cancelStudioBtn) cancelStudioBtn.addEventListener('click', closeUploadStudio);
 
-            document.getElementById('studio-image-url').addEventListener('input', (e) => {
-                const url = e.target.value.trim();
-                if (url) {
-                    uploadedImageDataUrl = url;
-                    document.getElementById('studio-preview-img').src = url;
-                    document.getElementById('studio-preview-wrapper').classList.remove('hidden');
-                }
-            });
+            const studioFileInput = document.getElementById('studio-file-input');
+            if (studioFileInput) {
+                studioFileInput.addEventListener('change', (e) => {
+                    const file = e.target.files[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = function(ev) {
+                        uploadedImageDataUrl = ev.target.result;
+                        const prevImg = document.getElementById('studio-preview-img');
+                        const prevWrap = document.getElementById('studio-preview-wrapper');
+                        if (prevImg) prevImg.src = uploadedImageDataUrl;
+                        if (prevWrap) prevWrap.classList.remove('hidden');
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
 
-            document.getElementById('upload-studio-form').addEventListener('submit', (e) => {
+            const studioImageUrl = document.getElementById('studio-image-url');
+            if (studioImageUrl) {
+                studioImageUrl.addEventListener('input', (e) => {
+                    const url = e.target.value.trim();
+                    if (url) {
+                        uploadedImageDataUrl = url;
+                        const prevImg = document.getElementById('studio-preview-img');
+                        const prevWrap = document.getElementById('studio-preview-wrapper');
+                        if (prevImg) prevImg.src = url;
+                        if (prevWrap) prevWrap.classList.remove('hidden');
+                    }
+                });
+            }
+
+            const uploadStudioForm = document.getElementById('upload-studio-form');
+            if (uploadStudioForm) {
+                uploadStudioForm.addEventListener('submit', (e) => {
                 e.preventDefault();
                 if (!isOwnerAuthenticated) {
                     closeUploadStudio();
@@ -3877,43 +4032,28 @@
                     closeUploadStudio();
                     navigateTo('about');
                     showToast('About Us portrait updated!');
-                } else if (activeStudioTab === 'security') {
-                    const currentPin = document.getElementById('st-current-pin').value.trim();
-                    const newPin = document.getElementById('st-new-pin').value.trim();
-                    const confirmPin = document.getElementById('st-confirm-pin').value.trim();
-
-                    if (currentPin !== getOwnerPin()) {
-                        showToast('Current PIN is incorrect.');
-                        return;
-                    }
-                    if (newPin.length < 4) {
-                        showToast('New PIN / password must be at least 4 characters.');
-                        return;
-                    }
-                    if (newPin !== confirmPin) {
-                        showToast('New PIN and confirmation do not match.');
-                        return;
-                    }
-                    try {
-                        localStorage.setItem(OWNER_PIN_STORAGE_KEY, newPin);
-                    } catch (err) {}
-                    closeUploadStudio();
-                    showToast('Owner login PIN / password updated successfully!');
                 }
-            });
+                });
+            }
 
             // Contact & Newsletter forms
-            document.getElementById('contact-page-form').addEventListener('submit', (e) => {
-                e.preventDefault();
-                e.target.reset();
-                showToast('Message sent to Mohan Irayya! We will reply shortly.');
-            });
+            const contactPageForm = document.getElementById('contact-page-form');
+            if (contactPageForm) {
+                contactPageForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    e.target.reset();
+                    showToast('Message sent to Mohan Irayya! We will reply shortly.');
+                });
+            }
 
-            document.getElementById('footer-newsletter-form').addEventListener('submit', (e) => {
-                e.preventDefault();
-                e.target.reset();
-                showToast('Thank you for subscribing to Mohan Irayya Photography!');
-            });
+            const footerNewsletterForm = document.getElementById('footer-newsletter-form');
+            if (footerNewsletterForm) {
+                footerNewsletterForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    e.target.reset();
+                    showToast('Thank you for subscribing to Mohan Irayya Photography!');
+                });
+            }
 
             // Visitor Insights modal & UTM link copy handlers
             const openInsightsBtn = document.getElementById('open-insights-btn');
@@ -3966,7 +4106,7 @@
             // Record current visit source on load
             recordCurrentVisit();
 
-            // Owner authentication wiring
+            // Owner authentication wiring (Gmail + Mobile + OTP Only)
             checkOwnerSession();
             const ownerAccessBtn = document.getElementById('owner-access-btn');
             if (ownerAccessBtn) ownerAccessBtn.addEventListener('click', openOwnerAuthModal);
@@ -3980,35 +4120,43 @@
             const cancelOwnerAuthBtn = document.getElementById('cancel-owner-auth-btn');
             if (cancelOwnerAuthBtn) cancelOwnerAuthBtn.addEventListener('click', closeOwnerAuthModal);
 
-            const resetOwnerPinBtn = document.getElementById('reset-owner-pin-btn');
-            if (resetOwnerPinBtn) {
-                resetOwnerPinBtn.addEventListener('click', () => {
-                    try {
-                        localStorage.removeItem(OWNER_PIN_STORAGE_KEY);
-                    } catch (err) {}
-                    const pinInput = document.getElementById('owner-pin-input');
-                    const errEl = document.getElementById('owner-pin-error');
-                    if (pinInput) pinInput.value = '';
-                    if (errEl) errEl.classList.add('hidden');
-                    showToast('Owner PIN reset to default (8067).');
-                });
-            }
+            const generateOtpBtn = document.getElementById('generate-owner-otp-btn');
+            if (generateOtpBtn) generateOtpBtn.addEventListener('click', handleGenerateOwnerOtp);
 
             const ownerAuthForm = document.getElementById('owner-auth-form');
             if (ownerAuthForm) {
                 ownerAuthForm.addEventListener('submit', (e) => {
                     e.preventDefault();
-                    const entered = document.getElementById('owner-pin-input').value.trim();
-                    if (entered === getOwnerPin()) {
+                    const emailVal = (document.getElementById('owner-email-input')?.value || '').trim().toLowerCase();
+                    const mobileVal = normalizeIndianMobile(document.getElementById('owner-mobile-input')?.value || '');
+                    const enteredOtp = (document.getElementById('owner-otp-input')?.value || '').trim();
+                    const errEl = document.getElementById('owner-auth-error');
+
+                    if (emailVal !== AUTHORIZED_OWNER_EMAIL || mobileVal !== AUTHORIZED_OWNER_MOBILE) {
+                        if (errEl) {
+                            errEl.textContent = 'Access Denied. Unauthorized Gmail ID or Mobile Number.';
+                            errEl.classList.remove('hidden');
+                        }
+                        return;
+                    }
+
+                    if (!generatedOwnerOtp || Date.now() > ownerOtpExpiry) {
+                        handleGenerateOwnerOtp();
+                        return;
+                    }
+
+                    if (enteredOtp === generatedOwnerOtp) {
                         isOwnerAuthenticated = true;
+                        generatedOwnerOtp = '';
                         try {
                             sessionStorage.setItem(OWNER_AUTH_KEY, 'true');
                         } catch (err) {}
                         applyOwnerUIState();
                         closeOwnerAuthModal();
                         showToast('Welcome Mohan! Owner Upload Mode unlocked.');
-                    } else {
-                        document.getElementById('owner-pin-error').classList.remove('hidden');
+                    } else if (errEl) {
+                        errEl.textContent = 'Invalid OTP. Please enter the 6-digit OTP generated for your owner account.';
+                        errEl.classList.remove('hidden');
                     }
                 });
             }
