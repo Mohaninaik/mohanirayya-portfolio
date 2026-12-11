@@ -16,7 +16,7 @@
         return;
     }
 
-    if (SUPABASE_PUBLISHABLE_KEY.includes("PASTE_YOUR")) {
+    if (SUPABASE_PUBLISHABLE_KEY.includes("sb_publishable_RawP7FmQTjuxU5Ub22TMMA_jxGngLbl")) {
         console.error("Publishable key is missing.");
         return;
     }
