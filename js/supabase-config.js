@@ -1,8 +1,35 @@
 
-const SUPABASE_URL = "PASTE_YOUR_COMPLETE_PROJECT_URL";
-const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY";
+(function () {
+    "use strict";
 
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_PUBLISHABLE_KEY
-);
+    const SUPABASE_URL =
+        "https://xovezjujxrwwqefwuasp.supabase.co";
+
+    const SUPABASE_PUBLISHABLE_KEY =
+        "PASTE_YOUR_ACTUAL_PUBLISHABLE_KEY_HERE";
+
+    window.supabaseClient = null;
+
+    if (!window.supabase ||
+        typeof window.supabase.createClient !== "function") {
+        console.error("Supabase library not loaded.");
+        return;
+    }
+
+    if (SUPABASE_PUBLISHABLE_KEY.includes("PASTE_YOUR")) {
+        console.error("Publishable key is missing.");
+        return;
+    }
+
+    try {
+        window.supabaseClient = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_PUBLISHABLE_KEY
+        );
+
+        console.log("Supabase initialized successfully.");
+
+    } catch (error) {
+        console.error("Supabase initialization failed:", error);
+    }
+})();
