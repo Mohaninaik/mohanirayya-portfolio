@@ -1,40 +1,113 @@
-/*
- * Supabase browser configuration.
- * Replace both values below with the values from Supabase → Project Settings → API.
- * Use the Project URL and Publishable key (or legacy anon key).
- * NEVER put a service_role / secret key in this public file.
- */
-(function () {
-    const SUPABASE_URL = "PASTE_YOUR_SUPABASE_PROJECT_URL_HERE";
-    const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE";
 
-    const isValidHttpUrl = (value) => {
+/*
+ * =========================================================
+ * MOHAN IRAYYA WILDLIFE PHOTOGRAPHY
+ * SUPABASE CONFIGURATION
+ * =========================================================
+ *
+ * 1. Add your actual Supabase Project URL.
+ * 2. Add your actual Supabase Publishable Key.
+ * 3. Never use a Secret or Service Role key here.
+ */
+
+(function () {
+    "use strict";
+
+    // =====================================================
+    // SUPABASE PROJECT CREDENTIALS
+    // =====================================================
+
+    const SUPABASE_URL = "PASTE_YOUR_SUPABASE_PROJECT_URL_HERE";
+
+    const SUPABASE_PUBLISHABLE_KEY =
+        "PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE";
+
+
+    // =====================================================
+    // INITIALIZE GLOBAL CLIENT
+    // =====================================================
+
+    window.supabaseClient = null;
+
+
+    // =====================================================
+    // VALIDATE PROJECT URL
+    // =====================================================
+
+    function isValidHttpUrl(value) {
         try {
             const parsed = new URL(value);
-            return (parsed.protocol === "https:" || parsed.protocol === "http:") &&
+
+            return (
+                (parsed.protocol === "https:" ||
+                 parsed.protocol === "http:") &&
                 parsed.hostname.length > 0 &&
-                !parsed.hostname.includes("PASTE_YOUR");
-        } catch (_) {
+                !value.includes("PASTE_YOUR")
+            );
+
+        } catch (error) {
             return false;
         }
-    };
+    }
 
-    if (!isValidHttpUrl(SUPABASE_URL) ||
+
+    // =====================================================
+    // CHECK CREDENTIALS
+    // =====================================================
+
+    if (
+        !isValidHttpUrl(SUPABASE_URL) ||
         !SUPABASE_PUBLISHABLE_KEY ||
-        SUPABASE_PUBLISHABLE_KEY.includes("PASTE_YOUR")) {
-        window.supabaseClient = null;
-        console.warn("Supabase is not connected yet. Add your real Project URL and Publishable key in js/supabase-config.js.");
+        SUPABASE_PUBLISHABLE_KEY.includes("PASTE_YOUR")
+    ) {
+        console.error(
+            "Supabase configuration missing. Add your Project URL and Publishable Key."
+        );
+
         return;
     }
 
-    if (!window.supabase || typeof window.supabase.createClient !== "function") {
-        window.supabaseClient = null;
-        console.error("Supabase JS library did not load. Check your internet connection or CDN script.");
+
+    // =====================================================
+    // CHECK SUPABASE JAVASCRIPT LIBRARY
+    // =====================================================
+
+    if (
+        !window.supabase ||
+        typeof window.supabase.createClient !== "function"
+    ) {
+        console.error(
+            "Supabase JS library not loaded. Check the CDN script."
+        );
+
         return;
     }
 
-    window.supabaseClient = window.supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_PUBLISHABLE_KEY
-    );
+
+    // =====================================================
+    // CREATE SUPABASE CLIENT
+    // =====================================================
+
+    try {
+
+        window.supabaseClient = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_PUBLISHABLE_KEY
+        );
+
+        console.log(
+            "Supabase connected successfully!"
+        );
+
+    } catch (error) {
+
+        window.supabaseClient = null;
+
+        console.error(
+            "Supabase initialization failed:",
+            error
+        );
+
+    }
+
 })();
