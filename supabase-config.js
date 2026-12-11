@@ -10,19 +10,9 @@
 
     window.supabaseClient = null;
 
-    if (
-        !window.supabase ||
-        typeof window.supabase.createClient !== "function"
-    ) {
+    if (!window.supabase ||
+        typeof window.supabase.createClient !== "function") {
         console.error("Supabase library not loaded.");
-        return;
-    }
-
-    if (
-        !SUPABASE_PUBLISHABLE_KEY ||
-        SUPABASE_PUBLISHABLE_KEY.includes("YOUR_COMPLETE")
-    ) {
-        console.error("Publishable key is missing.");
         return;
     }
 
