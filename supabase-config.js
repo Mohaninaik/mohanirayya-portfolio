@@ -1,28 +1,34 @@
+
 (function () {
     "use strict";
 
-    const SUPABASE_URL = "https://YOUR-PROJECT-ID.supabase.co";
-    const SUPABASE_PUBLISHABLE_KEY = "YOUR-ACTUAL-PUBLISHABLE-KEY";
+    const SUPABASE_URL = "YOUR_REAL_SUPABASE_PROJECT_URL";
+    const SUPABASE_PUBLISHABLE_KEY = "YOUR_REAL_PUBLISHABLE_KEY";
 
     window.supabaseClient = null;
 
-    if (!window.supabase) {
+    if (!window.supabase || !window.supabase.createClient) {
         console.error("Supabase library not loaded.");
         return;
     }
 
     if (
-        SUPABASE_URL.includes("YOUR-") ||
-        SUPABASE_PUBLISHABLE_KEY.includes("YOUR-")
+        SUPABASE_URL.includes("https://xovezjujxrwwqefwuasp.supabase.co/rest/v1/") ||
+        SUPABASE_PUBLISHABLE_KEY.includes("sb_publishable_RawP7FmQTjuxU5Ub22TMMA_jxGngLbl")
     ) {
-        console.error("Please add your actual Supabase credentials.");
+        console.error("Supabase credentials are missing.");
         return;
     }
 
-    window.supabaseClient = window.supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_PUBLISHABLE_KEY
-    );
+    try {
+        window.supabaseClient = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_PUBLISHABLE_KEY
+        );
 
-    console.log("Supabase client initialized.");
+        console.log("Supabase initialized successfully.");
+
+    } catch (error) {
+        console.error("Supabase initialization error:", error);
+    }
 })();
