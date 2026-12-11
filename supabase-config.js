@@ -3,10 +3,10 @@
     "use strict";
 
     const SUPABASE_URL =
-        "https://xovezjujxrwwqefwuasp.supabase.co";
+        "https://xovezjujxrwwqefwuasp.supabase.co/rest/v1/";
 
     const SUPABASE_PUBLISHABLE_KEY =
-        "PASTE_YOUR_ACTUAL_PUBLISHABLE_KEY_HERE";
+        "sb_publishable_RawP7FmQTjuxU5Ub22TMMA_jxGngLbl";
 
     window.supabaseClient = null;
 
