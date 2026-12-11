@@ -16,6 +16,11 @@
         return;
     }
 
+    if (SUPABASE_PUBLISHABLE_KEY.includes("PASTE_YOUR")) {
+        console.error("Publishable key is missing.");
+        return;
+    }
+
     try {
         window.supabaseClient = window.supabase.createClient(
             SUPABASE_URL,
