@@ -12,8 +12,8 @@
     }
 
     if (
-        SUPABASE_URL.includes("xovezjujxrwwqefwuasp-") ||
-        SUPABASE_PUBLISHABLE_KEY.includes("sb_secret_VgGpYbjVgearrUNQJg5eRQ_aXzVmR2U-")
+        SUPABASE_URL.includes("YOUR-") ||
+        SUPABASE_PUBLISHABLE_KEY.includes("YOUR-")
     ) {
         console.error("Please add your actual Supabase credentials.");
         return;
