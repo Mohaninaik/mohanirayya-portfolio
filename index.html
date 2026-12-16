@@ -2927,9 +2927,112 @@
             } catch (e) {}
         }
 
+/********************************************************
+ * MOHAN WILDLIFE PHOTOGRAPHY
+ * GOOGLE DRIVE PUBLIC GALLERY CONNECTION
+ ********************************************************/
+
+const PUBLIC_GALLERY_API_URL =
+  "https://script.google.com/macros/s/AKfycbyDze6t__a0Q4Lm1KisW2nKNrYwNQWZl-ScggNlm1p3LLFQCMZsDA8WDwHSzj2HfVxm/exec";
+
+
+async function loadPublishedDriveGallery() {
+
+  const grid = document.getElementById("gallery-main-grid");
+
+  try {
+
+    const response = await fetch(PUBLIC_GALLERY_API_URL, {
+      method: "GET",
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error("Gallery API HTTP error: " + response.status);
+    }
+
+    const data = await response.json();
+
+    if (!data.success || !Array.isArray(data.photos)) {
+      throw new Error("Invalid Public Gallery API response.");
+    }
+
+    // Convert Drive API records into your existing gallery format.
+    const drivePhotos = data.photos.map(function(photo) {
+
+      return {
+        id: photo.id,
+
+        title: photo.title || photo.species || "Wildlife Photograph",
+
+        category: photo.category || "Birds",
+
+        place: photo.location || "Location not specified",
+
+        exif: [
+          photo.species,
+          photo.camera,
+          photo.lens,
+          photo.date
+        ].filter(Boolean).join(" • "),
+
+        workId: null,
+
+        likes: 0,
+        liked: false,
+        comments: [],
+
+        img:
+          "https://drive.google.com/thumbnail?id=" +
+          encodeURIComponent(photo.id) +
+          "&sz=w1600",
+
+        fallback: "assets/image-unavailable.svg",
+
+        caption: photo.caption || ""
+
+      };
+
+    });
+
+    // Replace old local gallery records with published Drive records.
+    galleryItems.splice(
+      0,
+      galleryItems.length,
+      ...drivePhotos
+    );
+
+    // Refresh the existing gallery design.
+    renderGalleryPage();
+
+    console.log(
+      "Google Drive Gallery connected successfully.",
+      drivePhotos.length,
+      "published photographs."
+    );
+
+  } catch (error) {
+
+    console.error("Google Drive Gallery Error:", error);
+
+    if (grid && galleryItems.length === 0) {
+      grid.innerHTML =
+        '<div class="col-span-full p-6 text-center text-sm text-rose-600">' +
+        'Unable to load photographs. Please try again later.' +
+        '</div>';
+    }
+
+  }
+
+}
+
         window.addEventListener('DOMContentLoaded', () => {
-            loadPortfolioData();
-            applySavedHeroAndAboutImages();
+    loadPortfolioData();
+
+    // Load published photographs from Google Drive.
+    loadPublishedDriveGallery();
+
+    applySavedHeroAndAboutImages();
 
             // Direct About Photo Replacement
             const directAboutInput = document.getElementById('direct-about-photo-input');
