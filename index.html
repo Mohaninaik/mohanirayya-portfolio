@@ -2958,7 +2958,46 @@ async function loadPublishedDriveGallery() {
     }
 
     // Convert Drive API records into your existing gallery format.
-    const drivePhotos = data.photos.map(function(photo) {
+    
+const drivePhotos = data.photos
+  .map(function(photo) {
+    return {
+      id: photo.id,
+
+      title: photo.title || photo.species || "Wildlife Photograph",
+      species: photo.species || "",
+      category: photo.category || "Birds",
+
+      place: photo.location || "Location not specified",
+      date: photo.date || "",
+      camera: photo.camera || "",
+      lens: photo.lens || "",
+      caption: photo.caption || "",
+
+      exif: [
+        photo.species,
+        photo.camera,
+        photo.lens,
+        photo.date
+      ].filter(Boolean).join(" • "),
+
+      workId: null,
+      likes: 0,
+      liked: false,
+      comments: [],
+
+      img:
+        "https://drive.google.com/thumbnail?id=" +
+        encodeURIComponent(photo.id) +
+        "&sz=w1600",
+
+      fallback: ""
+    };
+  })
+  .sort(function(a, b) {
+    return new Date(b.date || 0) - new Date(a.date || 0);
+  });
+
 
       return {
         id: photo.id,
