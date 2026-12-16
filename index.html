@@ -2218,10 +2218,33 @@
                                     <button type="button" data-gal-del="${actualIdx}" class="gal-del-trigger bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-bold px-2 py-1 rounded-md shadow">Delete</button>
                                 </div>
                             </div>
-                            <div class="p-4 space-y-1">
-                                <h3 class="font-serif text-base font-bold text-espresso-950 line-clamp-1">${escapeHtml(item.title)}</h3>
-                                <p class="text-[11px] text-stone-500"><i class="fa-solid fa-location-dot text-amberwarm-600 mr-1"></i>${escapeHtml(item.place)} &bull; ${escapeHtml(item.exif)}</p>
-                            </div>
+                            
+<div class="p-4 space-y-2">
+    <h3 class="font-serif text-base font-bold text-espresso-950 line-clamp-1">
+        ${escapeHtml(item.title)}
+    </h3>
+
+    <p class="text-xs font-semibold text-[#2f5d46]">
+        ${escapeHtml(item.species || "Wildlife Photograph")}
+    </p>
+
+    <div class="space-y-1 text-[11px] text-stone-500">
+        <p>
+            <i class="fa-solid fa-location-dot text-amberwarm-600 mr-1"></i>
+            ${escapeHtml(item.place || "Location not specified")}
+        </p>
+
+        <p>
+            <i class="fa-regular fa-calendar text-amberwarm-600 mr-1"></i>
+            ${escapeHtml(item.date || "Date not specified")}
+        </p>
+
+        <p>
+            <i class="fa-solid fa-camera text-amberwarm-600 mr-1"></i>
+            ${escapeHtml(item.camera || "Camera not specified")}
+        </p>
+    </div>
+</div>
                         </div>
                         <div class="px-4 py-2.5 bg-stone-50 border-t border-stone-100 flex items-center justify-between text-xs font-bold text-stone-600">
                             <button type="button" data-gal-like="${actualIdx}" class="gal-like-trigger flex items-center gap-1.5 hover:text-rose-600 transition-colors ${item.liked ? 'text-rose-600' : ''}">
