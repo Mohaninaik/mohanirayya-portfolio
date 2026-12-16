@@ -807,7 +807,7 @@
                             <i class="fa-solid fa-xmark"></i>
                         </button>
                     </div>
-                    <p id="lb-meta" class="text-xs text-stone-500 whitespace-pre-line">Location &bull; EXIF</p>
+                    <p id="lb-meta" class="text-xs text-stone-500">Location &bull; EXIF</p>
                     <div class="flex flex-wrap items-center gap-2 pt-1">
                         <button type="button" id="lb-like-btn" class="flex items-center gap-1.5 border border-stone-300 hover:border-rose-500 text-espresso-950 font-bold text-xs px-3 py-1.5 rounded-lg transition-colors">
                             <i id="lb-like-icon" class="fa-regular fa-heart text-rose-500"></i>
@@ -1526,54 +1526,10 @@
             navigateTo('work');
         }
 
-        // 7B. HOME FEATURED PHOTOGRAPHS
-        // Prefer the three newest published Google Drive photographs.
-        // If Drive is unavailable or has no published photos, keep the existing Portfolio cards.
+        // 7B. RENDER HOME FEATURED WORK GRID (TOP 3 UPLOADED WORKS)
         function renderHomeFeaturedWork() {
             const grid = document.getElementById('home-featured-work-grid');
             if (!grid) return;
-
-            const driveItems = galleryItems.filter(item => item && item.source === 'drive');
-
-            if (driveItems.length > 0) {
-                grid.innerHTML = driveItems.slice(0, 3).map(item => {
-                    const actualIdx = galleryItems.indexOf(item);
-                    return `
-                        <article data-home-gallery-idx="${actualIdx}" class="home-gallery-open-trigger bg-white rounded-xl overflow-hidden shadow-md border border-stone-200/70 cursor-pointer group hover:-translate-y-1 transition-all duration-300">
-                            <div class="aspect-[4/3] bg-stone-900 overflow-hidden">
-                                <img loading="eager" decoding="async" src="${item.img}" data-fallback="${item.fallback || 'assets/image-unavailable.svg'}" alt="${escapeHtml(item.title)}" class="home-feature-img w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            </div>
-                            <div class="p-4 space-y-1">
-                                <span class="text-[10px] font-bold uppercase tracking-wider text-[#2f5d46]">${escapeHtml(item.category || 'Wildlife')} &bull; ${escapeHtml(item.place || 'Location not specified')}</span>
-                                <h3 class="font-sans text-sm font-bold text-espresso-950 line-clamp-1">${escapeHtml(item.title || 'Wildlife Photograph')}</h3>
-                                <p class="text-xs text-stone-500 line-clamp-2">${escapeHtml(item.species || item.caption || 'Explore this wildlife photograph.')}</p>
-                                <p class="text-[10px] text-stone-400">${escapeHtml(item.date || 'Date not specified')}</p>
-                            </div>
-                        </article>
-                    `;
-                }).join('');
-
-                grid.querySelectorAll('.home-feature-img').forEach(img => {
-                    img.addEventListener('error', function() {
-                        const fallback = this.getAttribute('data-fallback');
-                        if (fallback && !this.dataset.fallbackTried) {
-                            this.dataset.fallbackTried = '1';
-                            this.src = fallback;
-                        } else {
-                            this.onerror = null;
-                            this.removeAttribute('src');
-                        }
-                    });
-                });
-
-                grid.querySelectorAll('.home-gallery-open-trigger').forEach(card => {
-                    card.addEventListener('click', () => {
-                        const item = galleryItems[Number(card.getAttribute('data-home-gallery-idx'))];
-                        if (item) openLightbox(item);
-                    });
-                });
-                return;
-            }
 
             if (wildlifeWorks.length === 0) {
                 grid.innerHTML = `
@@ -1582,7 +1538,9 @@
                             <i class="fa-solid fa-camera-retro"></i>
                         </div>
                         <h3 class="font-sans text-sm font-bold text-espresso-950">Portfolio Ready for Your Original Captures</h3>
-                        <p class="text-xs text-stone-500 max-w-md mx-auto">Published Google Drive photographs will appear here automatically. Your existing Portfolio stories remain separate.</p>
+                        <p class="text-xs text-stone-500 max-w-md mx-auto">
+                            All sample images have been cleared. Unlock Owner Mode in the footer (PIN: <strong>8067</strong>) to upload your own photographs one by one.
+                        </p>
                     </div>
                 `;
                 return;
@@ -1602,7 +1560,9 @@
             `).join('');
 
             grid.querySelectorAll('.home-work-open-trigger').forEach(card => {
-                card.addEventListener('click', () => openWorkItem(Number(card.getAttribute('data-work-open'))));
+                card.addEventListener('click', () => {
+                    openWorkItem(Number(card.getAttribute('data-work-open')));
+                });
             });
         }
 
@@ -2409,12 +2369,11 @@
         }
 
         function openLightbox(item) {
-            if (!item) return;
             currentLightboxItem = item;
             const imgEl = document.getElementById('lb-img');
             if (imgEl) {
                 delete imgEl.dataset.fallbackTried;
-                imgEl.src = item.img || '';
+                imgEl.src = item.img;
                 imgEl.onerror = function() {
                     if (item.fallback && !this.dataset.fallbackTried) {
                         this.dataset.fallbackTried = '1';
@@ -2425,42 +2384,28 @@
                     }
                 };
             }
-
-            const categoryEl = document.getElementById('lb-cat');
-            const titleEl = document.getElementById('lb-title');
-            const metaEl = document.getElementById('lb-meta');
-            if (categoryEl) categoryEl.textContent = item.category || 'Wildlife';
-            if (titleEl) titleEl.textContent = item.title || 'Wildlife Photograph';
-            if (metaEl) {
-                metaEl.textContent = [
-                    'Species: ' + (item.species || 'Not specified'),
-                    'Location: ' + (item.place || 'Not specified'),
-                    'Date: ' + (item.date || 'Not specified'),
-                    'Camera: ' + (item.camera || 'Not specified'),
-                    'Lens: ' + (item.lens || 'Not specified'),
-                    'Caption: ' + (item.caption || item.description || 'No caption available')
-                ].join('\n');
-                metaEl.classList.add('whitespace-pre-line');
-            }
-
+            document.getElementById('lb-cat').textContent = item.category;
+            document.getElementById('lb-title').textContent = item.title;
+            const metaParts = [
+                item.place,
+                item.species,
+                item.date,
+                item.camera,
+                item.lens
+            ].filter(value => value && String(value).trim());
+            document.getElementById('lb-meta').textContent = metaParts.join(' • ');
             updateLightboxLikeUI(item);
             renderLightboxComments(item);
 
             const storyBtn = document.getElementById('lb-story-btn');
             if (storyBtn) {
-                const workIndex = wildlifeWorks.findIndex(w =>
-                    (item.workId && w.id === item.workId) ||
-                    (w.img === item.img && w.title === item.title)
-                );
-                storyBtn.classList.toggle('hidden', workIndex === -1);
-                storyBtn.onclick = workIndex === -1 ? null : () => {
+                storyBtn.onclick = () => {
                     closeLightbox();
-                    openWorkItem(workIndex);
+                    const wIdx = wildlifeWorks.findIndex(w => (item.workId && w.id === item.workId) || (w.img === item.img && w.title === item.title));
+                    openWorkItem(wIdx !== -1 ? wIdx : 0);
                 };
             }
-
-            const lightbox = document.getElementById('gallery-lightbox');
-            if (lightbox) lightbox.classList.remove('hidden');
+            document.getElementById('gallery-lightbox').classList.remove('hidden');
         }
 
         function closeLightbox() {
@@ -3022,57 +2967,64 @@ const PUBLIC_GALLERY_API_URL =
 
 
 async function loadPublishedDriveGallery() {
-  const grid = document.getElementById('gallery-main-grid');
+  const grid = document.getElementById("gallery-main-grid");
 
   try {
     const response = await fetch(PUBLIC_GALLERY_API_URL, {
-      method: 'GET',
-      cache: 'no-store'
+      method: "GET",
+      cache: "no-store"
     });
 
     if (!response.ok) {
-      throw new Error('Gallery API HTTP error: ' + response.status);
+      throw new Error("Gallery API HTTP error: " + response.status);
     }
 
     const data = await response.json();
-    if (!data.success || !Array.isArray(data.photos)) {
-      throw new Error('Invalid Public Gallery API response.');
+    if (!data || data.success !== true || !Array.isArray(data.photos)) {
+      throw new Error("Invalid Public Gallery API response.");
     }
 
-    // Preserve locally stored likes and comments for photographs already seen.
+    // Preserve likes and comments saved locally for photos already seen.
     const savedById = new Map(
-      galleryItems.filter(item => item && item.id !== undefined && item.id !== null)
+      galleryItems
+        .filter(item => item && item.id !== undefined && item.id !== null)
         .map(item => [String(item.id), item])
     );
 
+    // Map the separate fields stored in gallery.json without merging metadata.
     const drivePhotos = data.photos
-      .filter(photo => photo && photo.id)
+      .filter(photo => photo && photo.id && photo.published === true)
       .map(photo => {
         const saved = savedById.get(String(photo.id)) || {};
-        const species = photo.species || '';
-        const camera = photo.camera || '';
-        const lens = photo.lens || '';
-        const date = photo.date || '';
 
         return {
           id: photo.id,
-          source: 'drive',
-          title: photo.title || species || 'Wildlife Photograph',
-          species: species,
-          category: photo.category || 'Birds',
-          place: photo.location || 'Location not specified',
-          date: date,
-          camera: camera,
-          lens: lens,
-          caption: photo.caption || '',
-          description: photo.caption || '',
-          exif: [species, camera, lens, date].filter(Boolean).join(' • '),
+          source: "drive",
+          fileName: photo.fileName || "",
+          title: photo.title || photo.species || "Wildlife Photograph",
+          species: photo.species || "",
+          category: photo.category || "Birds",
+          place: photo.location || "Location not specified",
+          location: photo.location || "",
+          date: photo.date || "",
+          camera: photo.camera || "",
+          lens: photo.lens || "",
+          caption: photo.caption || "",
+          description: photo.caption || "",
+          uploadedAt: photo.uploadedAt || "",
+
+          // Keep the legacy field for existing edit controls; source metadata
+          // remains available independently in species/date/camera/lens.
+          exif: [photo.camera, photo.lens].filter(Boolean).join(" • "),
+
           workId: null,
           likes: Number.isFinite(Number(saved.likes)) ? Number(saved.likes) : 0,
           liked: Boolean(saved.liked),
           comments: Array.isArray(saved.comments) ? saved.comments : [],
-          img: 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(photo.id) + '&sz=w1600',
-          fallback: 'assets/image-unavailable.svg'
+
+          img: "https://drive.google.com/thumbnail?id=" +
+            encodeURIComponent(photo.id) + "&sz=w1600",
+          fallback: "assets/image-unavailable.svg"
         };
       })
       .sort((a, b) => {
@@ -3081,21 +3033,25 @@ async function loadPublishedDriveGallery() {
         return dateB - dateA;
       });
 
-    // The Gallery uses published Drive photographs; Our Work remains its own collection.
+    // Replace the public gallery with published Drive photos only.
     galleryItems.splice(0, galleryItems.length, ...drivePhotos);
 
     renderGalleryPage();
-    renderHomeFeaturedWork();
 
-    console.log('Google Drive Gallery connected successfully.', drivePhotos.length, 'published photographs.');
+    console.log(
+      "Google Drive Gallery connected successfully.",
+      drivePhotos.length,
+      "published photographs."
+    );
   } catch (error) {
-    console.error('Google Drive Gallery Error:', error);
+    console.error("Google Drive Gallery Error:", error);
 
     if (grid && galleryItems.length === 0) {
-      grid.innerHTML = '<div class="col-span-full p-6 text-center text-sm text-rose-600">Unable to load photographs. Please try again later.</div>';
+      grid.innerHTML =
+        '<div class="col-span-full p-6 text-center text-sm text-rose-600">' +
+        'Unable to load photographs. Please try again later.' +
+        '</div>';
     }
-    // Keep the existing Portfolio featured cards visible if the Drive feed is unavailable.
-    renderHomeFeaturedWork();
   }
 }
 
